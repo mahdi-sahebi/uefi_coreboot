@@ -229,3 +229,44 @@ or fails, record VGA continuously during that same reset, and identify the
 flashed ROM by full-chip readback SHA-256. Preserve `GX-BDS`, `GX-BOOT`,
 `OS START ENTRYPOINT begin`, all `GX-EBS` records, and `OS EBS CORE RETURNING`,
 then compare the last marker to the first Linux EFI-stub/kernel output.
+
+## Kali low-memory panic — logs reviewed 2026-12-08
+
+The two text artifacts in
+`/home/uefi/workspace/logs/1405-09-17/kernel-log-txt/` are kernel logs, not
+firmware serial logs or screenshots:
+
+| Artifact | SHA-256 | Observations |
+| --- | --- | --- |
+| `kali_live_2025_04-log.txt` | `0483d75d59f7e4f3d6b26f085f2995378c592f71e4c9ff987dcc3dacbff365a4` | Kali Live kernel `6.16.8+kali-amd64`; at 3.412 s reports `No sub-1M memory is available for the trampoline`; at 27.312691 s panics `Real mode trampoline was not allocated`. |
+| `ubuntu-26.06-log.txt` | `ecda6a0d5ca5132b684ac138a29108ea0f2125612496c86176150b221740f955` | Despite the filename, its command line boots installed Kali kernel `7.0.12+kali-amd64` and the Kali root UUID. It reports no sub-1M trampoline memory at 3.232 s, then the same panic at 27.961411 s. |
+
+Both failures occur after Linux has started, not during EFI image loading or
+EBS. The installed Kali log proceeds through initramfs root setup before the
+panic. The Fedora 45 log from
+`/home/uefi/workspace/logs/1405-09-09/dmesg_full.txt` is a useful contrast: it
+reports EFI `mem00` as Conventional memory `0x1000–0x9ffff` and continues to a
+working Live environment. Its hash is
+`bc06d017bb740475cd79bb59819873ace92f521b064ab25c552f9777867790c8`.
+
+Source inspection found a matching EDK II handoff defect. Coreboot G4DEL
+`src/soc/intel/xeon_sp/uncore.c` registers `0x0–0xa0000` as conventional RAM.
+EDK II reserves the first page for the coreboot header, then describes
+`0x1000–0x9ffff` as system memory but had omitted
+`EFI_RESOURCE_ATTRIBUTE_TESTED`. DXE GCD maps system memory without that bit
+to Reserved, not System Memory, so Linux cannot receive it as Conventional.
+The PEI HOB now includes `TESTED`, consistent with the confirmed coreboot RAM
+range. This is the strongest source-level explanation for the Kali panic.
+
+The Fedora descriptor proves that at least one successful boot exposed this
+range as Conventional; the Kali kernel maps do not. No full-chip ROM readback
+hash ties either capture to the current source, so the exact flashed-image
+cause is not yet demonstrated. EDK II commit `3164a9ddbb` in the configured
+`workspace/mahdi-sahebi` checkout contains the correction. A clean integrated
+`make -j6` succeeded; the 64 MiB `build/coreboot.rom` SHA-256 is
+`053bcb853c32d269fcaf36b6fa6ce8ce3aba8fe55646edb04a567f82c89b12ff`, created
+at 2026-12-08 14:41:01 +04 (Asia/Muscat). This is a build artifact, not a
+flash-chip readback. Hardware verification remains pending until this ROM is
+flashed and the same Kali entries show `0x1000–0x9ffff` as Conventional and
+proceed past trampoline setup. See the [Kali boot trace](g4del_kali_boot_trace.md)
+and [problem ledger](g4del/problem_ledger.md) for follow-up.

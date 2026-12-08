@@ -30,11 +30,12 @@ latest integrated build and physical board evidence are described separately.
 | P08 | Earlier trace stopped at or near DXE/Core CPU initialization | DXE dispatcher | Historical capture only | Added paired service/driver checkpoints; current G4DEL board completion is not established by this trace. |
 | P09 | USB diagnostics and device inventory correctness | DXE/BDS/USB | Source/build verified; hardware unverified | Inventory and shell inspection path exist; verify actual controllers, devices, keyboard, storage. |
 | P10 | Menu/Shell availability versus actual usable input | BDS/console | Packaged/configured; hardware unverified | Shell and menu are included; require visible menu selection and a successful Shell command. |
-| P11 | Linux and Windows boot failures or freezes | EFI OS loader/kernel | Reported and partly observed; root cause unresolved | Two 2026-11-17 Kali SOL captures reach successful EBS return but contain no post-EBS Linux output; Windows evidence is absent. |
+| P11 | Linux and Windows boot failures or freezes | EFI OS loader/kernel | Kali failure now located; hardware fix pending | Two Kali kernels panic because no sub-1-MiB trampoline memory is available; EDK II low-memory HOB omitted `TESTED`, corrected in source; exact flashed-ROM causation and post-fix boot are unverified. Fedora reports the low range Conventional and boots. Windows evidence is absent. |
 | P12 | EBS screenshot did not identify the launched EFI path/options or final cleanup | EDK2 OS handoff | Source instrumentation updated; board unverified | Readable path/options and distinct map-key/final-return checkpoints; physical verification pending. |
 | P13 | Captures and source/build image identity do not always align | Evidence/reproduction | Unresolved for older captures | Pair every new trace with firmware revisions, build hashes, and full-chip readback hash. |
 | P14 | ACPICA reports unresolved ACPI namespace references | ACPI tables / Linux AML interpreter | Observed on Fedora; cause and impact unresolved | Add runtime domain-name mapping; preserve full ACPI table dump from the same ROM. |
 | P15 | Missing per-domain VT-d devices print ACPI assertions | Coreboot ACPI DMAR/ATSR/RHSA generation | Observed; source/build verified, board verification pending | Skip absent domain devices with explicit diagnostics; guard the primary domain0 DRHD pointer. Validate generated table and messages on hardware. |
+| P16 | Kali cannot allocate the real-mode trampoline | Coreboot-to-EDK II low-memory handoff | Source/build verified; runtime fix pending | Coreboot declares `0x0–0xa0000` conventional RAM; EDK II omitted `TESTED` on the `0x1000–0x9ffff` System Memory HOB, causing DXE GCD to classify it Reserved. Commit `3164a9ddbb` corrects the attribute; verify the flashed ROM's EFI map and Kali boot. |
 
 ## Detailed records
 
@@ -421,6 +422,35 @@ latest integrated build and physical board evidence are described separately.
 - **References:** [Intel VT-d architecture specification](https://www.intel.com/content/www/us/en/content-details/671081/intel-virtualization-technology-for-directed-io-architecture-specification.html),
   [ACPI DMAR table definition](https://uefi.org/specs/ACPI/6.5/08_Processor_Configuration_and_Control.html#dma-remapping-reporting-dmar-table),
   [2026-11-17 capture analysis](../g4del_os_startup.md#captures-from-2026-11-17).
+
+### P16 — Kali real-mode trampoline has no low memory
+
+- **Observed:** In `1405-09-17/kernel-log-txt/`, Kali Live kernel
+  `6.16.8+kali-amd64` and installed Kali kernel `7.0.12+kali-amd64` both log
+  `No sub-1M memory is available for the trampoline`, then panic with
+  `Real mode trampoline was not allocated`. The file named
+  `ubuntu-26.06-log.txt` is actually the installed Kali boot, as its kernel
+  command line and root UUID show. Fedora 45's successful log reports EFI
+  `mem00` Conventional at `0x1000–0x9ffff`.
+- **Source finding and change:** Coreboot G4DEL's `uncore.c` adds
+  `0x0–0xa0000` as conventional RAM. EDK II reserves `0–0x1000` for the
+  coreboot header and represents `0x1000–0x9ffff` as System Memory, but the
+  resource HOB omitted `EFI_RESOURCE_ATTRIBUTE_TESTED`. EDK II GCD maps
+  Present+Initialized but untested system memory to Reserved. The HOB now
+  includes `TESTED`, matching the coreboot map and exposing the usable range
+  to DXE. This aligns with the [PI specification's HOB-to-GCD mapping](https://uefi.org/specs/PI/1.8A/V2_DXE_Foundation.html).
+- **Status/next step:** **Source fix committed and integrated build verified;
+  board verification pending.** EDK II commit `3164a9ddbb` was built by a clean
+  `make -j6`. The 64 MiB ROM SHA-256 is
+  `053bcb853c32d269fcaf36b6fa6ce8ce3aba8fe55646edb04a567f82c89b12ff`, created
+  at 2026-12-08 14:41:01 +04 (Asia/Muscat). This is not a chip readback.
+  The Fedora/Kali descriptor difference and absent readback hashes mean the
+  exact ROM-specific cause is not yet established. Flash this image, record a
+  full-chip readback hash, and capture EFI maps for Fedora and both Kali
+  entries. Confirm Kali sees `0x1000–0x9ffff` as Conventional and advances
+  past trampoline setup before declaring the OS fixed.
+- **Evidence:** [capture register](../g4del_serial_vga_capture_register.md#kali-low-memory-panic--logs-reviewed-2026-12-08),
+  [Kali trace](../g4del_kali_boot_trace.md#kernel-panic-and-low-memory-hob-correction--logs-reviewed-2026-12-08).
 
 ### P13 — Capture, revision, and flashed-image provenance
 

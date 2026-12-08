@@ -629,3 +629,40 @@ Check network reachability or SSH while VGA appears frozen to distinguish a
 graphics-only failure from a kernel/system stall. Avoid changing ACPI, VT-d,
 or Linux boot policy until this comparison identifies the divergent handoff
 data or checkpoint.
+
+## Kernel panic and low-memory HOB correction — logs reviewed 2026-12-08
+
+The two logs in `/home/uefi/workspace/logs/1405-09-17/kernel-log-txt/` locate
+the Kali failure. `kali_live_2025_04-log.txt` runs Kali Live
+`6.16.8+kali-amd64`; `ubuntu-26.06-log.txt` is mislabeled and its command line
+actually runs installed Kali `7.0.12+kali-amd64`. Both kernels report
+`No sub-1M memory is available for the trampoline` and later panic with
+`Real mode trampoline was not allocated` (3.412/27.312691 seconds and
+3.232/27.961411 seconds, respectively). Linux starts and, in the installed
+Kali capture, gets through initramfs root setup before the panic. This rules
+out a simple EFI image-load or EBS-return failure for these runs.
+
+The source path explains the missing memory. Coreboot G4DEL registers
+`0x0–0xa0000` as conventional RAM in `src/soc/intel/xeon_sp/uncore.c`. EDK II
+keeps `0–0x1000` reserved for the coreboot header and creates a System Memory
+HOB for `0x1000–0x9ffff`; that HOB lacked `EFI_RESOURCE_ATTRIBUTE_TESTED`.
+Per the [PI GCD mapping](https://uefi.org/specs/PI/1.8A/V2_DXE_Foundation.html),
+Present+Initialized memory without Tested maps to Reserved. The Kali kernels'
+missing sub-1-MiB region is consistent with that mismatch. The low-memory HOB
+now carries `TESTED`, allowing DXE to publish the confirmed coreboot RAM as
+usable Conventional memory.
+
+This is a strong, targeted source fix, but hardware causation remains to be
+confirmed: the successful Fedora 45 log from 2026-11-09 already reports the
+same `0x1000–0x9ffff` range as Conventional, while no full-chip readback hashes
+identify the firmware behind either Fedora or Kali. EDK II commit
+`3164a9ddbb` adds `EFI_RESOURCE_ATTRIBUTE_TESTED` to the low-memory HOB. A
+clean integrated `make -j6` succeeded and produced `build/coreboot.rom` (64
+MiB, SHA-256
+`053bcb853c32d269fcaf36b6fa6ce8ce3aba8fe55646edb04a567f82c89b12ff`) at
+2026-12-08 14:41:01 +04 (Asia/Muscat). The ROM has not been flashed or read
+back from the chip. After flashing, record its full-chip readback SHA-256 and
+capture the same EFI memory map for Fedora and both Kali entries. Acceptance
+requires Kali to see that low range as Conventional and proceed beyond
+trampoline setup; OS completion must be observed separately. The detailed
+artifact hashes and comparison are in the [capture register](g4del_serial_vga_capture_register.md).
