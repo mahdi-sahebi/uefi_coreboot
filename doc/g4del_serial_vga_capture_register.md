@@ -249,6 +249,15 @@ reports EFI `mem00` as Conventional memory `0x1000–0x9ffff` and continues to a
 working Live environment. Its hash is
 `bc06d017bb740475cd79bb59819873ace92f521b064ab25c552f9777867790c8`.
 
+The Kali captures do not provide equivalent memory-map evidence. The installed
+Kali log prints an EFI map whose first descriptor is Conventional memory at
+`0x100000`; it has no descriptor below 1 MiB. The Kali Live log does not print
+the EFI descriptor inventory. It logs page zero changing from usable to
+reserved and removes `0xa0000–0xfffff` as usable, but does not show the initial
+E820 entries or the memblock ranges Linux used for the trampoline allocation.
+Its panic therefore cannot yet be attributed to a missing low EFI descriptor
+from this capture alone.
+
 Source inspection found a matching EDK II handoff defect. Coreboot G4DEL
 `src/soc/intel/xeon_sp/uncore.c` registers `0x0–0xa0000` as conventional RAM.
 EDK II reserves the first page for the coreboot header, then describes
@@ -256,17 +265,52 @@ EDK II reserves the first page for the coreboot header, then describes
 `EFI_RESOURCE_ATTRIBUTE_TESTED`. DXE GCD maps system memory without that bit
 to Reserved, not System Memory, so Linux cannot receive it as Conventional.
 The PEI HOB now includes `TESTED`, consistent with the confirmed coreboot RAM
-range. This is the strongest source-level explanation for the Kali panic.
+range. This is the strongest source-level explanation for the installed Kali
+map, but is not yet a complete explanation for the Kali Live panic: that
+capture lacks the EFI, full E820, and memblock details needed to prove the
+range Linux could allocate from.
 
 The Fedora descriptor proves that at least one successful boot exposed this
-range as Conventional; the Kali kernel maps do not. No full-chip ROM readback
-hash ties either capture to the current source, so the exact flashed-image
-cause is not yet demonstrated. EDK II commit `3164a9ddbb` in the configured
-`workspace/mahdi-sahebi` checkout contains the correction. A clean integrated
-`make -j6` succeeded; the 64 MiB `build/coreboot.rom` SHA-256 is
-`053bcb853c32d269fcaf36b6fa6ce8ce3aba8fe55646edb04a567f82c89b12ff`, created
-at 2026-12-08 14:41:01 +04 (Asia/Muscat). This is a build artifact, not a
-flash-chip readback. Hardware verification remains pending until this ROM is
-flashed and the same Kali entries show `0x1000–0x9ffff` as Conventional and
-proceed past trampoline setup. See the [Kali boot trace](g4del_kali_boot_trace.md)
-and [problem ledger](g4del/problem_ledger.md) for follow-up.
+range as Conventional; the installed Kali EFI map starts at 1 MiB, while the
+Kali Live EFI map is absent from its log. Later review of the configured build
+selection found `.config` pinned to `origin/fix/os-startup`; its EDK II source
+lacked `TESTED`. The Dec 8 15:03 ROM and ZIP were built from that uncorrected
+revision and must not be used to validate the fix. ROM SHA-256:
+`f3ca37b31ce0f182fb3a4847629cad2ec5b1a9cfd381ee9cb5ea6b0e5ef51d43`; ZIP
+SHA-256: `e27c99a1c2f7f74c3a57e1154ad52bfc894ec5d74a66074b757e2c315db587d9`.
+EDK II commit `3164a9ddbb` has now been pushed to `origin/fix/os-startup`, the
+revision selected by the configured build. A clean `make -j8` on 2026-12-09
+checked out that exact commit and succeeded. The resulting 64 MiB
+`build/coreboot.rom` SHA-256 is
+`685d22d28a65f29114613c1af6ba61d2b8639154fc9b5c6b65fa6b2d05e1138b`; its
+filesystem creation time is 2026-12-09 10:54:10 +04 (Asia/Muscat). The fresh
+`build/coreboot-rom-20261209.zip` passed `unzip -t` and has SHA-256
+`9b61c051cae76a0ebe5e06f0e2a4d953d31535b4a2f124fb78ad898b235049fa`. This
+is a build artifact, not a flash-chip readback. The replacement still needs a
+full-chip readback hash and a Shell map showing `0x1000–0x9ffff` as Available
+before it can be considered validated.
+See the [Kali boot trace](g4del_kali_boot_trace.md) and
+[problem ledger](g4del/problem_ledger.md) for the Sep 18 captures.
+
+## Shell memory map and Ubuntu trampoline panic — logs reviewed 2026-12-09
+
+The two videos in `/home/uefi/workspace/logs/1405-09-18/` have SHA-256
+`f694ed05f10d64450d97b142ecddeeb6502aabf086402bc3bb22ce92528425d7`
+(`Screencast from 09-12-26 08_35_39.m4v`) and
+`12244d2bce3885c400b3206b46913850e185f603ef7ebbfe5a848d47185d34e0`
+(`Screencast from 09-12-26 08_40_01.m4v`). The first shows the UEFI Shell
+`memmap -b`: its Available descriptors begin at `0x100000`; no descriptor
+covers `0x1000–0x9ffff`. The second shows Ubuntu kernel
+`7.0.0-30-generic` starting under EDK II, reporting `No sub-1M memory is
+available for the trampoline` at about 3.2 seconds and panicking at about
+27.8 seconds with `Real mode trampoline was not allocated`.
+
+The capture proves the firmware map used in this run still lacked the low
+range and that the Linux failure persisted. Build provenance explains the
+likely mismatch: the Dec 8 build selected `origin/fix/os-startup` while that
+remote revision still lacked `EFI_RESOURCE_ATTRIBUTE_TESTED`; the HOB fix
+commit was not in the branch selected by the build. Commit `3164a9ddbb` is now
+on that branch and was selected for the successful clean build recorded
+above. No chip readback hash is present for these videos, so they cannot
+identify the exact ROM bytes. Flash and identify the replacement build on the
+board before attributing any new capture to the corrected source.

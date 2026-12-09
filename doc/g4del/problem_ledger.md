@@ -430,25 +430,46 @@ latest integrated build and physical board evidence are described separately.
   `No sub-1M memory is available for the trampoline`, then panic with
   `Real mode trampoline was not allocated`. The file named
   `ubuntu-26.06-log.txt` is actually the installed Kali boot, as its kernel
-  command line and root UUID show. Fedora 45's successful log reports EFI
-  `mem00` Conventional at `0x1000–0x9ffff`.
+  command line and root UUID show. Its EFI descriptor list begins at 1 MiB.
+  The Kali Live log does not print its EFI descriptors or full E820/memblock
+  inventory; it only shows page zero changing from usable to reserved and the
+  `0xa0000–0xfffff` range removed as usable before the allocator failure.
+  Fedora 45's successful log reports EFI `mem00` Conventional at
+  `0x1000–0x9ffff`.
 - **Source finding and change:** Coreboot G4DEL's `uncore.c` adds
   `0x0–0xa0000` as conventional RAM. EDK II reserves `0–0x1000` for the
   coreboot header and represents `0x1000–0x9ffff` as System Memory, but the
   resource HOB omitted `EFI_RESOURCE_ATTRIBUTE_TESTED`. EDK II GCD maps
   Present+Initialized but untested system memory to Reserved. The HOB now
-  includes `TESTED`, matching the coreboot map and exposing the usable range
-  to DXE. This aligns with the [PI specification's HOB-to-GCD mapping](https://uefi.org/specs/PI/1.8A/V2_DXE_Foundation.html).
-- **Status/next step:** **Source fix committed and integrated build verified;
-  board verification pending.** EDK II commit `3164a9ddbb` was built by a clean
-  `make -j6`. The 64 MiB ROM SHA-256 is
-  `053bcb853c32d269fcaf36b6fa6ce8ce3aba8fe55646edb04a567f82c89b12ff`, created
-  at 2026-12-08 14:41:01 +04 (Asia/Muscat). This is not a chip readback.
-  The Fedora/Kali descriptor difference and absent readback hashes mean the
-  exact ROM-specific cause is not yet established. Flash this image, record a
-  full-chip readback hash, and capture EFI maps for Fedora and both Kali
-  entries. Confirm Kali sees `0x1000–0x9ffff` as Conventional and advances
-  past trampoline setup before declaring the OS fixed.
+  includes `TESTED`, matching the coreboot map and allowing DXE to expose the
+  range as Conventional memory. This aligns with the
+  [PI specification's HOB-to-GCD mapping](https://uefi.org/specs/PI/1.8A/V2_DXE_Foundation.html).
+- **New capture (1405-09-18):** The UEFI Shell `memmap -b` video has no
+  descriptor for `0x1000–0x9ffff`; its Available descriptors begin at
+  `0x100000`. The Ubuntu 7.0.0-30-generic video reports `No sub-1M memory is
+  available for the trampoline` and later panics with
+  `Real mode trampoline was not allocated`. This directly matches the
+  installed Kali failure mechanism, although it does not identify the flashed
+  ROM bytes because there is no full-chip readback hash.
+- **Status/next step:** EDK II fix `3164a9ddbb` now includes
+  `EFI_RESOURCE_ATTRIBUTE_TESTED` and has been pushed to
+  `origin/fix/os-startup`, the configured build revision. The Dec 8 15:03 ROM
+  (`f3ca37b3…`) and ZIP (`e27c99a1…`) were built before that remote branch
+  contained the fix; do not use them to validate it. A replacement clean
+  integrated build and ZIP are now available. `make clean` followed by
+  `make -j8` checked out EDK II `3164a9ddbb` and succeeded. The 64 MiB
+  `build/coreboot.rom` SHA-256 is
+  `685d22d28a65f29114613c1af6ba61d2b8639154fc9b5c6b65fa6b2d05e1138b`, created
+  at 2026-12-09 10:54:10 +04 (Asia/Muscat). The fresh ZIP passed archive
+  testing and has SHA-256
+  `9b61c051cae76a0ebe5e06f0e2a4d953d31535b4a2f124fb78ad898b235049fa`. These
+  identify build artifacts, not chip contents. After flashing the replacement,
+  record a full-chip readback hash and capture `memmap -b`, Ubuntu, and both
+  Kali entries with `efi=debug memblock=debug`. Confirm the low range is
+  Available and that Linux passes trampoline setup and reaches a usable OS
+  before declaring the issue fixed. The Kali Live log still lacks a full
+  EFI/E820/memblock inventory, so its specific allocator inputs remain
+  unknown.
 - **Evidence:** [capture register](../g4del_serial_vga_capture_register.md#kali-low-memory-panic--logs-reviewed-2026-12-08),
   [Kali trace](../g4del_kali_boot_trace.md#kernel-panic-and-low-memory-hob-correction--logs-reviewed-2026-12-08).
 

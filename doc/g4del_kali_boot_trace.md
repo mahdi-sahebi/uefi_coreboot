@@ -642,27 +642,53 @@ actually runs installed Kali `7.0.12+kali-amd64`. Both kernels report
 Kali capture, gets through initramfs root setup before the panic. This rules
 out a simple EFI image-load or EBS-return failure for these runs.
 
-The source path explains the missing memory. Coreboot G4DEL registers
+The source path is a strong explanation for the installed Kali map. Coreboot G4DEL registers
 `0x0–0xa0000` as conventional RAM in `src/soc/intel/xeon_sp/uncore.c`. EDK II
 keeps `0–0x1000` reserved for the coreboot header and creates a System Memory
 HOB for `0x1000–0x9ffff`; that HOB lacked `EFI_RESOURCE_ATTRIBUTE_TESTED`.
 Per the [PI GCD mapping](https://uefi.org/specs/PI/1.8A/V2_DXE_Foundation.html),
 Present+Initialized memory without Tested maps to Reserved. The Kali kernels'
-missing sub-1-MiB region is consistent with that mismatch. The low-memory HOB
-now carries `TESTED`, allowing DXE to publish the confirmed coreboot RAM as
-usable Conventional memory.
+missing low EFI descriptor in the installed Kali log is consistent with that
+mismatch. The low-memory HOB now carries `TESTED`, allowing DXE to publish the
+confirmed coreboot RAM as usable Conventional memory.
 
-This is a strong, targeted source fix, but hardware causation remains to be
-confirmed: the successful Fedora 45 log from 2026-11-09 already reports the
-same `0x1000–0x9ffff` range as Conventional, while no full-chip readback hashes
-identify the firmware behind either Fedora or Kali. EDK II commit
-`3164a9ddbb` adds `EFI_RESOURCE_ATTRIBUTE_TESTED` to the low-memory HOB. A
-clean integrated `make -j6` succeeded and produced `build/coreboot.rom` (64
-MiB, SHA-256
-`053bcb853c32d269fcaf36b6fa6ce8ce3aba8fe55646edb04a567f82c89b12ff`) at
-2026-12-08 14:41:01 +04 (Asia/Muscat). The ROM has not been flashed or read
-back from the chip. After flashing, record its full-chip readback SHA-256 and
-capture the same EFI memory map for Fedora and both Kali entries. Acceptance
-requires Kali to see that low range as Conventional and proceed beyond
-trampoline setup; OS completion must be observed separately. The detailed
-artifact hashes and comparison are in the [capture register](g4del_serial_vga_capture_register.md).
+The Kali Live log needs separate explanation. It does not include the EFI
+descriptor inventory. It reports page zero changing from usable to reserved
+and removes `0xa0000–0xfffff` as usable, then reports no sub-1-MiB trampoline
+memory. Those lines do not show the full initial E820 map or the memblock
+available/reserved ranges, so they do not establish whether Linux was given a
+sufficient allocatable interval at `0x1000–0x9ffff`. Linux's upstream x86
+path allocates the trampoline from memblock below the real-mode limit and
+panics in `init_real_mode()` if that allocation returned null. This confirms
+the immediate failure mechanism, not why the Live kernel's allocation failed.
+
+This is a targeted source fix, but it does not yet explain every capture or
+prove the hardware fix. The successful Fedora 45 log from 2026-11-09 reports
+the same `0x1000–0x9ffff` range as Conventional. No full-chip readback hashes
+identify the firmware behind Fedora or Kali, and the Kali Live log lacks the
+full map needed to compare its allocator inputs. EDK II commit `3164a9ddbb`
+adds `EFI_RESOURCE_ATTRIBUTE_TESTED` to the low-memory HOB. The Dec 8 15:03
+ROM (`f3ca37b3…`) and ZIP (`e27c99a1…`) did not include this change: the
+configured build checked out `origin/fix/os-startup` at `a7c45bf5ee`, which
+still lacked `TESTED`. The Shell map in the 1405-09-18 capture confirms the
+missing `0x1000–0x9ffff` descriptor, and Ubuntu 7.0.0-30-generic hits the same
+trampoline panic. The fix commit has now been pushed to the configured remote
+branch. A clean build and board verification are still required; no ROM
+readback hash ties the capture to a specific image. After flashing the
+replacement, record its full-chip readback SHA-256 and capture Shell maps and
+Linux logs for Fedora, Ubuntu, and both Kali entries. Acceptance requires Kali
+to see the low range as Conventional, advance beyond trampoline setup, and
+complete OS boot. Add `memblock=debug` and `efi=debug` to the one-time GRUB
+edits to diagnose any remaining allocator mismatch. Artifact hashes and
+observations are in the [capture register](g4del_serial_vga_capture_register.md).
+
+The corrected EDK II commit `3164a9ddbb` is now on the configured remote
+branch. A clean `make -j8` on 2026-12-09 checked out that commit and succeeded.
+The 64 MiB `build/coreboot.rom` SHA-256 is
+`685d22d28a65f29114613c1af6ba61d2b8639154fc9b5c6b65fa6b2d05e1138b`, created
+at 2026-12-09 10:54:10 +04 (Asia/Muscat). The fresh ZIP passed archive testing
+and has SHA-256
+`9b61c051cae76a0ebe5e06f0e2a4d953d31535b4a2f124fb78ad898b235049fa`. These
+hashes identify build artifacts only; hardware acceptance still requires a
+full-chip readback, a Shell map showing the low range as Conventional, and a
+successful OS boot.
