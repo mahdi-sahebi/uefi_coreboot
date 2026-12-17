@@ -1,5 +1,12 @@
 # G4DEL engineering history
 
+> **Historical-scope notice (2026-12-17).** This timeline preserves the
+> original 105-commit/`8abea92b96` history snapshot and its milestone prose.
+> The complete 127-commit index through `aa5a13cfeb`, including payload
+> integration and boot-menu work, is in the
+> [current commit audit](../g4del_boot_menu/commit_audit.md); start at the
+> [G4DEL boot-menu guide](../g4del_boot_menu/README.md).
+
 ## Revision boundaries
 
 This history starts at the merge base of coreboot `dasharo` and the current

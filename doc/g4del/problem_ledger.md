@@ -1,5 +1,13 @@
 # G4DEL problem and evidence ledger
 
+> **Historical-scope notice (2026-12-17).** This ledger preserves the
+> 105-commit/`8abea92b96` investigation baseline and dated evidence additions;
+> it is not a complete 127-commit inventory. Current boot-menu, serial/SOL,
+> flash-layout, and remaining-verification summaries are in the
+> [G4DEL boot-menu documentation](../g4del_boot_menu/README.md) and its
+> [problem/fix register](../g4del_boot_menu/bugs_and_fixes.md). Recorded
+> observations remain evidence from their stated dates.
+
 This ledger separates what was reported from what a source diff, build, or
 board capture establishes. The [engineering timeline](project_history.md)
 covers all 105 coreboot commits through `8abea92b96`. “Implemented” means a

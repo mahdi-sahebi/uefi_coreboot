@@ -1,5 +1,12 @@
 # Gooxi G4DEL coreboot and EDK2
 
+> **Historical-scope notice (2026-12-17).** This page preserves the dated
+> 105-commit/`8abea92b96` investigation snapshot and the captured board
+> evidence below; later status updates are dated where added. The current
+> 127-commit audit, boot-menu enablement, and flash-layout reference is the
+> [G4DEL boot-menu documentation](../g4del_boot_menu/README.md). Dated
+> observations are not rewritten to claim newer firmware behavior.
+
 ## Current status — 2026-11-23
 
 The project history documents all 105 coreboot commits from the `dasharo`

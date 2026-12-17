@@ -8,16 +8,20 @@ as proof of a successful boot.
 
 ## Revision scope
 
-- Coreboot repository: branch `fix/os-startup`, documentation cutoff
-  `8abea92b9663bffe84bd962344d9acf13f92a146` (current workspace `HEAD`).
-- History baseline: merge base of `dasharo` and `fix/os-startup`,
-  `7c16974602ba86b18ba4bf767b2b37b64b5d95bf`.
-- Paired EDK2 work: the timeline lists five G4DEL-specific commits; the latest
-  recorded integrated build uses EDK2 `e606437817b263d7e2a64374f6f7e63ef83f14cd`.
-- The coreboot branch contains 105 commits after the baseline. The timeline
-  summarizes them by engineering topic; the complete commit index preserves
-  traceability. EDK2 history includes only G4DEL-relevant work, not inherited
-  upstream EDK2 history.
+- Current documentation: [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md),
+  branch `docs/g4del-boot-menu`, coreboot cutoff
+  `aa5a13cfebf51b124cb66c553e3ffbc0c3429bef`.
+- Coreboot range: merge base of `dasharo` and `aa5a13cfeb`. The range contains
+  127 commits including 9 merges, starting at
+  `7c16974602ba86b18ba4bf767b2b37b64b5d95bf`. The aged `doc/g4del/` tree began
+  as a 105-commit snapshot through
+  `8abea92b9663bffe84bd962344d9acf13f92a146`; some dated reports and the
+  problem ledger include later findings, but they are not a complete
+  127-commit index or a boot-menu integration guide.
+- Paired EDK2 source: external branch `feature/boot-menu`, recorded at
+  `af8f0175a95783f64322ad3787ad45e3558b47e2` (30 commits after
+  `609f681c4d4897d018502eca19fdcaca77265f78`). This is separate from the
+  coreboot count and is listed in the commit-audit appendix.
 
 These are documentation cutoffs, not claims about which ROM is currently
 flashed. See the current G4DEL guide for build hashes and the board-test
@@ -25,9 +29,17 @@ boundary.
 
 ## Start here
 
-1. [G4DEL overview and current status](g4del/README.md)
+1. [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md)
+2. [Boot enablement: serial/SOL, graphics, and boot menu](g4del_boot_menu/boot_enablement.md)
+3. [Problems, source fixes, and remaining verification](g4del_boot_menu/bugs_and_fixes.md)
+4. [Flash descriptor layout and preservation rules](g4del_boot_menu/board_fmd_and_flash_layout.md)
+5. [Complete 127-commit audit and EDK2 appendix](g4del_boot_menu/commit_audit.md)
+
+Historical/wiki material retained with its dated scope:
+
+1. [Old G4DEL overview and dated captures](g4del/README.md)
 2. [Architecture, memory map, and boot flow](g4del/boot_flow_memory_map.md)
-3. [Engineering timeline and complete commit index](g4del/project_history.md)
+3. [Old engineering timeline and 105-commit index](g4del/project_history.md)
 4. [Problem and evidence ledger](g4del/problem_ledger.md)
 5. [Glossary and keyword index](g4del/glossary.md)
 6. [Annotated specifications, upstream docs, and community channels](g4del/references.md)
@@ -39,16 +51,16 @@ boundary.
 - [Offline SPI/UEFI image inspection](inspection/server_bin_memory_layout.md)
 - [DXE/menu/Shell investigation](dxe.md)
 - [Preboot ROM comparison](g4del_preboot_failure_isolation.md)
-- [Current OS startup findings and one-boot Linux parameters](g4del_os_startup.md)
+- [OS startup findings and one-boot Linux parameters](g4del_os_startup.md)
 - [Kali handoff trace and next capture checklist](g4del_kali_boot_trace.md)
 - [Serial/VGA evidence register across reviewed capture sets](g4del_serial_vga_capture_register.md)
 - [Historical bring-up plan](plan.md)
 - [Development conventions](development_conventions.md)
 
 Reports with dates in their titles or status headings preserve evidence from
-that point in the investigation. For current truth, start with the G4DEL
-overview and problem ledger; historical reports are not silently rewritten to
-look like current board captures.
+that point in the investigation. For current truth, start with the
+`g4del_boot_menu/` guide and commit audit; historical reports are not silently
+rewritten to look like current board captures.
 
 ## Evidence vocabulary
 
