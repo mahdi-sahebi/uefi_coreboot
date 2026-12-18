@@ -81,20 +81,6 @@ that point in the investigation. For current truth, start with the
 `g4del_boot_menu/` guide and commit audit; historical reports are not silently
 rewritten to look like current board captures.
 
-## Evidence vocabulary
-
-Use these labels consistently:
-
-- **Reported:** an operator's description, not reproduced in a retained trace.
-- **Observed:** visible in a named board log, screenshot, or video. Record its
-  file, date, and the image identity if known.
-- **Verified statically:** established by source inspection, a build, image
-  inspection, or a hash comparison; not a physical runtime result.
-- **Inferred:** a plausible interpretation that follows from evidence but is
-  not directly established by it.
-- **Unresolved:** evidence is missing, contradictory, or insufficient to name
-  a cause.
-
 ## Documentation change log
 
 | Date | Change | Links |

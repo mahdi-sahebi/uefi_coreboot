@@ -106,16 +106,6 @@ The ROM layout was also checked with the built `cbfstool`; see
 [board_fmd_and_flash_layout.md](board_fmd_and_flash_layout.md). These hashes
 must not be used as proof that the board is running this firmware.
 
-## Evidence vocabulary
-
-- **Reported:** an operator's description without a matching retained trace.
-- **Observed:** visible in a named board log, screenshot, or video, with its
-  date and known image identity.
-- **Verified statically:** established by source inspection, a build, image
-  inspection, or hash comparison; not a physical runtime result.
-- **Inferred:** plausible explanation not isolated by a test.
-- **Unresolved:** evidence is missing, contradictory, or insufficient.
-
 ## Coverage map
 
 | Area | What is covered here | What remains unproven |
