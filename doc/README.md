@@ -11,10 +11,12 @@ as proof of a successful boot.
 - Current documentation: [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md),
   branch `docs/g4del-boot-menu`, coreboot cutoff
   `aa5a13cfebf51b124cb66c553e3ffbc0c3429bef`.
-- Coreboot range: merge base of `dasharo` and `aa5a13cfeb`. The range contains
-  127 commits including 9 merges, starting at
-  `7c16974602ba86b18ba4bf767b2b37b64b5d95bf`. The aged `doc/g4del/` tree began
-  as a 105-commit snapshot through
+- Coreboot firmware range: merge base of `dasharo` and `aa5a13cfeb`. The range
+  contains 127 firmware commits including 9 merges, starting at
+  `7c16974602ba86b18ba4bf767b2b37b64b5d95bf`. Documentation-only commits
+  after the cutoff are excluded; `67c29af5c1` created the current guide, at
+  which point `dasharo..HEAD` counted 128 including that documentation commit.
+  The aged `doc/g4del/` tree began as a 105-commit snapshot through
   `8abea92b9663bffe84bd962344d9acf13f92a146`; some dated reports and the
   problem ledger include later findings, but they are not a complete
   127-commit index or a boot-menu integration guide.
@@ -34,6 +36,8 @@ boundary.
 3. [Problems, source fixes, and remaining verification](g4del_boot_menu/bugs_and_fixes.md)
 4. [Flash descriptor layout and preservation rules](g4del_boot_menu/board_fmd_and_flash_layout.md)
 5. [Complete 127-commit audit and EDK2 appendix](g4del_boot_menu/commit_audit.md)
+6. [Entities, glossary, and keyword map](g4del_boot_menu/glossary.md)
+7. [Diagrams, images, and capture evidence](g4del_boot_menu/evidence_and_images.md)
 
 Historical/wiki material retained with its dated scope:
 

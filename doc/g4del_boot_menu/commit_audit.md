@@ -1,23 +1,27 @@
 # Complete commit audit
 
-This audit covers every commit in the coreboot range that defines the current
-document edition:
+This audit covers every firmware commit in the coreboot range through
+`aa5a13cfeb`:
 
 - Repository: `/home/uefi/workspace/uefi_coreboot`
-- Merge base of `dasharo` and `HEAD`:
+- Merge base of `dasharo` and the documentation branch:
   `f1306aef2b17fd2d2e9fec0024b0b4812309767a`
-- First included commit:
+- First firmware commit:
   `7c16974602ba86b18ba4bf767b2b37b64b5d95bf`
-- Documentation cutoff:
+- Firmware cutoff:
   `aa5a13cfebf51b124cb66c553e3ffbc0c3429bef`
-- **127 commits** total, **9 merges**, sorted by author date. The 105 commits
-  of `7c16974602..8abea92b96` are entries 2–106; `8abea92b96..HEAD` adds
-  entries 107–127.
+- **127 firmware commits** total, **9 merges**, sorted by author date. The 105
+  commits of `7c16974602..8abea92b96` are entries 2–106;
+  `8abea92b96..aa5a13cfeb` adds entries 107–127.
 
-Each commit appears exactly once below. The merge commits are counted once
-and marked *(merge)*. A linked short hash opens the full GitHub commit URL;
-the full hash appears in that URL. Category dispositions describe the
-evidence level of the commit, not an on-board result.
+Documentation-only commits are excluded. `67c29af5c1` created this
+`doc/g4del_boot_menu/` directory after the firmware cutoff; at that commit,
+`git rev-list --count dasharo..HEAD` was 128 because it counted 127 firmware
+commits plus `67c29af5c1`. Later documentation commits likewise do not change
+the firmware index. Each firmware commit appears exactly once below. Merge
+commits are counted once and marked *(merge)*. A linked short hash opens the
+full GitHub commit URL; the full hash appears in that URL. Category
+dispositions describe the evidence level, not an on-board result.
 
 ## Category summary
 
@@ -68,6 +72,38 @@ evidence level of the commit, not an on-board result.
 - **Final integration:** `d152dd9bbf` changes the payload branch to
   `origin/feature/boot-menu`; `aa5a13cfeb` removes the G4DEL default USB
   diagnostic build flag while retaining linear graphics.
+
+## Commit-body rationale appendix
+
+Commit messages with more than a subject add investigation intent or capture
+boundaries. They remain source/build/documentation evidence unless paired with
+a named board capture.
+
+| Commit(s) | Body note and disposition |
+| --- | --- |
+| `217e425241` | Adds device-init, table-generation, payload-loading, and EDK2-jump checkpoints; reports payload validation/load failures; preserves local EDK2 edits. Recorded validation used a complete coreboot build with EDK2 serial diagnostics from `912f818124` and marker-string checks; not a board result. |
+| `9a5a6de814` | Adds G4DEL ACPI/FSP tracing so the board description and FSP handoff are recorded during bring-up. |
+| `8883575ce8` | Routes early boot stages through SOL to observe the DXE handoff. |
+| `ea54e520f5` | Exposes the two-socket G4DEL target and factory flash map so the payload builds for the correct board. |
+| `5336bacb05` | Keeps board-specific flash regions available while constructing a G4DEL image. |
+| `22b99b6b20` | Selects the paired DXE branch and passes G4DEL serial settings to the payload build. |
+| `5aae221609` | Passes the G4DEL USB diagnostic option to the paired USB branch. |
+| `3dec2d9337` | Sets the processor-count PCD for the single-core USB Shell investigation; the commit body does not identify the exact PCD symbol or establish the production CPU count. |
+| `0785975a61` | Pairs the coreboot test branch with the EDK2 USB pool fix; the recorded boot showed repeated assertions while USB inventory ran, and Kali/Ubuntu observations need a controlled retest. |
+| `559342bf24` | Replaces `__DATE__`, which failed `-Werror=date-time`, with the generated coreboot build timestamp; the banner date follows ROM metadata. |
+| `2dfd7da899` | The paired USB fix branch was renamed to `fix/usb`; update board configuration and guidance to match. |
+| `0e5e7c10ca` | Replaces the local summary with shared development conventions; documentation-only. |
+| `30fddd3425`, `dd53c160db`, `c7cd7ce13a` | Preserve the observed boot sequence, factory layout, DXE/preboot findings, and historical branch mapping; documentation-only. |
+| `2570e212c6` | Adds repeatable factory-BIOS and stock-image inspection tooling. |
+| `7031643a12` | Records SPI activity needed to diagnose the integrated firmware path. |
+| `6218830f6a`, `e6f9f3bf8f` | Add startup version diagnostics and controlled power-isolation image variants. |
+| `d152dd9bbf` | Points the EDK2 payload at `origin/feature/boot-menu` so the timed boot-device list is included. |
+| `aa5a13cfeb` | Disables the G4DEL USB diagnostic overlay by default while retaining linear graphics. |
+
+Merges carry branch names (`Feature/payload`, `Feature/dxe`,
+`Feature/usb`, `Feature/graphics`, `Feature/inspection`,
+`Feature/integration`, `Fix/usb`, `Fix/os startup`). They record integration
+history, not standalone runtime validation.
 
 ## All 127 commits
 
@@ -244,3 +280,12 @@ hardware behavior.
 | 2026-12-16 | [`45ac21f935`](https://github.com/mahdi-sahebi/uefi_edk2/commit/45ac21f935547065f0645c0c38f66d78d77c652b) | Boot device list by default with Shell and power shortcuts |
 | 2026-12-17 | [`0a2805f51b`](https://github.com/mahdi-sahebi/uefi_edk2/commit/0a2805f51bead99781a86133c398061cf9c12413) | BootManagerMenu: Remove obsolete boot-list helpers |
 | 2026-12-17 | [`af8f0175a9`](https://github.com/mahdi-sahebi/uefi_edk2/commit/af8f0175a95783f64322ad3787ad45e3558b47e2) | FrontPage: Add F3 Shell shortcut |
+
+## Documentation-only commits after the firmware cutoff
+
+These commits change the documentation branch, not the 127-commit firmware
+inventory. At `67c29af5c1`, the branch contained 128 commits because the
+documentation commit was included in `dasharo..HEAD`; later documentation
+commits add to that count without changing the firmware cutoff. Any future
+re-audit should keep the cutoff at `aa5a13cfeb` and list documentation
+commits separately rather than renumbering the firmware index.

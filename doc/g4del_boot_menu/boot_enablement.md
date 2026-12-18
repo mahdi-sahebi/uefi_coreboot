@@ -4,7 +4,9 @@ This page describes the configuration and source-level path that the 127-commit
 coreboot branch enables for the Gooxi G4DEL, together with the paired EDK2
 `feature/boot-menu` behavior. It is **source/build verification**, not a
 physical-board or QEMU runtime report. See the
-[README](README.md#current-status) for the evidence boundary.
+[README](README.md#current-status) for the evidence boundary,
+[glossary.md](glossary.md) for terms, and
+[evidence_and_images.md](evidence_and_images.md) for image provenance.
 
 ## Boot chain and output path
 
@@ -30,6 +32,32 @@ The current default is the **boot-device list**, not the front page: on the
 normal non-fast-boot, non-quiet-boot, non-FUM path, `PlatformBootManagerAfterConsole`
 loads the boot-list application first. If that application returns (for
 example after F11), BDS loads the front page.
+
+The retained historical flow diagram is the older capture-oriented view. Read
+it together with the current Mermaid diagram and source map:
+
+![Coreboot through EDK2 menu and Shell](../g4del/images/boot-flow.svg)
+
+### Checkpoint interpretation
+
+Coreboot logs `[GX-CONFIG]`, `[GX-FMAP]`, and `[GX-GFX]` before payload load.
+EDK2 adds `GX-*` checkpoints for SEC/PEI discovery, PEIM and DXE dispatch,
+memory services, BDS console/device connection, USB, GOP/logo, menu, and
+Shell. The last unmatched nested entry, not merely the last line, identifies
+the active stage:
+
+- A PEIM entry followed by a PPI callback entry without a return points at
+  that callback, which may be nested inside PPI installation.
+- A DXE `load begin` without `load end` points at image load/decompression,
+  authentication, or allocation; driver entry has not been reached.
+- A DXE driver start without return points at that driver and its nested
+  protocol callbacks.
+- Pending dispatcher images require dependency inspection; a FALSE operand
+  alone is not a failed dependency expression because OR/NOT expressions may
+  still succeed.
+
+These markers establish source/build coverage only. They do not prove that a
+given checkpoint appears on the board or that the operation completed.
 
 ## Coreboot board configuration
 
@@ -115,6 +143,32 @@ experimental USB driver-status/inventory screens are not built by default;
 the EDK2-side bounded stall/connect path remains available for boot-device
 discovery.
 
+### USB diagnostics and enumeration
+
+`aa5a13cfeb` removes the default `GOOXI_G4DEL_USB_DIAGNOSTICS` build flag, so
+the experimental inventory/status overlay is not part of the normal image.
+The EDK2 source retains `G4delUsbDiagnostics.c` and the bounded
+connect/settle path used during boot-device discovery. The overlay was
+BSP-only; commit notes describe a processor-count/PCD and single-processor USB
+Shell investigation, but neither establishes the production CPU count.
+
+The 2026-11-02 SOL capture showed repeated `Pool.c(721)` and
+`MemoryAllocationLib.c(821)` assertions while BDS enumerated USB interfaces.
+That capture still reached the UEFI Shell, launched Kali GRUB from USB, and
+ended at the Linux EFI stub. The source-level cause was ownership:
+`UsbGetSupportedLanguages()` returns a table maintained by the USB bus driver,
+but the G4DEL inventory freed that table after reading USB strings. The fix
+retains the table and frees only the string returned by
+`UsbGetStringDescriptor()`. A separate row-format bug omitted the
+descriptor-status conversion, shifting later arguments to the wrong
+conversion.
+
+This is a source fix for the observed firmware memory error, not a claim that
+Kali's stall is solved. The next board test must capture SOL from power-on
+through OS launch, confirm the pool assertions are absent, and retry both Kali
+paths. In the UEFI Shell, use `devices`, `drivers`, `pci`, `map -r`, and
+`map -b`; `lsusb` is a Linux command and is not available there.
+
 ## Boot menu and front page
 
 The following flow is implemented in the paired EDK2 checkout and selected by
@@ -177,6 +231,7 @@ No retained G4DEL hardware/QEMU test in this documentation set shows the boot
 list appearing, the 10-second countdown, keyboard arrows changing the
 highlight, Enter/timeout booting the intended device, filtering of
 Shell/UiApp, shortcut keys, front-page fallback, Shell access, serial
-mirroring, or a completed OS handoff. Those are the first checks for the next
-board run, together with capturing the exact build and flash-image hashes and
-distinguishing serial-console output from linear-framebuffer output.
+mirroring, USB enumeration after the pool-ownership fix, or a completed OS
+handoff. Those are the first checks for the next board run, together with
+capturing the exact build and flash-image hashes and distinguishing
+serial-console output from linear-framebuffer output.

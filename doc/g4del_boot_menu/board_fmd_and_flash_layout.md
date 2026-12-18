@@ -81,6 +81,11 @@ flowchart TB
   end
 ```
 
+The retained historical flash-map SVG is the older static view of the same
+64 MiB layout:
+
+![G4DEL 64 MiB flash map](../g4del/images/flash-map.svg)
+
 ## Preservation and build-input rules
 
 ### `SI_DESC`
@@ -129,6 +134,45 @@ flowchart TB
 - `FMAP` and `COREBOOT` complete the BIOS region. Coreboot places its CBFS in
   the remaining `COREBOOT` area; the payload and FSP images are inside that
   CBFS rather than in the factory `SI_ALL` area.
+
+## Power-isolation ROM generator
+
+`util/g4del_power_isolation.py` prepares byte-controlled diagnostic ROM
+variants for the reported preboot power failure. It is a host-side image
+generator, not a flasher and not a board test.
+
+| Item | Value |
+| --- | --- |
+| ROM size | `0x04000000` (64 MiB) |
+| Descriptor | `0x0000000..0x00001000` |
+| GbE | `0x00001000..0x00003000` |
+| ME | `0x00003000..0x02ff0000` |
+| PT / BIOS boundary | `0x02ff0000` / `0x03000000` |
+| SMMSTORE end | `0x03040000` |
+| HAP byte offset | `0x1d6` |
+| Intel descriptor signature | `0x5aa5f00f` |
+| Working reference SHA-256 | `50001ff4303e7852b14f9e0ec7013d8e0db6cc9737db2f64f94f201bd4a0789d` |
+| Failed reference SHA-256 | `cb0aae73fcaefdbf0d80d2e3ce05b6cc21709ea21e2dfb7b7323a7399a345d66` |
+
+The script validates the reference size and SHA-256, computes changed regions,
+and can inspect the result with `cbfstool` for `SI_DESC`, `SI_BIOS`,
+`SMMSTORE`, and `COREBOOT`. It writes variants only under the requested output
+path. The HAP and descriptor-permission differences remain a **hypothesis**
+until a controlled flash, readback, and board capture establish an effect.
+
+## Factory inspection tools
+
+| Tool | What it establishes | Boundary |
+| --- | --- | --- |
+| `util/g4del_stock.py` | 64 MiB size, Intel descriptor signature, and presence/layout of `SI_DESC`, `SI_BIOS`, `SMMSTORE`, and `COREBOOT`; extraction/comparison support. | It does not prove the input is a G4DEL factory image or that a server contains it. Expected SMMSTORE/BOOTSPLASH sizes are `0x40000`/`0x100000`. |
+| `doc/inspection/inspect_server_bin.py` | Read-only IFD/FMAP/region inspection, including signatures and region names. | It expects a 64 MiB image and records the reference SHA-256 `db303ef4cefe79372f508f061d4dafe79cb5d98cfcb84127a7297b4c88100465`; it does not flash or modify. |
+| `util/g4del_bios_inventory.py` | Converts a UEFIExtract report into a metadata-only BIOS tree CSV. | It does not export firmware payloads or establish runtime behavior. |
+| `ifdtool` / `cbfstool` | Descriptor/FMAP and CBFS/layout checks on a built or extracted image. | A successful layout check is not a full-chip readback. |
+
+SPI flash-operation tracing in `src/drivers/spi/spi_flash.c` records the actual
+read/write/erase operations during a diagnostic run. It can show which offsets
+were touched; it cannot by itself establish that a board reached or survived
+the operation.
 
 ## Provenance workflow
 

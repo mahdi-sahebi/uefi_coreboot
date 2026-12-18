@@ -4,7 +4,34 @@ This page records the issues addressed by the 127-commit coreboot range and
 the paired EDK2 work, and distinguishes **source/build fixes** from board
 results. It is not a claim that any previously reported failure is resolved
 on hardware. The full chronological commit index is in
-[commit_audit.md](commit_audit.md).
+[commit_audit.md](commit_audit.md); terms are defined in
+[glossary.md](glossary.md), and image provenance is indexed in
+[evidence_and_images.md](evidence_and_images.md).
+
+## Historical problem ledger status
+
+The older [problem ledger](../g4del/problem_ledger.md) covers a 105-commit
+snapshot. This table carries its P01-P16 items forward with the current
+127-commit disposition; it does not replace the detailed evidence records.
+
+| ID | Problem | Current disposition |
+| --- | --- | --- |
+| P01 | Board identity and inherited support | Dedicated G4DEL target exists; populated sockets/DIMMs/PCIe/UART wiring still need board capture. |
+| P02 | Reported preboot failure and descriptor hypotheses | Unresolved; power-isolation variants exist, but no controlled board result is recorded here. |
+| P03 | Factory-region preservation and image identity | Tools and layout are verified; the flashed chip still needs a full readback. |
+| P04 | Serial/SOL routing and missing checkpoints | COM2/SUART1 at `0x2f8` is configured; physical continuity is unverified. |
+| P05 | VGA text memory, framebuffer, and GOP | Framebuffer/splash path is configured; visible output and handoff remain unverified. |
+| P06 | PEI memory and HOB validity | Paired EDK2 low-memory correction exists; current PEI/HOB runtime result is unverified. |
+| P07 | SMMSTORE and FTW | Geometry/checks and trace points exist; variable persistence and FTW behavior need a board test. |
+| P08 | DXE dispatch and CPU initialization | Checkpoints were added; completion on the current image is not established. |
+| P09 | USB inventory and diagnostics | Pool-ownership/format fixes and diagnostics are in source; enumeration/keyboard/storage remain unverified. |
+| P10 | Menu, console input, and Shell | Menu/Shell are packaged; visible selection and usable input remain unverified. |
+| P11 | Fedora, Kali, Ubuntu, and Windows boot reports | Kali low-memory failure is located and corrected in source; post-fix boot and Windows evidence are missing. |
+| P12 | EBS trace hid image identity | Readable path/options and cleanup checkpoints were added; physical trace remains unverified. |
+| P13 | Capture, revision, and flashed-image provenance | Still unresolved for older captures; every new capture needs revisions, build hash, and readback hash. |
+| P14 | ACPICA unresolved namespace references | Observed under Fedora; domain-map diagnostics exist, but cause and impact are unresolved. |
+| P15 | Missing VT-d devices during Xeon-SP ACPI generation | Assertions are replaced with warning-and-skip; generated tables and OS IOMMU behavior remain unverified. |
+| P16 | Kali real-mode trampoline has no low memory | Paired EDK2 `3164a9ddbb` adds `TESTED`; the flashed image's EFI map and Kali boot remain unverified. |
 
 ## Coreboot and payload bring-up fixes
 
@@ -51,6 +78,29 @@ The following changes live in the paired EDK2 checkout, not in the coreboot
 - `a563369428` and `11ab134819` add diagnostics while documenting observed
   findings; the diagnostics can make future captures more decisive, but do
   not by themselves establish a root cause.
+
+## Commit-body rationale and investigation notes
+
+Commit bodies add intent that is not visible in a subject-only audit. They are
+still source/build evidence unless a board capture is named.
+
+| Change or group | Why it was made | Evidence boundary |
+| --- | --- | --- |
+| `217e425241` handoff checkpoints | Add device-init, table-generation, payload-load, and EDK2-jump checkpoints so a stopped boot can be localized; preserve local EDK2 edits and validate with the paired serial diagnostics in `912f818124`. | Source/build and a recorded EDK2 diagnostic revision; not a new G4DEL boot result. |
+| `ea54e520f5`, `5336bacb05`, `45a926bece` board/flash work | Register a dedicated G4DEL target and `board.fmd`, preserve the optional device-expansion region, and build from tracked descriptor/ME/GbE inputs instead of relying on an untracked factory layout. | Layout/build verified; provenance of inherited blobs and the currently flashed image remain unverified. |
+| `112ed6ccd0`, `93faf3970e`, `d32d63c4a2`, `fc85dbc938`, `ea4d356f2c` serial route | Correct the inherited SPC741D8 AST2600 Super I/O/SUART routing and align COM2/SOL with the G4DEL wiring. | Source/build configured; physical route and reset-to-OS continuity unverified. |
+| `8883575ce8` FSP-M SOL routing | Send early FSP-M diagnostics to the selected UART so pre-payload failures are visible on SOL. | Source path; no retained FSP-M trace for the current image. |
+| `1924a990cf`, `0ce10710fb`, `d7f2559bd3`, `1e82c16b14`, `b72855dde2` graphics | Initialize/export a linear framebuffer, pass geometry to EDK2, and package/configure the splash for the pre-GOP and GOP paths. | Build/configuration; display, logo, and ExitBootServices restore are unverified. |
+| `aa5a13cfeb` USB diagnostic default | Stop building the experimental USB inventory overlay by default after the investigation, while retaining linear graphics. | Payload source/build; the normal USB path and keyboard still need a board test. |
+| `a563369428`, `11ab134819` OS/ACPI diagnostics | Make the launched EFI path and ACPI domain names visible so a Linux stop can be tied to a specific image and namespace object. | Diagnostic source; not a root-cause or OS-fix claim. |
+| `5e52d84265` VT-d assertions | Missing per-domain VT-d devices in inherited Xeon-SP ACPI generation aborted firmware; warn and skip absent ATSR/RHSA/DRHD entries instead. | Source diff; generated tables and OS IOMMU behavior unverified. |
+| SPI flash-operation tracing | Trace the actual SPI operations during preboot-failure isolation instead of inferring them from the final image. | Diagnostic source; no controlled board result is recorded here. |
+| `559342bf24`, `672c88d7a1`, `6218830f6a` reproducible banner | The `__DATE__`/`__TIME__` path broke `-Werror=date-time` and changed the banner on every rebuild; use the coreboot build timestamp and version/banner source. | Build reproducibility; visible banner output unverified. |
+| `0617cfac40`, `acf87303ec` FSP split | Hosts that provide only `python3` failed the `SplitFspBin.py` invocation; use `python3` and keep the corrected call after integration. | Build/source; host still needs the script and its dependencies. |
+| `2efa43b42b` logo conversion | Avoid the legacy ImageMagick `convert` dependency by adding a Pillow-based BMP fallback accepted by the EDK2 build. | Build-time packaging; visual splash unverified. |
+| `7e0ea4b876` portable submodule URL | Remove a local checkout path from the submodule URL so a clean clone does not depend on the developer's filesystem. | Tracked configuration; normal network/submodule availability still required. |
+| `d152dd9bbf` EDK2 branch switch | Point the build at `origin/feature/boot-menu` so the timed menu/front-page work is selected instead of the older OS-startup branch. | Defconfig; a branch reference is not an immutable revision, so record the resolved EDK2 HEAD per build. |
+| Paired EDK2 USB inventory fix | `UsbGetSupportedLanguages()` returned a bus-driver-owned table that the G4DEL inventory freed; retain that table and free only the string from `UsbGetStringDescriptor()`. Also fix the row formatter's missing descriptor-status conversion. | Source fix; the 2026-11-02 SOL capture showed pool assertions, but a post-fix board capture is still required. |
 
 ## Remaining unresolved items
 

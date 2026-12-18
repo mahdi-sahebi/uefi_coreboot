@@ -11,13 +11,18 @@ visible menu, a working keyboard, or a booted operating system.
 - Coreboot repository: `/home/uefi/workspace/uefi_coreboot`.
 - Merge base of `dasharo` and `HEAD`:
   `f1306aef2b17fd2d2e9fec0024b0b4812309767a`.
-- First commit in `dasharo..HEAD`:
+- First firmware commit:
   `7c16974602ba86b18ba4bf767b2b37b64b5d95bf`.
-- Documentation cutoff: `aa5a13cfebf51b124cb66c553e3ffbc0c3429bef`.
-- Range size: **127 commits**, including **9 merge commits**.
+- Firmware audit cutoff: `aa5a13cfebf51b124cb66c553e3ffbc0c3429bef`.
+- Firmware range size: **127 commits**, including **9 merge commits**.
   - `1` commit at the start (`7c16974602`),
   - `105` commits in `7c16974602..8abea92b96`,
-  - `21` commits in `8abea92b96..HEAD`.
+  - `21` commits in `8abea92b96..aa5a13cfeb`.
+- Documentation-only commits after the firmware cutoff are excluded from the
+  127-commit count. `67c29af5c1` is the first such commit; it created this
+  directory. At the time of that commit, `dasharo..67c29af5c1` contained 128
+  commits: 127 firmware commits plus that documentation commit. Later edits
+  to this directory are likewise documentation-only.
 - The earlier [G4DEL notes](../g4del/README.md) preserve dated investigation
   reports and a 105-commit history snapshot through
   `8abea92b9663bffe84bd962344d9acf13f92a146`. Some later dated reports and the
@@ -107,12 +112,39 @@ must not be used as proof that the board is running this firmware.
 - **Inferred:** plausible explanation not isolated by a test.
 - **Unresolved:** evidence is missing, contradictory, or insufficient.
 
+## Coverage map
+
+| Area | What is covered here | What remains unproven |
+| --- | --- | --- |
+| Board identity and inherited support | Target, socket/DIMM/IIO maxima, ASPEED VGA match, and the distinction between configured and populated hardware. | Actual board revision, socket population, DIMM map, PCIe topology, and vendor-specific GPIOs. |
+| Boot chain | Reset/early stages, FSP-M/S handoff, coreboot tables, payload load, SEC/PEI/DXE/BDS, and OS handoff. | End-to-end runtime continuity on this board. |
+| Serial and SOL | AST2600 Super I/O setup, COM1/COM2 decode, SUART1 at `0x2f8`, 115200 8N1, and dual-UART EDK2 diagnostics. | Physical UART route and SOL continuity from reset to OS. |
+| Flash and preservation | 64 MiB IFD/FMAP map, ME/GbE/Device Exp1 preservation, SMMSTORE, BOOTSPLASH, and factory inspection tooling. | Contents of the currently flashed SPI and behavior of every preserved blob. |
+| Graphics | Linear framebuffer selection, coreboot table export, splash packaging, and the historical EDID fallback. | GOP modes, logo visibility, and save/restore across ExitBootServices. |
+| Boot menu and front page | Timed boot list, first-device highlight, filtering, shortcuts, Shell, power actions, and front-page fallback. | Rendering, keyboard input, timeout expiry, and selection behavior. |
+| USB and OS startup | xHCI/USB inventory checkpoints, the pool-ownership fix, and the Kali/Ubuntu capture boundaries. | USB enumeration on the current image and a repeatable OS boot. |
+| Diagnostics and tooling | Source checkpoints, SPI tracing, image inspectors, power-isolation ROM generator, and evidence labels. | That a diagnostic ROM changes the reported preboot behavior. |
+
+## Feature inventory
+
+| Feature | Current implementation | Evidence status |
+| --- | --- | --- |
+| EDK2 timed boot-device list | `BootManagerMenuApp` filters entries, highlights the first device, counts down, and handles selection/Shell/power shortcuts. | Static source and build; no hardware menu capture for this revision. |
+| Dasharo front page | `FrontPage` provides Boot Menu, UEFI Settings, UEFI Shell, and Continue. | Static source; rendering/input not verified. |
+| Serial/SOL diagnostics | Coreboot and EDK2 checkpoints use the configured `0x2f8` path; dual-UART and serial redirection are enabled. | Build/source verified; physical continuity unverified. |
+| Linear framebuffer and splash | Generic linear framebuffer, coreboot table geometry, CBFS `logo.bmp`, and EDK2 graphical path. | Packaged/configured; display output unverified. |
+| SMMSTORE variables | 256 KiB preserve region with SMMSTORE v2. | Layout/source verified; runtime persistence unverified. |
+| USB inventory diagnostics | BSP-only overlay is disabled by default after `aa5a13cfeb`; the source retains connect/settle and pool-ownership fixes. | Source/build verified; no new hardware capture. |
+| Factory and power-isolation tooling | Read-only image inspectors, region comparison, and byte-controlled ROM variant generation. | Tooling and pinned hashes verified; board effect unverified. |
+
 ## Documents
 
 1. [Boot enablement, serial/SOL, graphics, and boot menu](boot_enablement.md)
 2. [Problems, source fixes, and remaining verification](bugs_and_fixes.md)
 3. [Board flash descriptor layout and preservation rules](board_fmd_and_flash_layout.md)
 4. [Complete 127-commit audit and EDK2 appendix](commit_audit.md)
+5. [Entities, glossary, and keyword map](glossary.md)
+6. [Diagrams, images, and capture evidence](evidence_and_images.md)
 
 Related historical material:
 
@@ -140,6 +172,11 @@ Related historical material:
 | `payloads/external/edk2/Kconfig.dasharo` | `EDK2_HAVE_2ND_UART`, `EDK2_DUAL_SERIAL_DEBUG`, redirection, SOL strings, graphical capsule progress. |
 | `src/soc/intel/xeon_sp/uncore_acpi.c` | Missing-domain-safe VT-d DMAR/ATSR/RHSA generation. |
 | `src/soc/intel/xeon_sp/acpi.c` | `ACPI DOMAIN MAP` diagnostic output. |
+| `src/drivers/spi/spi_flash.c` | Diagnostic SPI read/write/erase operation tracing. |
+| `util/g4del_power_isolation.py` | Host-side power-isolation diagnostic ROM generator; pinned reference hashes. |
+| `util/g4del_stock.py`, `util/g4del_bios_inventory.py` | Factory-image layout inspection and metadata-only BIOS inventory extraction. |
+| `doc/inspection/inspect_server_bin.py` | Read-only server image IFD/FMAP/region inspector. |
+| `Documentation/coreboot_logo.bmp` | Configured G4DEL CBFS `logo.bmp` source; generic coreboot artwork. |
 | `payloads/external/edk2/workspace/mahdi-sahebi/` | Paired EDK2 source (external checkout; read-only reference from coreboot history perspective). |
 
 ## Boundary for maintainers
