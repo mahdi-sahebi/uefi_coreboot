@@ -1,5 +1,9 @@
 # Gooxi G4DEL status and board test — historical snapshot
 
+![Visual table of contents for Gooxi G4DEL status and board test — historical snapshot](images/cards/g4del_status_and_test_plan.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 > The findings and test plan below record the evidence available during the
 > earlier `feature/dxe-log` investigation. The cited image hashes and test
 > outcomes are not current branch/build state. Current status is in the
@@ -171,3 +175,7 @@ Confirm that the pool assertions disappear before attributing any change
 in OS behavior to the fix. If Kali still stalls, retry with verbose kernel
 logging and then `nomodeset` to distinguish a display switch from an
 earlier kernel failure.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

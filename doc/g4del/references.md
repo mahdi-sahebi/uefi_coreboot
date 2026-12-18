@@ -1,10 +1,23 @@
 # G4DEL annotated references
 
+![Visual table of contents for G4DEL annotated references](../images/cards/g4del-references.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 These links are intended to explain standards, upstream behavior, and where
 to ask project questions. They are not evidence that a feature works on this
 server. Board-specific claims must cite a source revision, named build, or
 dated capture in the [problem ledger](problem_ledger.md). Last checked while
 preparing this note: 2026-11-16.
+
+## Reference map
+
+| Topic | Start with | Use boundary |
+| --- | --- | --- |
+| Coreboot boot stages and storage | [Architecture](https://doc.coreboot.org/getting_started/architecture.html), [CBFS](https://doc.coreboot.org/lib/cbfs.html), [Flashmap](https://doc.coreboot.org/lib/flashmap.html) | General upstream behavior, not G4DEL proof. |
+| UEFI/PI interfaces | [UEFI specifications](https://uefi.org/specifications), [PI 1.8 Errata A](https://uefi.org/specs/PI/1.8A/) | Explains interfaces; board claims still need captures. |
+| Intel FSP and board context | [FSP overview](https://www.intel.com/content/www/us/en/support/articles/000094560/processors/intel-xeon-processors.html), [Gooxi family manual](https://www.gooxi.us/uploadfiles/2024/01/20240122163352960.pdf) | Family/background context only. |
+| Linux handoff | [Kernel parameters](https://docs.kernel.org/7.2/admin-guide/kernel-parameters.html), [EFI stub](https://docs.kernel.org/6.12/admin-guide/efi-stub.html) | Explains OS-side behavior; not proof of a firmware defect. |
 
 ## Coreboot
 
@@ -101,3 +114,7 @@ preparing this note: 2026-11-16.
   When raising a new discussion, include exact commits, ROM/readback hashes,
   hardware revision, BMC/SOL setup, and unedited logs while excluding
   proprietary firmware blobs and secrets.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](../g4del_boot_menu/README.md) · [Glossary](../g4del_boot_menu/glossary.md) · [Evidence and images](../g4del_boot_menu/evidence_and_images.md) · [Commit audit](../g4del_boot_menu/commit_audit.md)

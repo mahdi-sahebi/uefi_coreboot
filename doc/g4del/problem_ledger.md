@@ -1,5 +1,9 @@
 # G4DEL problem and evidence ledger
 
+![Visual table of contents for G4DEL problem and evidence ledger](../images/cards/g4del-problem_ledger.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 > **Historical-scope notice (2026-12-17).** This ledger preserves the
 > 105-commit/`8abea92b96` investigation baseline and dated evidence additions;
 > it is not a complete 127-commit inventory. Current boot-menu, serial/SOL,
@@ -498,3 +502,7 @@ latest integrated build and physical board evidence are described separately.
 - **References:** [current Kali trace record](../g4del_kali_boot_trace.md),
   [factory inventory](factory_image_inventory.md),
   [Dasharo log capture guide](https://docs.dasharo.com/common-coreboot-docs/dumping_logs/).
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](../g4del_boot_menu/README.md) · [Glossary](../g4del_boot_menu/glossary.md) · [Evidence and images](../g4del_boot_menu/evidence_and_images.md) · [Commit audit](../g4del_boot_menu/commit_audit.md)

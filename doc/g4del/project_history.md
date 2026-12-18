@@ -1,5 +1,9 @@
 # G4DEL engineering history
 
+![Visual table of contents for G4DEL engineering history](../images/cards/g4del-project_history.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 > **Historical-scope notice (2026-12-17).** This timeline preserves the
 > original 105-commit/`8abea92b96` history snapshot and its milestone prose.
 > The complete 127-commit index through `aa5a13cfeb`, including payload
@@ -237,3 +241,7 @@ non-merge source changes.
 | 2026-11-17 | [`5e52d84265`](https://github.com/mahdi-sahebi/uefi_coreboot/commit/5e52d8426503d17fb30e55bae27c3f6bb238d90c) | Fix missing Xeon-SP VT-d ACPI devices |
 | 2026-11-17 | [`3adf1ca970`](https://github.com/mahdi-sahebi/uefi_coreboot/commit/3adf1ca97003900d3a3be357d1e052c385b8cb09) | Document latest G4DEL boot captures |
 | 2026-11-17 | [`8abea92b96`](https://github.com/mahdi-sahebi/uefi_coreboot/commit/8abea92b9663bffe84bd962344d9acf13f92a146) | Document expanded OS startup trace and upstream findings |
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](../g4del_boot_menu/README.md) · [Glossary](../g4del_boot_menu/glossary.md) · [Evidence and images](../g4del_boot_menu/evidence_and_images.md) · [Commit audit](../g4del_boot_menu/commit_audit.md)

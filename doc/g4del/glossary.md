@@ -1,5 +1,9 @@
 # G4DEL firmware glossary and keywords
 
+![Visual table of contents for G4DEL firmware glossary and keywords](../images/cards/g4del-glossary.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 Definitions describe how a term is used in these notes. External references
 explain the general interface or standard; they do not prove a specific G4DEL
 implementation. Board-specific source and evidence are indexed in the
@@ -51,3 +55,7 @@ implementation. Board-specific source and evidence are indexed in the
 `FSP`, `FTW`, `GOP`, `HOB`, `IFD`, `IIO`, `Kconfig`, `LPC`, `PE/COFF`, `PEI`,
 `SEC`, `SMM`, `SMMSTORE`, `SMRAM`, `SOL`, `SPI`, `Super I/O`, `UART`, `UEFI
 load options`, `UEFI Shell`, `USB`, `xHCI`.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](../g4del_boot_menu/README.md) · [Glossary](../g4del_boot_menu/glossary.md) · [Evidence and images](../g4del_boot_menu/evidence_and_images.md) · [Commit audit](../g4del_boot_menu/commit_audit.md)

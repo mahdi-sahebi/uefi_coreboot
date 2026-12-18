@@ -18,6 +18,79 @@ necessary in the target application, reducing the amount of code and
 flash space required.
 
 
+Gooxi G4DEL documentation
+--------------------------
+
+This repository contains the Gooxi G4DEL coreboot/EDK2 bring-up record,
+source-level findings, dated capture evidence, and the 127-commit firmware
+audit. Start with the [documentation index](doc/README.md) and the
+[current G4DEL guide](doc/g4del_boot_menu/README.md).
+
+![G4DEL documentation map](doc/images/g4del-doc-map.png)
+
+*PNG documentation map; use the ordered lists below for navigation.*
+
+### Change hierarchy: `dasharo` to current code
+
+1. **Baseline from `dasharo`** — The documented firmware range starts at merge base `f1306aef2b17fd2d2e9fec0024b0b4812309767a`, with `7c16974602` as the first range entry. [Commit audit](doc/g4del_boot_menu/commit_audit.md#all-127-commits)
+2. **Payload and build foundation** — Early commits establish EDK2 payload integration, debug configuration, build prerequisites, and portable source inputs. [Commit summary](doc/g4del_boot_menu/commit_audit.md#category-summary) · [Revision scope](doc/g4del_boot_menu/README.md#revision-scope)
+3. **Serial and SOL routing** — Coreboot and EDK2 diagnostics are aligned on AST2600 Super I/O at `0x2e/0x2f` with SUART1/COM2 at `0x2f8` and 115200 baud. [Serial and SOL](doc/g4del_boot_menu/boot_enablement.md#serial-and-sol)
+4. **G4DEL board target and flash layout** — `ea54e520f5` registers the G4DEL target and 64 MiB `board.fmd`, then preservation and tracked build-input handling are added. [Flash layout](doc/g4del_boot_menu/board_fmd_and_flash_layout.md) · [Factory inventory](doc/g4del/factory_image_inventory.md)
+5. **Diagnostics and source fixes** — FSP, ACPI, VT-d, OS-handoff, SPI, and power-isolation diagnostics are added while runtime results remain separate. [Problems and fixes](doc/g4del_boot_menu/bugs_and_fixes.md) · [Power-isolation generator](doc/g4del_boot_menu/board_fmd_and_flash_layout.md#power-isolation-rom-generator) · [Capture register](doc/g4del_serial_vga_capture_register.md)
+6. **Graphics, splash, and USB** — Linear-framebuffer export, splash packaging, and USB diagnostic fixes are integrated into the payload image. [Graphics and framebuffer](doc/g4del_boot_menu/boot_enablement.md#graphics-and-framebuffer) · [USB diagnostics](doc/g4del_boot_menu/boot_enablement.md#usb-diagnostics-and-enumeration) · [Capture update](doc/g4del_latest_capture_2026-11-22.md)
+7. **Paired EDK2 integration** — Coreboot pins and merges the external `feature/boot-menu` payload, recorded at `af8f0175a95783f64322ad3787ad45e3558b47e2`. [Paired EDK2 changes](doc/g4del_boot_menu/commit_audit.md#paired-edk2-changes) · [Glossary](doc/g4del_boot_menu/glossary.md)
+8. **Menu, front page, and Shell** — `d152dd9bbf` selects `origin/feature/boot-menu`, and paired EDK2 commits add the timed boot-device list, Dasharo front page, shortcuts, and Shell path. [Boot menu and front page](doc/g4del_boot_menu/boot_enablement.md#boot-menu-and-front-page)
+9. **Current cutoff and evidence boundary** — `aa5a13cfeb` closes the 127-commit firmware range by disabling the default USB diagnostic overlay while retaining linear graphics; later changes are documentation-only. [Current status](doc/g4del_boot_menu/README.md#current-status) · [Unresolved items](doc/g4del_boot_menu/bugs_and_fixes.md#remaining-unresolved-items) · [Evidence and images](doc/g4del_boot_menu/evidence_and_images.md)
+
+### Documentation sections
+
+1. **Documentation index** — Navigation across current guidance, historical reports, tooling, planning, and the change log; open [doc/README.md](doc/README.md).
+2. **Current G4DEL guide** — The scoped reference for source/build status, local artifacts, coverage, boundaries, and source map; open [the guide](doc/g4del_boot_menu/README.md).
+3. **Build and inspection** — Host packages, configuration, factory-image inputs, ROM build/inspection, serial/SOL, and HOB handoff; open [build.md](doc/build.md).
+4. **Boot enablement** — Serial/SOL, graphics, front page, boot menu, shortcuts, and Shell behavior; open [boot_enablement.md](doc/g4del_boot_menu/boot_enablement.md).
+5. **Problems and fixes** — P01–P16 status, source fixes, commit rationale, and remaining verification; open [bugs_and_fixes.md](doc/g4del_boot_menu/bugs_and_fixes.md).
+6. **Flash layout and tooling** — `board.fmd`, preservation rules, factory inspection, and power-isolation generation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
+7. **Complete commit audit** — All 127 firmware commits through `aa5a13cfeb`, the paired 30-commit EDK2 appendix, and a categorized change-title summary; open [commit_audit.md](doc/g4del_boot_menu/commit_audit.md) or jump to the [change-title summary](doc/g4del_boot_menu/commit_audit.md#change-title-summary).
+8. **Glossary and entities** — Board entities, firmware terms, and keyword search map; open [glossary.md](doc/g4del_boot_menu/glossary.md).
+9. **Diagrams and evidence** — PNG diagrams, visual cards, asset provenance, and screenshot limits; open [evidence_and_images.md](doc/g4del_boot_menu/evidence_and_images.md).
+10. **Historical records** — Dated G4DEL captures, engineering timeline, problem ledger, OS/Kali traces, and old reports; open [doc/g4del/README.md](doc/g4del/README.md).
+11. **Plan and progress** — Historical bring-up plan with an evidence-based checklist distinguishing source/build work from hardware verification; open [plan.md](doc/plan.md#progress-tracker).
+
+### Firmware concept sections
+
+These eight pages are separate technical sections in dependency order, from the UEFI/payload model through flash, storage, and display:
+
+1. **UEFI concepts** — Coreboot-to-EDK2 handoff, PI phases, HOBs, protocols, firmware volumes, GOP, and BDS; open [uefi_concepts.md](doc/g4del_boot_menu/uefi_concepts.md).
+2. **menuconfig and updated Dasharo→G4DEL parameters** — Kconfig navigation, G4DEL settings, and configuration changes from the Dasharo baseline; open [menuconfig.md](doc/g4del_boot_menu/menuconfig.md).
+3. **CBMEM** — Dynamic CBMEM allocation, console, coreboot-table records, and EDK2 `CbParseLib` translation; open [cbmem.md](doc/g4del_boot_menu/cbmem.md).
+4. **Flash Descriptor** — Intel IFD region windows, `ifdtool` decoding, preservation, and the G4DEL flash map; open [flash_descriptor.md](doc/g4del_boot_menu/flash_descriptor.md).
+5. **board.fmd** — FMD syntax, exact 64 MiB region offsets and sizes, FMAP metadata, and layout validation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
+6. **ME/CSE** — The `SI_ME` region, FPT/BPDT/CPD metadata, local input limits, and CSE tooling; open [me_cse.md](doc/g4del_boot_menu/me_cse.md).
+7. **SMMSTORE** — SMM-mediated persistent storage, v1/v2 commands, EDK2 FV/variable-store wrapper, and UEFI variable persistence; open [smmstore.md](doc/g4del_boot_menu/smmstore.md).
+8. **Boot splash** — The `BOOTSPLASH` CBFS region, coreboot logo packaging, `LB_TAG_LOGO` handoff, EDK2 logo path, and display evidence limits; open [boot_splash.md](doc/g4del_boot_menu/boot_splash.md).
+
+### Documentation delivery checklist
+
+- [x] Generate PNG diagrams, the documentation map, and one visual summary card for every `doc/**/*.md` page — [evidence sections](doc/g4del_boot_menu/evidence_and_images.md#generated-documentation-pngs).
+- [x] Update every documentation page and README index with PNGs, tables, source links, navigation, and change logs — [documentation index](doc/README.md).
+- [x] Present the ordered `dasharo`-to-current change hierarchy and one-sentence section descriptions in this root README — [change hierarchy](#change-hierarchy-dasharo-to-current-code).
+- [x] Validate Markdown links and anchors, table structure, PNG coverage, and `git diff --check` — [plan tracker](doc/plan.md#progress-tracker).
+
+### Documentation change log
+
+| Date | Change | Links |
+| --- | --- | --- |
+| 2026-12-20 | Added FMAP and Intel Flash Descriptor C structures, field offsets, observed map/master/strap values, and valid reference links. | [Flash layout](doc/g4del_boot_menu/board_fmd_and_flash_layout.md), [Flash Descriptor](doc/g4del_boot_menu/flash_descriptor.md) |
+| 2026-12-20 | Merged the duplicate `board.fmd` guide into the existing flash-layout reference, preserving FMD syntax, exact offsets, the BIOS-region diagram, validation commands, and preservation/tooling policy. | [Flash layout](doc/g4del_boot_menu/board_fmd_and_flash_layout.md) |
+| 2026-12-20 | Added eight separate firmware concept pages for UEFI concepts, menuconfig/parameter changes, CBMEM, Flash Descriptor, board.fmd, ME/CSE, SMMSTORE, and boot splash, with layout PNGs, source links, visual cards, and ordered navigation. | [UEFI concepts](doc/g4del_boot_menu/uefi_concepts.md), [menuconfig](doc/g4del_boot_menu/menuconfig.md), [CBMEM](doc/g4del_boot_menu/cbmem.md), [Flash Descriptor](doc/g4del_boot_menu/flash_descriptor.md), [board.fmd](doc/g4del_boot_menu/board_fmd_and_flash_layout.md), [ME/CSE](doc/g4del_boot_menu/me_cse.md), [SMMSTORE](doc/g4del_boot_menu/smmstore.md), [boot splash](doc/g4del_boot_menu/boot_splash.md) |
+| 2026-12-19 | Added a categorized change-title summary for the coreboot and paired EDK2 ranges. | [Change-title summary](doc/g4del_boot_menu/commit_audit.md#change-title-summary) |
+| 2026-12-19 | Added a build and inspection guide, linked the EDK2 custom-library/VGA example, and regenerated the build summary card. | [Build guide](doc/build.md), [visual card](doc/images/cards/build.png) |
+| 2026-12-18 | Added the ordered `dasharo`-to-current change hierarchy, one-sentence documentation sections, and a checked documentation-delivery checklist to the root README. | [Change hierarchy](#change-hierarchy-dasharo-to-current-code) |
+| 2026-12-18 | Added an evidence-based tick/progress tracker to the bring-up plan; source/build items are checked and hardware/readback items remain open. | [Plan](doc/plan.md#progress-tracker) |
+| 2026-12-18 | Added PNG documentation map and visual summary cards for all `doc/**/*.md` pages, tables and navigation links across the documentation, and README change logs. | [Documentation map](doc/images/g4del-doc-map.png), [doc index](doc/README.md) |
+| 2026-12-18 | `c6b6e7a198` expanded glossary, evidence/images, P01-P16 status, commit-body rationale, and power-isolation/tooling coverage. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc) |
+| 2026-12-17 | `67c29af5c1` created the current G4DEL boot-menu guide and complete 127-commit firmware audit. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/67c29af5c11912dbc5246a033c871f5b60a55bd9) |
+
 Source code
 -----------
 

@@ -1,5 +1,9 @@
 # Gooxi G4DEL boot-menu and firmware bring-up
 
+![Visual table of contents for Gooxi G4DEL boot-menu and firmware bring-up](../images/cards/g4del_boot_menu-README.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This directory is the current reference for the Gooxi G4DEL coreboot/EDK2
 port. It covers the complete coreboot commit range through the `feature/boot-menu`
 payload integration and separates source/build evidence from physical-board
@@ -102,16 +106,6 @@ The ROM layout was also checked with the built `cbfstool`; see
 [board_fmd_and_flash_layout.md](board_fmd_and_flash_layout.md). These hashes
 must not be used as proof that the board is running this firmware.
 
-## Evidence vocabulary
-
-- **Reported:** an operator's description without a matching retained trace.
-- **Observed:** visible in a named board log, screenshot, or video, with its
-  date and known image identity.
-- **Verified statically:** established by source inspection, a build, image
-  inspection, or hash comparison; not a physical runtime result.
-- **Inferred:** plausible explanation not isolated by a test.
-- **Unresolved:** evidence is missing, contradictory, or insufficient.
-
 ## Coverage map
 
 | Area | What is covered here | What remains unproven |
@@ -139,12 +133,27 @@ must not be used as proof that the board is running this firmware.
 
 ## Documents
 
+Firmware concept sections in dependency order:
+
+1. [UEFI concepts](uefi_concepts.md)
+2. [menuconfig and updated Dasharo→G4DEL parameters](menuconfig.md)
+3. [CBMEM](cbmem.md)
+4. [Flash Descriptor](flash_descriptor.md)
+5. [board.fmd and flash layout](board_fmd_and_flash_layout.md)
+6. [ME/CSE](me_cse.md)
+7. [SMMSTORE](smmstore.md)
+8. [Boot splash](boot_splash.md)
+
+Current guide pages:
+
 1. [Boot enablement, serial/SOL, graphics, and boot menu](boot_enablement.md)
 2. [Problems, source fixes, and remaining verification](bugs_and_fixes.md)
 3. [Board flash descriptor layout and preservation rules](board_fmd_and_flash_layout.md)
-4. [Complete 127-commit audit and EDK2 appendix](commit_audit.md)
-5. [Entities, glossary, and keyword map](glossary.md)
-6. [Diagrams, images, and capture evidence](evidence_and_images.md)
+4. [Complete 127-commit audit, change-title summary, and EDK2 appendix](commit_audit.md)
+5. [How to build and inspect the firmware](../build.md)
+6. [Entities, glossary, and keyword map](glossary.md)
+7. [Diagrams, images, and capture evidence](evidence_and_images.md)
+8. [EDK2 custom library and VGA example](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_custom_library_and_vga_example.md)
 
 Related historical material:
 
@@ -187,3 +196,21 @@ boot-enablement configuration, boot-menu behavior, flash layout, and the list
 of fixes that still require hardware verification. Do not rewrite dated
 captures to match later source, and do not commit proprietary factory blobs
 or full flash dumps.
+
+## Change log
+
+| Date | Change | Links |
+| --- | --- | --- |
+| 2026-12-20 | Added FMAP binary/C-structure details and Intel Flash Descriptor byte-layout, map-register, master, strap, and VSCC C-structure details. | [Flash layout](board_fmd_and_flash_layout.md), [Flash Descriptor](flash_descriptor.md) |
+| 2026-12-20 | Added decoded IFD partition count/size metadata and documented `ifdtool` and optional `binwalk` usage, offsets, and evidence boundaries. | [Flash layout](board_fmd_and_flash_layout.md#factory-inspection-tools), [Flash Descriptor](flash_descriptor.md#partition-count-and-size-metadata) |
+| 2026-12-20 | Documented how `ifdtool` scans the raw image buffer, decodes `FLMAP` section pointers/counts, and derives region count and sizes. | [Flash Descriptor](flash_descriptor.md#raw-image-reads-used-by-ifdtool) |
+| 2026-12-20 | Added a castable 4 KiB IFD raw overlay with decode helper and documented safe/useful `ifdtool` inspection flags and commands. | [Flash Descriptor](flash_descriptor.md#ifdtool-inspection-options-and-commands), [Flash layout](board_fmd_and_flash_layout.md#factory-inspection-tools) |
+| 2026-12-19 | Added a categorized change-title summary for the coreboot and paired EDK2 ranges. | [Change titles](commit_audit.md#change-title-summary) |
+| 2026-12-19 | Linked the host build/inspection guide and the EDK2 custom-library/VGA example. | [How to build](../build.md), [EDK2 library example](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_custom_library_and_vga_example.md) |
+| 2026-12-18 | Added PNG visual summary card and documentation-map links; expanded tables and cross-page navigation across the guide pages. | [Documentation map](../images/g4del-doc-map.png), [doc index](../README.md) |
+| 2026-12-18 | `c6b6e7a198` expanded glossary/evidence coverage, P01-P16 status, commit-body rationale, power-isolation/tooling detail, and 127-firmware scope wording. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc) |
+| 2026-12-17 | `67c29af5c1` created this guide and the 127-commit firmware audit. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/67c29af5c11912dbc5246a033c871f5b60a55bd9) |
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

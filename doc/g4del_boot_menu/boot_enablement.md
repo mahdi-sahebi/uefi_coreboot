@@ -1,5 +1,9 @@
 # Boot enablement: serial/SOL, graphics, and boot menu
 
+![Visual table of contents for Boot enablement: serial/SOL, graphics, and boot menu](../images/cards/g4del_boot_menu-boot_enablement.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This page describes the configuration and source-level path that the 127-commit
 coreboot branch enables for the Gooxi G4DEL, together with the paired EDK2
 `feature/boot-menu` behavior. It is **source/build verification**, not a
@@ -36,7 +40,9 @@ example after F11), BDS loads the front page.
 The retained historical flow diagram is the older capture-oriented view. Read
 it together with the current Mermaid diagram and source map:
 
-![Coreboot through EDK2 menu and Shell](../g4del/images/boot-flow.svg)
+![Coreboot through EDK2 menu and Shell](../g4del/images/boot-flow.png)
+
+*PNG rendering of the historical boot-flow diagram; [SVG source](../g4del/images/boot-flow.svg).*
 
 ### Checkpoint interpretation
 
@@ -235,3 +241,7 @@ mirroring, USB enumeration after the pool-ownership fix, or a completed OS
 handoff. Those are the first checks for the next board run, together with
 capturing the exact build and flash-image hashes and distinguishing
 serial-console output from linear-framebuffer output.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

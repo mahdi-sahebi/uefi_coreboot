@@ -1,5 +1,9 @@
 # G4DEL preboot gate and HOB capture — 2026-11-22
 
+![Visual table of contents for G4DEL preboot gate and HOB capture — 2026-11-22](images/cards/g4del_latest_capture_2026-11-22.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This note records the screenshots and SOL text supplied from
 `/home/uefi/workspace/logs/1405-08-29/1/1405-09-01/2/`. It describes this
 capture set only. The flashed image hash was not included. The SOL file's
@@ -7,6 +11,14 @@ filesystem modification time is 14:29:45 +04, while the screenshot filenames
 run from 14:38:13 through 14:47:11 +04. The SOL file ends before DXE, so it
 cannot be paired confidently with the later screenshots or verify whether
 their HOB trace was captured.
+
+## Capture snapshot
+
+| Item | Observed in this set | Limit |
+| --- | --- | --- |
+| SOL text | FSP-M/FSP-S return `0`; payload reaches SEC; the text ends before DXE. | Cannot be paired confidently with the later dashboard screenshots. |
+| DXE/BDS screenshots | 77 drivers loaded with zero failures; USB inventory and preboot checks are visible. | Screenshots do not establish a continuous same-boot SOL trace. |
+| Gate result | HOB-list check fails (`invalid/truncated list`); the dashboard waits for `B` or `R`. | No keypress or Shell interaction is shown in this set. |
 
 ## Observed boot progress
 
@@ -73,3 +85,7 @@ To test progress past the current gate, use the displayed one-time `B`
 override or rerun with `R`; record the resulting Shell/boot-manager behavior.
 Separately verify a real OS boot target and its filesystem, since this
 dashboard's readable `BootOrder` result is not an OS boot test.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)
