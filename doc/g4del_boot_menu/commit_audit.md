@@ -1,5 +1,9 @@
 # Complete commit audit
 
+![Visual table of contents for Complete commit audit](../images/cards/g4del_boot_menu-commit_audit.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This audit covers every firmware commit in the coreboot range through
 `aa5a13cfeb`:
 
@@ -289,3 +293,7 @@ documentation commit was included in `dasharo..HEAD`; later documentation
 commits add to that count without changing the firmware cutoff. Any future
 re-audit should keep the cutoff at `aa5a13cfeb` and list documentation
 commits separately rather than renumbering the firmware index.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

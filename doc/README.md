@@ -6,6 +6,21 @@ The notes are written for firmware maintainers. They distinguish source and
 build evidence from board observations; a successful build is never presented
 as proof of a successful boot.
 
+![G4DEL documentation map](images/g4del-doc-map.png)
+
+*Documentation map (PNG). Use the linked tables and lists below for navigation; the image is an index aid, not board evidence.*
+
+## Documentation map
+
+| Group | Entry point | What it covers |
+| --- | --- | --- |
+| Current technical guide | [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md) | Serial/SOL, graphics, menu/front page, flash layout, fixes, 127-commit audit, evidence, glossary. |
+| Historical capture records | [Old G4DEL overview](g4del/README.md) | Dated captures, problem ledger, engineering history, OS/Kali traces, capture register. |
+| Reference and conventions | [G4DEL glossary](g4del/glossary.md), [annotated references](g4del/references.md), [development conventions](development_conventions.md) | Terminology, upstream standards links, branch/commit conventions. |
+| Tooling and inspection | [Server image inspection](inspection/server_bin_memory_layout.md), [factory image inventory](g4del/factory_image_inventory.md) | Read-only image layout checks, factory-region inventory, tooling boundaries. |
+| Planning and reports | [Original bring-up plan](plan.md), [DXE investigation](dxe.md), [OS boot report](report.md) | Historical planning and investigation records; not current board acceptance. |
+| Repository entry point | [Root README](../README.md) | Project overview, G4DEL documentation links, and documentation change log. |
+
 ## Revision scope
 
 - Current documentation: [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md),
@@ -79,6 +94,19 @@ Use these labels consistently:
   not directly established by it.
 - **Unresolved:** evidence is missing, contradictory, or insufficient to name
   a cause.
+
+## Documentation change log
+
+| Date | Change | Links |
+| --- | --- | --- |
+| 2026-12-18 | Added an evidence-based tick/progress tracker to the bring-up plan; source/build items are checked and hardware/readback items remain open. | [Plan](plan.md#progress-tracker) |
+| 2026-12-18 | Added the ordered `dasharo`-to-current change hierarchy, one-sentence documentation sections, and checked delivery checklist to the root README; recorded documentation-delivery progress in the plan tracker. | [Root hierarchy](../README.md#change-hierarchy-dasharo-to-current-code), [plan tracker](plan.md#progress-tracker) |
+| 2026-12-18 | Added PNG documentation map and one visual summary card per `doc/**/*.md` page; added tables, PNG renderings of the retained SVGs, cross-page navigation links, and README change logs. | [Documentation map](images/g4del-doc-map.png), [visual summaries](images/cards/) |
+| 2026-12-18 | `c6b6e7a198` expanded the current guide with glossary/evidence pages, P01-P16 status, commit-body rationale, power-isolation/tooling details, and 127-firmware versus 128-branch wording. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc), [guide](g4del_boot_menu/README.md) |
+| 2026-12-17 | `67c29af5c1` created the `doc/g4del_boot_menu/` guide, canonical pages, diagrams, and the complete 127-commit firmware audit. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/67c29af5c11912dbc5246a033c871f5b60a55bd9), [audit](g4del_boot_menu/commit_audit.md) |
+
+Historical reports under `doc/g4del/` remain dated to their capture sets and
+are not rewritten as current board results.
 
 ## External link policy
 

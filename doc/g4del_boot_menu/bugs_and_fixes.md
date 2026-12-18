@@ -1,5 +1,9 @@
 # Problems, source fixes, and remaining verification
 
+![Visual table of contents for Problems, source fixes, and remaining verification](../images/cards/g4del_boot_menu-bugs_and_fixes.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This page records the issues addressed by the 127-commit coreboot range and
 the paired EDK2 work, and distinguishes **source/build fixes** from board
 results. It is not a claim that any previously reported failure is resolved
@@ -123,3 +127,7 @@ still source/build evidence unless a board capture is named.
 7. **Windows and other OS evidence.** The existing evidence set does not
    contain a matching Windows capture, and old reports retain their dated
    scope rather than being generalized.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

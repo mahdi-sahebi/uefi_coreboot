@@ -1,10 +1,23 @@
 # Boot flow, SOL, graphics, USB, menu, and Shell
 
+![Visual table of contents for Boot flow, SOL, graphics, USB, menu, and Shell](../images/cards/g4del-boot_flow_memory_map.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 > **Historical capture snapshot:** the observed serial trace and build state
 > below are tied to the 2026-08-02 capture, not to the November `fix/os-startup`
 > build. The diagrams and source explanations remain useful; current status
 > and later boot evidence are indexed in the [G4DEL guide](README.md) and
 > [problem ledger](problem_ledger.md).
+
+## At a glance
+
+| Stage | What this page explains | Evidence status |
+| --- | --- | --- |
+| Coreboot | Reset, bootblock, romstage/FSP-M, ramstage/FSP-S, and payload handoff. | Source configured; 2026-08-02 capture-specific observations remain historical. |
+| EDK2 | SEC, PEI, DXE, BDS, and menu/Shell handoff. | Source/configuration documented; later captures are indexed separately. |
+| Output paths | SOL/serial route, framebuffer, logo, and VGA diagnostics. | Configured paths do not prove visible output or a complete OS handoff. |
+| Evidence boundary | Observed, configured, and unverified labels. | The page is a snapshot, not current board acceptance. |
 
 ## Evidence labels
 
@@ -19,7 +32,9 @@ and several DXE driver returns. The final complete marker is `CpuDxe` entry;
 there is no return marker, exception, or reset reason. Treat that as the last
 observed point, not as proof of the failing instruction.
 
-![Coreboot through EDK2 menu and Shell](images/boot-flow.svg)
+![Coreboot through EDK2 menu and Shell](images/boot-flow.png)
+
+*PNG rendering of the historical boot-flow diagram; [SVG source](images/boot-flow.svg).*
 
 ## Hardware and configuration baseline
 
@@ -269,3 +284,7 @@ Required order:
 If the trace stops later, resolve the operation between its last paired
 entry/return markers. A board test passes only when the menu and Shell are
 interactive and a Shell command returns output.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](../g4del_boot_menu/README.md) · [Glossary](../g4del_boot_menu/glossary.md) · [Evidence and images](../g4del_boot_menu/evidence_and_images.md) · [Commit audit](../g4del_boot_menu/commit_audit.md)

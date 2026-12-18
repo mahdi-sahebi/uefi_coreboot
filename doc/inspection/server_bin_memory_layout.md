@@ -1,5 +1,9 @@
 # `server.bin` SPI Flash Layout and Inspection Guide
 
+![Visual table of contents for `server.bin` SPI Flash Layout and Inspection Guide](../images/cards/inspection-server_bin_memory_layout.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This guide describes the raw SPI image `/home/uefi/workspace/gooxie_bios/server.bin` from the outside in: Intel Flash Descriptor (IFD) regions, then the recognized structures within each region. The image is treated as read-only. Commands that extract or unpack data write only beneath a separate output directory.
 
 ## 1. Image identity and tools
@@ -233,3 +237,7 @@ Expected outputs for this capture are checksum `0xbaba`, and PCIR vendor `8086`,
 - A valid FV header does not prove every contained file is valid or bootable. UEFIExtract parsed the FFS tree, but its Boot Guard manifest parsing produced warnings. This guide does not claim to reverse engineer proprietary signed ME code or establish runtime flash protection.
 - High Shannon entropy can result from compression or encrypted data; entropy alone cannot distinguish them.
 - Do not flash any extracted region or modified image based only on this static layout report.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](../g4del_boot_menu/README.md) · [Glossary](../g4del_boot_menu/glossary.md) · [Evidence and images](../g4del_boot_menu/evidence_and_images.md) · [Commit audit](../g4del_boot_menu/commit_audit.md)

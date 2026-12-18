@@ -1,5 +1,9 @@
 # G4DEL OS startup diagnosis
 
+![Visual table of contents for G4DEL OS startup diagnosis](images/cards/g4del_os_startup.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 ## Current status — 2026-11-17
 
 Current coreboot tip is `5e52d8426503d17fb30e55bae27c3f6bb238d90c` on
@@ -328,3 +332,7 @@ checkpoint. Local build hashes are:
 The ROM is not confirmed as flashed: no readback hash or new hardware capture
 is available. Therefore these logs improve the next investigation; they do
 not demonstrate that Kali's reported freeze is fixed.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

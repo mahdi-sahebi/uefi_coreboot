@@ -1,5 +1,9 @@
 # G4DEL coreboot topic history
 
+![Visual table of contents for G4DEL coreboot topic history](images/cards/g4del_branch_map.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 > **Historical snapshot:** this topic-map and build record describes the
 > integration state around 2026-10-24. Its rebased topic names/commit IDs are
 > not the current branch map. For the documented current branch and complete
@@ -71,3 +75,7 @@ entire selected interval is backed by one contiguous usable range. A
 fragmented map could therefore select a hole. The available capture does not
 establish that this happened on G4DEL; the split keeps the original behavior
 and records the risk for the next memory-map trace.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

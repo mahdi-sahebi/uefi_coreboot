@@ -1,5 +1,9 @@
 # G4DEL OS Boot Failure Report
 
+![Visual table of contents for G4DEL OS Boot Failure Report](images/cards/report.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 **Updated:** 2026-12-09  
 **Status:** Source correction built; hardware verification pending.
 
@@ -86,3 +90,7 @@ See the [capture register](g4del_serial_vga_capture_register.md),
 [Kali boot trace](g4del_kali_boot_trace.md), and
 [problem ledger](g4del/problem_ledger.md) for capture-specific details and
 history.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

@@ -1,5 +1,9 @@
 # Gooxie G4DEL DXE, boot menu, and Shell investigation
 
+![Visual table of contents for Gooxie G4DEL DXE, boot menu, and Shell investigation](images/cards/dxe.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 The latest board capture is recorded in the
 [2026-11-22 preboot/HOB capture update](g4del_latest_capture_2026-11-22.md).
 
@@ -9,6 +13,14 @@ status, see the [G4DEL guide](g4del/README.md),
 [engineering history](g4del/project_history.md), and
 [problem ledger](g4del/problem_ledger.md). The old video reaching DXE Core does
 not prove current-image DXE completion or menu/Shell operation.
+
+## Investigation snapshot
+
+| Item | Recorded result | Evidence limit |
+| --- | --- | --- |
+| Main capture | October 2026 SOL/VGA shows SEC/PEI, `D4m`, later `D4k`, DXE Core entry, handle/image/GCD checkpoints, then `No Signal`. | Flashed ROM identity is unknown; the capture is historical. |
+| Current diagnosis | The GCD-to-dispatcher interval and post-GCD failure remain under investigation. | The video does not distinguish a reset from loss of display output. |
+| Implemented diagnostics | Board-selected `0x2f8` DXE UART, serial status traces, and BDS/menu/Shell checkpoints. | Local build verified; board verification pending. |
 
 ## Evidence and current result
 
@@ -64,3 +76,7 @@ The 13,720-byte `SOLHostCapture_Archive_1_01011970_08_04_54 (7).log` contains 22
 - If GCD or later memory setup fails, compare the PEI memory HOBs with the detected socket count and the inherited `CONFIG_MAX_SOCKET=1` configuration. This is a testable hypothesis from the earlier SOL assertions, not an established cause of the DXE failure.
 - SOL stops between two named DXE stages: inspect the operation between those records. If `[GX-DXE] DXE dispatcher completed` appears but `[GX-BDS] entry` does not, inspect architectural protocols and the BDS handoff.
 - `[GX-BDS]` reaches console connection but the display says `No Signal`: investigate video mode/GOP or console routing. `[GX-MENU] entry` and `[GX-SHELL] entry` distinguish application launch from an invisible user interface.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

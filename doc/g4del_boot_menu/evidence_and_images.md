@@ -1,5 +1,9 @@
 # Diagrams, images, and capture evidence
 
+![Visual table of contents for Diagrams, images, and capture evidence](../images/cards/g4del_boot_menu-evidence_and_images.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This page is the visual index for the current G4DEL documentation. It records
 which diagrams are embedded, which image assets are tracked, and which
 screenshot names exist only in historical reports. An image is evidence only
@@ -10,20 +14,20 @@ that the current build boots.
 
 The current flow is also described as Mermaid diagrams in
 [boot enablement](boot_enablement.md) and
-[flash layout](board_fmd_and_flash_layout.md). The retained SVGs below are the
-older capture-oriented diagrams; use the current text and source map for
-current behavior.
+[flash layout](board_fmd_and_flash_layout.md). The retained PNG renderings and
+SVG sources below are the older capture-oriented diagrams; use the current text
+and source map for current behavior.
 
-| Diagram | Location | Scope |
-| --- | --- | --- |
-| Coreboot through EDK2 menu and Shell | [`../g4del/images/boot-flow.svg`](../g4del/images/boot-flow.svg) | Historical boot-flow diagram from the older G4DEL notes. |
-| 64 MiB flash map | [`../g4del/images/flash-map.svg`](../g4del/images/flash-map.svg) | Factory/rebuilt flash-region map. |
-| Boot-chain Mermaid | [boot_enablement.md](boot_enablement.md#boot-chain-and-output-path) | Current source-level reset-to-OS path. |
-| Flash-map Mermaid | [board_fmd_and_flash_layout.md](board_fmd_and_flash_layout.md#flash-map-diagram) | Current resolved offsets and sizes. |
+| Diagram | PNG | Vector source | Scope |
+| --- | --- | --- | --- |
+| Coreboot through EDK2 menu and Shell | [`boot-flow.png`](../g4del/images/boot-flow.png) | [`boot-flow.svg`](../g4del/images/boot-flow.svg) | Historical boot-flow diagram from the older G4DEL notes. |
+| 64 MiB flash map | [`flash-map.png`](../g4del/images/flash-map.png) | [`flash-map.svg`](../g4del/images/flash-map.svg) | Factory/rebuilt flash-region map. |
+| Boot-chain Mermaid | [boot_enablement.md](boot_enablement.md#boot-chain-and-output-path) | Markdown/Mermaid | Current source-level reset-to-OS path. |
+| Flash-map Mermaid | [board_fmd_and_flash_layout.md](board_fmd_and_flash_layout.md#flash-map-diagram) | Markdown/Mermaid | Current resolved offsets and sizes. |
 
-![Coreboot through EDK2 menu and Shell](../g4del/images/boot-flow.svg)
+![Coreboot through EDK2 menu and Shell](../g4del/images/boot-flow.png)
 
-![G4DEL 64 MiB flash map](../g4del/images/flash-map.svg)
+![G4DEL 64 MiB flash map](../g4del/images/flash-map.png)
 
 ## Logo and firmware assets
 
@@ -100,10 +104,18 @@ files are supplied and hashed.
 | `Screenshot_20261115_171350_Bale.jpg` | `doc/g4del_kali_boot_trace.md`, `doc/g4del_os_startup.md` | External/untracked Kali image. |
 | `Screenshot_۲۰۲۶۱۱۱۵-۱۹۲۶۱۹_Bale.jpg` | `doc/g4del_kali_boot_trace.md`, `doc/g4del_os_startup.md` | External/untracked Kali image. |
 
-No G4DEL-specific `.png` screenshot is tracked under
-`doc/g4del_boot_menu/`. The current directory contains Markdown, Mermaid
-source, and links to the retained SVG assets. Do not convert a missing
-screenshot into a visual claim.
+No G4DEL-specific `.png` **capture screenshot** is tracked under
+`doc/g4del_boot_menu/`. The tracked `.png` files there and under `doc/images/`
+are generated diagrams and visual summary cards, not board screenshots. Do not
+convert a missing screenshot into a visual claim.
+
+## Generated documentation PNGs
+
+| Asset group | Files | Purpose |
+| --- | --- | --- |
+| Documentation map | [`doc/images/g4del-doc-map.png`](../images/g4del-doc-map.png) | Visual navigation aid used by the root and documentation indexes. |
+| Page summary cards | [`doc/images/cards/`](../images/cards/) (29 PNGs) | One table-of-contents card per Markdown page under `doc/`; navigation aid only. |
+| Diagram renderings | [`boot-flow.png`](../g4del/images/boot-flow.png), [`flash-map.png`](../g4del/images/flash-map.png) | Raster renderings of the retained SVG diagrams. |
 
 ## Image provenance checklist
 
@@ -119,3 +131,7 @@ For every future visual capture, record:
 A screenshot of a menu or Shell is **observed** only for that capture set. It
 does not prove the current image's countdown, key handling, USB enumeration, or
 OS boot.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

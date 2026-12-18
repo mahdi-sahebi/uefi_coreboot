@@ -1,5 +1,9 @@
 # Entities, glossary, and keyword map
 
+![Visual table of contents for Entities, glossary, and keyword map](../images/cards/g4del_boot_menu-glossary.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This page defines the board-specific names and technical terms used by the
 current G4DEL documentation. The [source map](README.md#source-map) and the
 commit audit remain authoritative for implementation claims; external links
@@ -84,3 +88,7 @@ Shell`, `UEFI payload`, `USB`, `VT-d`, `xHCI`.
   capture set and ROM identity recorded with it.
 - Do not rename `SI_DEVICEEXT` back to `SI_PT` in current documentation; the
   old name is retained only when quoting historical reports.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

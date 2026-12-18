@@ -1,5 +1,9 @@
 # Gooxi G4DEL boot-menu and firmware bring-up
 
+![Visual table of contents for Gooxi G4DEL boot-menu and firmware bring-up](../images/cards/g4del_boot_menu-README.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This directory is the current reference for the Gooxi G4DEL coreboot/EDK2
 port. It covers the complete coreboot commit range through the `feature/boot-menu`
 payload integration and separates source/build evidence from physical-board
@@ -187,3 +191,15 @@ boot-enablement configuration, boot-menu behavior, flash layout, and the list
 of fixes that still require hardware verification. Do not rewrite dated
 captures to match later source, and do not commit proprietary factory blobs
 or full flash dumps.
+
+## Change log
+
+| Date | Change | Links |
+| --- | --- | --- |
+| 2026-12-18 | Added PNG visual summary card and documentation-map links; expanded tables and cross-page navigation across the guide pages. | [Documentation map](../images/g4del-doc-map.png), [doc index](../README.md) |
+| 2026-12-18 | `c6b6e7a198` expanded glossary/evidence coverage, P01-P16 status, commit-body rationale, power-isolation/tooling detail, and 127-firmware scope wording. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc) |
+| 2026-12-17 | `67c29af5c1` created this guide and the 127-commit firmware audit. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/67c29af5c11912dbc5246a033c871f5b60a55bd9) |
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

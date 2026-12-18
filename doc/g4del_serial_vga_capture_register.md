@@ -1,5 +1,9 @@
 # G4DEL serial and VGA capture register
 
+![Visual table of contents for G4DEL serial and VGA capture register](images/cards/g4del_serial_vga_capture_register.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 ## Scope and reading guide
 
 This register indexes the serial/SOL, VGA still, and screen-recording evidence
@@ -314,3 +318,7 @@ on that branch and was selected for the successful clean build recorded
 above. No chip readback hash is present for these videos, so they cannot
 identify the exact ROM bytes. Flash and identify the replacement build on the
 board before attributing any new capture to the corrected source.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

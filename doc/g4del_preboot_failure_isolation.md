@@ -1,5 +1,9 @@
 # G4DEL power-on failure: controlled ROM comparison
 
+![Visual table of contents for G4DEL power-on failure: controlled ROM comparison](images/cards/g4del_preboot_failure_isolation.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 > **Historical report:** this controlled-comparison plan and its candidate
 > hashes describe the October 2026 preboot investigation. The hypotheses and
 > pending candidate results remain unconfirmed unless a named board test says
@@ -180,3 +184,7 @@ image:
 | 2026-10-24, reported baseline | `50001ff4303e7852b14f9e0ec7013d8e0db6cc9737db2f64f94f201bd4a0789d` | User reports verified | Host powers on after failed flash | Fans/SOL previously observed | Awaiting capture |
 | 2026-10-24, reported failure | `cb0aae73fcaefdbf0d80d2e3ce05b6cc21709ea21e2dfb7b7323a7399a345d66` | User reports verified | BMC reachable, host power fails | No fans/VGA/SOL | Awaiting capture |
 | First controlled test | `6f5261f5434c68753b8925e878d71847b8fe32c7e086bffbe730b397088def5b` | Pending | Pending | Pending | Pending |
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

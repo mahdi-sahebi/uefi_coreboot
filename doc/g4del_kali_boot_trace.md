@@ -1,5 +1,9 @@
 # G4DEL Kali boot trace record
 
+![Visual table of contents for G4DEL Kali boot trace record](images/cards/g4del_kali_boot_trace.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 **Updated:** 2026-11-26
 **Purpose:** Preserve the investigation history and provide a repeatable next
 boot capture for the Kali startup failure reported on the Gooxi G4DEL server.
@@ -692,3 +696,7 @@ and has SHA-256
 hashes identify build artifacts only; hardware acceptance still requires a
 full-chip readback, a Shell map showing the low range as Conventional, and a
 successful OS boot.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

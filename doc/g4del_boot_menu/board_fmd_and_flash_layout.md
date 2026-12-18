@@ -1,5 +1,9 @@
 # G4DEL `board.fmd` and flash layout
 
+![Visual table of contents for G4DEL `board.fmd` and flash layout](../images/cards/g4del_boot_menu-board_fmd_and_flash_layout.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 The Gooxi G4DEL target uses a 64 MiB SPI flash image (`0x04000000` bytes).
 `src/mainboard/gooxi/g4del/board.fmd` is the source layout; the build generates
 the binary FMAP and the local image was checked with `cbfstool layout`.
@@ -84,7 +88,9 @@ flowchart TB
 The retained historical flash-map SVG is the older static view of the same
 64 MiB layout:
 
-![G4DEL 64 MiB flash map](../g4del/images/flash-map.svg)
+![G4DEL 64 MiB flash map](../g4del/images/flash-map.png)
+
+*PNG rendering of the historical flash-map diagram; [SVG source](../g4del/images/flash-map.svg).*
 
 ## Preservation and build-input rules
 
@@ -191,3 +197,7 @@ Relevant historical references:
 [offline image inspection](../inspection/server_bin_memory_layout.md),
 [preboot isolation](../g4del_preboot_failure_isolation.md), and the
 [flash-layout commits](commit_audit.md#key-review-notes).
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

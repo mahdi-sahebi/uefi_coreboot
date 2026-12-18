@@ -1,5 +1,9 @@
 # Development Conventions
 
+![Visual table of contents for Development Conventions](images/cards/development_conventions.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 A single source of truth for how work is carried out in this project. It covers the Git workflow,
 commit and branch conventions, project layout, the build system, coding style,
 and versioning.
@@ -960,3 +964,7 @@ by hand is clearly marked as in-development; the release pipeline clears it.
 - Local/manual builds keep the default `-dev` suffix — no extra flags needed.
 - The CI/CD release job builds from a version tag and passes an empty suffix
   (e.g. `-DPROJECT_VERSION_SUFFIX=`), producing a clean `MAJOR.MINOR.PATCH`.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)
