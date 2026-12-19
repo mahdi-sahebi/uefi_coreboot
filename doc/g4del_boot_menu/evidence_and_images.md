@@ -114,7 +114,7 @@ convert a missing screenshot into a visual claim.
 | Asset group | Files | Purpose |
 | --- | --- | --- |
 | Documentation map | [`doc/images/g4del-doc-map.png`](../images/g4del-doc-map.png) | Visual navigation aid used by the root and documentation indexes. |
-| Page summary cards | [`doc/images/cards/`](../images/cards/) (29 PNGs) | One table-of-contents card per Markdown page under `doc/`; navigation aid only. |
+| Page summary cards | [`doc/images/cards/`](../images/cards/) (30 PNGs) | One table-of-contents card per Markdown page under `doc/`; navigation aid only. |
 | Diagram renderings | [`boot-flow.png`](../g4del/images/boot-flow.png), [`flash-map.png`](../g4del/images/flash-map.png) | Raster renderings of the retained SVG diagrams. |
 
 ## Image provenance checklist

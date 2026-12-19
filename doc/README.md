@@ -15,6 +15,7 @@ as proof of a successful boot.
 | Group | Entry point | What it covers |
 | --- | --- | --- |
 | Current technical guide | [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md) | Serial/SOL, graphics, menu/front page, flash layout, fixes, 127-commit audit, evidence, glossary. |
+| Build and inspection | [How to build and inspect the firmware](build.md) | Host packages, configuration, factory inputs, ROM build/inspection, serial/SOL, HOB handoff. |
 | Historical capture records | [Old G4DEL overview](g4del/README.md) | Dated captures, problem ledger, engineering history, OS/Kali traces, capture register. |
 | Reference and conventions | [G4DEL glossary](g4del/glossary.md), [annotated references](g4del/references.md), [development conventions](development_conventions.md) | Terminology, upstream standards links, branch/commit conventions. |
 | Tooling and inspection | [Server image inspection](inspection/server_bin_memory_layout.md), [factory image inventory](g4del/factory_image_inventory.md) | Read-only image layout checks, factory-region inventory, tooling boundaries. |
@@ -49,10 +50,11 @@ boundary.
 1. [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md)
 2. [Boot enablement: serial/SOL, graphics, and boot menu](g4del_boot_menu/boot_enablement.md)
 3. [Problems, source fixes, and remaining verification](g4del_boot_menu/bugs_and_fixes.md)
-4. [Flash descriptor layout and preservation rules](g4del_boot_menu/board_fmd_and_flash_layout.md)
-5. [Complete 127-commit audit and EDK2 appendix](g4del_boot_menu/commit_audit.md)
-6. [Entities, glossary, and keyword map](g4del_boot_menu/glossary.md)
-7. [Diagrams, images, and capture evidence](g4del_boot_menu/evidence_and_images.md)
+4. [How to build and inspect the firmware](build.md)
+5. [Flash descriptor layout and preservation rules](g4del_boot_menu/board_fmd_and_flash_layout.md)
+6. [Complete 127-commit audit and EDK2 appendix](g4del_boot_menu/commit_audit.md)
+7. [Entities, glossary, and keyword map](g4del_boot_menu/glossary.md)
+8. [Diagrams, images, and capture evidence](g4del_boot_menu/evidence_and_images.md)
 
 Historical/wiki material retained with its dated scope:
 
@@ -85,6 +87,7 @@ rewritten to look like current board captures.
 
 | Date | Change | Links |
 | --- | --- | --- |
+| 2026-12-19 | Added a host build, factory-input, serial/SOL, and HOB-handoff guide; linked the EDK2 custom-library/VGA example; regenerated the build card. | [How to build](build.md), [visual card](images/cards/build.png) |
 | 2026-12-18 | Added an evidence-based tick/progress tracker to the bring-up plan; source/build items are checked and hardware/readback items remain open. | [Plan](plan.md#progress-tracker) |
 | 2026-12-18 | Added the ordered `dasharo`-to-current change hierarchy, one-sentence documentation sections, and checked delivery checklist to the root README; recorded documentation-delivery progress in the plan tracker. | [Root hierarchy](../README.md#change-hierarchy-dasharo-to-current-code), [plan tracker](plan.md#progress-tracker) |
 | 2026-12-18 | Added PNG documentation map and one visual summary card per `doc/**/*.md` page; added tables, PNG renderings of the retained SVGs, cross-page navigation links, and README change logs. | [Documentation map](images/g4del-doc-map.png), [visual summaries](images/cards/) |

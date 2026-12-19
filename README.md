@@ -46,14 +46,15 @@ audit. Start with the [documentation index](doc/README.md) and the
 
 1. **Documentation index** — Navigation across current guidance, historical reports, tooling, planning, and the change log; open [doc/README.md](doc/README.md).
 2. **Current G4DEL guide** — The scoped reference for source/build status, local artifacts, coverage, boundaries, and source map; open [the guide](doc/g4del_boot_menu/README.md).
-3. **Boot enablement** — Serial/SOL, graphics, front page, boot menu, shortcuts, and Shell behavior; open [boot_enablement.md](doc/g4del_boot_menu/boot_enablement.md).
-4. **Problems and fixes** — P01–P16 status, source fixes, commit rationale, and remaining verification; open [bugs_and_fixes.md](doc/g4del_boot_menu/bugs_and_fixes.md).
-5. **Flash layout and tooling** — `board.fmd`, preservation rules, factory inspection, and power-isolation generation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
-6. **Complete commit audit** — All 127 firmware commits through `aa5a13cfeb` plus the paired 30-commit EDK2 appendix; open [commit_audit.md](doc/g4del_boot_menu/commit_audit.md).
-7. **Glossary and entities** — Board entities, firmware terms, and keyword search map; open [glossary.md](doc/g4del_boot_menu/glossary.md).
-8. **Diagrams and evidence** — PNG diagrams, visual cards, asset provenance, and screenshot limits; open [evidence_and_images.md](doc/g4del_boot_menu/evidence_and_images.md).
-9. **Historical records** — Dated G4DEL captures, engineering timeline, problem ledger, OS/Kali traces, and old reports; open [doc/g4del/README.md](doc/g4del/README.md).
-10. **Plan and progress** — Historical bring-up plan with an evidence-based checklist distinguishing source/build work from hardware verification; open [plan.md](doc/plan.md#progress-tracker).
+3. **Build and inspection** — Host packages, configuration, factory-image inputs, ROM build/inspection, serial/SOL, and HOB handoff; open [build.md](doc/build.md).
+4. **Boot enablement** — Serial/SOL, graphics, front page, boot menu, shortcuts, and Shell behavior; open [boot_enablement.md](doc/g4del_boot_menu/boot_enablement.md).
+5. **Problems and fixes** — P01–P16 status, source fixes, commit rationale, and remaining verification; open [bugs_and_fixes.md](doc/g4del_boot_menu/bugs_and_fixes.md).
+6. **Flash layout and tooling** — `board.fmd`, preservation rules, factory inspection, and power-isolation generation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
+7. **Complete commit audit** — All 127 firmware commits through `aa5a13cfeb` plus the paired 30-commit EDK2 appendix; open [commit_audit.md](doc/g4del_boot_menu/commit_audit.md).
+8. **Glossary and entities** — Board entities, firmware terms, and keyword search map; open [glossary.md](doc/g4del_boot_menu/glossary.md).
+9. **Diagrams and evidence** — PNG diagrams, visual cards, asset provenance, and screenshot limits; open [evidence_and_images.md](doc/g4del_boot_menu/evidence_and_images.md).
+10. **Historical records** — Dated G4DEL captures, engineering timeline, problem ledger, OS/Kali traces, and old reports; open [doc/g4del/README.md](doc/g4del/README.md).
+11. **Plan and progress** — Historical bring-up plan with an evidence-based checklist distinguishing source/build work from hardware verification; open [plan.md](doc/plan.md#progress-tracker).
 
 ### Documentation delivery checklist
 
@@ -66,6 +67,7 @@ audit. Start with the [documentation index](doc/README.md) and the
 
 | Date | Change | Links |
 | --- | --- | --- |
+| 2026-12-19 | Added a build and inspection guide, linked the EDK2 custom-library/VGA example, and regenerated the build summary card. | [Build guide](doc/build.md), [visual card](doc/images/cards/build.png) |
 | 2026-12-18 | Added the ordered `dasharo`-to-current change hierarchy, one-sentence documentation sections, and a checked documentation-delivery checklist to the root README. | [Change hierarchy](#change-hierarchy-dasharo-to-current-code) |
 | 2026-12-18 | Added an evidence-based tick/progress tracker to the bring-up plan; source/build items are checked and hardware/readback items remain open. | [Plan](doc/plan.md#progress-tracker) |
 | 2026-12-18 | Added PNG documentation map and visual summary cards for all `doc/**/*.md` pages, tables and navigation links across the documentation, and README change logs. | [Documentation map](doc/images/g4del-doc-map.png), [doc index](doc/README.md) |
