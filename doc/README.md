@@ -36,7 +36,7 @@ For host setup, ROM assembly, serial/SOL, and HOB handoff, use
 3. [Problems, source fixes, and remaining verification](g4del_boot_menu/bugs_and_fixes.md)
 4. [How to build and inspect the firmware](build.md)
 5. [Flash descriptor layout and preservation rules](g4del_boot_menu/board_fmd_and_flash_layout.md)
-6. [Complete 127-commit audit and EDK2 appendix](g4del_boot_menu/commit_audit.md)
+6. [Complete 127-commit audit, change-title summary, and EDK2 appendix](g4del_boot_menu/commit_audit.md)
 7. [Entities, glossary, and keyword map](g4del_boot_menu/glossary.md)
 8. [Diagrams, images, and capture evidence](g4del_boot_menu/evidence_and_images.md)
 
@@ -71,6 +71,7 @@ rewritten to look like current board captures.
 
 | Date | Change | Links |
 | --- | --- | --- |
+| 2026-12-19 | Added a categorized change-title summary for the coreboot and paired EDK2 ranges. | [Change titles](g4del_boot_menu/commit_audit.md#change-title-summary) |
 | 2026-12-19 | Added a host build, factory-input, serial/SOL, and HOB-handoff guide; linked the EDK2 custom-library/VGA example; regenerated the build card. | [How to build](build.md), [visual card](images/cards/build.png) |
 | 2026-12-18 | Added an evidence-based tick/progress tracker to the bring-up plan; source/build items are checked and hardware/readback items remain open. | [Plan](plan.md#progress-tracker) |
 | 2026-12-18 | Added the ordered `dasharo`-to-current change hierarchy, one-sentence documentation sections, and checked delivery checklist to the root README; recorded documentation-delivery progress in the plan tracker. | [Root hierarchy](../README.md#change-hierarchy-dasharo-to-current-code), [plan tracker](plan.md#progress-tracker) |

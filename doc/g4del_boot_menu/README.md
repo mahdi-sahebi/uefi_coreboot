@@ -136,7 +136,7 @@ must not be used as proof that the board is running this firmware.
 1. [Boot enablement, serial/SOL, graphics, and boot menu](boot_enablement.md)
 2. [Problems, source fixes, and remaining verification](bugs_and_fixes.md)
 3. [Board flash descriptor layout and preservation rules](board_fmd_and_flash_layout.md)
-4. [Complete 127-commit audit and EDK2 appendix](commit_audit.md)
+4. [Complete 127-commit audit, change-title summary, and EDK2 appendix](commit_audit.md)
 5. [How to build and inspect the firmware](../build.md)
 6. [Entities, glossary, and keyword map](glossary.md)
 7. [Diagrams, images, and capture evidence](evidence_and_images.md)
@@ -188,6 +188,7 @@ or full flash dumps.
 
 | Date | Change | Links |
 | --- | --- | --- |
+| 2026-12-19 | Added a categorized change-title summary for the coreboot and paired EDK2 ranges. | [Change titles](commit_audit.md#change-title-summary) |
 | 2026-12-19 | Linked the host build/inspection guide and the EDK2 custom-library/VGA example. | [How to build](../build.md), [EDK2 library example](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_custom_library_and_vga_example.md) |
 | 2026-12-18 | Added PNG visual summary card and documentation-map links; expanded tables and cross-page navigation across the guide pages. | [Documentation map](../images/g4del-doc-map.png), [doc index](../README.md) |
 | 2026-12-18 | `c6b6e7a198` expanded glossary/evidence coverage, P01-P16 status, commit-body rationale, power-isolation/tooling detail, and 127-firmware scope wording. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc) |
