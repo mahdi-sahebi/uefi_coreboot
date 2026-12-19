@@ -24,26 +24,10 @@ as proof of a successful boot.
 
 ## Revision scope
 
-- Current documentation: [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md),
-  branch `docs/g4del-boot-menu`, coreboot cutoff
-  `aa5a13cfebf51b124cb66c553e3ffbc0c3429bef`.
-- Coreboot firmware range: merge base of `dasharo` and `aa5a13cfeb`. The range
-  contains 127 firmware commits including 9 merges, starting at
-  `7c16974602ba86b18ba4bf767b2b37b64b5d95bf`. Documentation-only commits
-  after the cutoff are excluded; `67c29af5c1` created the current guide, at
-  which point `dasharo..HEAD` counted 128 including that documentation commit.
-  The aged `doc/g4del/` tree began as a 105-commit snapshot through
-  `8abea92b9663bffe84bd962344d9acf13f92a146`; some dated reports and the
-  problem ledger include later findings, but they are not a complete
-  127-commit index or a boot-menu integration guide.
-- Paired EDK2 source: external branch `feature/boot-menu`, recorded at
-  `af8f0175a95783f64322ad3787ad45e3558b47e2` (30 commits after
-  `609f681c4d4897d018502eca19fdcaca77265f78`). This is separate from the
-  coreboot count and is listed in the commit-audit appendix.
-
-These are documentation cutoffs, not claims about which ROM is currently
-flashed. See the current G4DEL guide for build hashes and the board-test
-boundary.
+Revision counts, branch cutoffs, and paired EDK2 source identity are
+maintained in the [current G4DEL guide](g4del_boot_menu/README.md#revision-scope).
+For host setup, ROM assembly, serial/SOL, and HOB handoff, use
+[How to build and inspect the firmware](build.md).
 
 ## Start here
 
