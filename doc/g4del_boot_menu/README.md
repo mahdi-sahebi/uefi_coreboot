@@ -60,9 +60,9 @@ board capture.
   metadata to EDK2, packages a splash image, and has a flash map that reserves
   SMMSTORE, BOOTSPLASH, FMAP, and COREBOOT regions.
 - The paired EDK2 `feature/boot-menu` tree contains the timed boot-device list,
-  first-device highlighting, front-page fallback, device filtering, and
-  shortcut key handlers described in
-  [boot_enablement.md](boot_enablement.md#boot-menu-and-front-page).
+  first-device highlighting, device filtering, and shortcut key handlers in
+  [boot_menu.md](boot_menu.md). The front page is still built but launch/F11
+  was removed by `88fb535c9b`; see [boot_enablement.md](boot_enablement.md).
 - The VT-d missing-device assertions are removed in coreboot `5e52d84265`; the
   low-memory HOB `TESTED` correction is present in EDK2 `3164a9ddbb`; the
   readable OS image path/options and final EBS checkpoints are in EDK2.
@@ -115,7 +115,7 @@ must not be used as proof that the board is running this firmware.
 | Serial and SOL | AST2600 Super I/O setup, COM1/COM2 decode, SUART1 at `0x2f8`, 115200 8N1, and dual-UART EDK2 diagnostics. | Physical UART route and SOL continuity from reset to OS. |
 | Flash and preservation | 64 MiB IFD/FMAP map, ME/GbE/Device Exp1 preservation, SMMSTORE, BOOTSPLASH, and factory inspection tooling. | Contents of the currently flashed SPI and behavior of every preserved blob. |
 | Graphics | Linear framebuffer selection, coreboot table export, splash packaging, and the historical EDID fallback. | GOP modes, logo visibility, and save/restore across ExitBootServices. |
-| Boot menu and front page | Timed boot list, first-device highlight, filtering, shortcuts, Shell, power actions, and front-page fallback. | Rendering, keyboard input, timeout expiry, and selection behavior. |
+| Boot menu and Shell | Timed boot list, first-device highlight, filtering, shortcuts, power actions, F3 Shell path, and the inactive historical front page. | Rendering, keyboard input, timeout expiry, and selection behavior. |
 | USB and OS startup | xHCI/USB inventory checkpoints, the pool-ownership fix, and the Kali/Ubuntu capture boundaries. | USB enumeration on the current image and a repeatable OS boot. |
 | Diagnostics and tooling | Source checkpoints, SPI tracing, image inspectors, power-isolation ROM generator, and evidence labels. | That a diagnostic ROM changes the reported preboot behavior. |
 

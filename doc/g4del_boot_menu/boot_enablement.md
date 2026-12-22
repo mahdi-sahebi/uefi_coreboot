@@ -27,15 +27,16 @@ flowchart TD
     SEC --> DXE["DXE: console, drivers, graphics, ACPI, USB"]
     DXE --> BDS["PlatformBootManagerAfterConsole:\nlogo, connect devices, diagnostics"]
     BDS --> MENU["BootManagerMenuApp:\nboot-device list, timeout 10 s"]
-    MENU -->|"returns (F11)"| FP["FrontPage:\nBoot Menu / Settings / Shell / Continue"]
+    MENU -->|"returns without booting"| BDS["BDS continues normal boot policy"]
     MENU -->|"timeout or Enter"| DEV["EfiBootManagerBoot selected device"]
-    FP -->|"Continue"| DEV
 ```
 
-The current default is the **boot-device list**, not the front page: on the
-normal non-fast-boot, non-quiet-boot, non-FUM path, `PlatformBootManagerAfterConsole`
-loads the boot-list application first. If that application returns (for
-example after F11), BDS loads the front page.
+The current default is the **boot-device list**, not the front page. On the
+normal non-fast-boot, non-quiet-boot, non-FUM path,
+`PlatformBootManagerAfterConsole` launches `BootManagerMenuApp`. The old
+front-page fallback and F11 binding were removed by EDK2 commit `88fb535c9b`;
+`FrontPage` is still compiled into the firmware volume but is no longer
+registered or launched on this path. See [Boot menu](boot_menu.md).
 
 The retained historical flow diagram is the older capture-oriented view. Read
 it together with the current Mermaid diagram and source map:
@@ -173,7 +174,7 @@ This is a source fix for the observed firmware memory error, not a claim that
 Kali's stall is solved. The next board test must capture SOL from power-on
 through OS launch, confirm the pool assertions are absent, and retry both Kali
 paths. In the UEFI Shell, use `devices`, `drivers`, `pci`, `map -r`, and
-`map -b`; `lsusb` is a Linux command and is not available there.
+`dh -p USBIO`; `lsusb` is a Linux command and is not available there.
 
 ## Boot menu and front page
 
@@ -191,56 +192,45 @@ source, not from an on-board input/display capture.
   through shortcuts instead.
 - The first visible device is selected and highlighted by default.
 - A 10-second countdown (`PcdPlatformBootTimeOut`) is displayed. Up/Down
-  changes the selected device while counting and updates the countdown text
-  for that device; the running timeout is preserved. When it reaches zero,
-  the highlighted device is booted. Enter boots the highlighted device
-  immediately.
-- `ESC` or `F2` opens setup; `F3` launches the Shell; `F5` restarts; `F6`
-  shuts down. `F11` exits the boot list, after which BDS falls back to the
-  front page.
+  changes the selected device while the running timeout is preserved. When
+  it reaches zero, the highlighted device is booted. Enter boots the
+  highlighted device immediately.
+- `ESC` or `F2` opens setup (`UiApp` through `PcdBootManagerMenuFile`); `F3`
+  launches the Shell (registered `UEFI Shell` option or direct FV load); `F5`
+  restarts; `F6` shuts down. There is no F11 handler.
 - When the list returns from a launched application, it redraws and restarts
   the countdown on the selected item. If no boot options exist at all, the
   application returns `EFI_NOT_FOUND`; zero visible items produce an empty
-  boot list.
+  boot list. The boot list is not re-enumerated after setup or the Shell.
 
-### Front page (`DasharoPayloadPkg/FrontPage`)
+The full current screen text, filters, countdown behavior, and registration
+paths are in [Boot menu and key handling](boot_menu.md); the Shell fallback is
+in [UEFI Shell](shell.md).
 
-The front page provides four actions: **Boot Menu**, **UEFI Settings**,
-**UEFI Shell**, and **Continue**. Up/Down selects an action and Enter invokes
-it. The front page uses `PcdPlatformBootTimeOut` for its own countdown;
-selecting **Continue** boots the first active, non-hidden, non-application,
-non-FV-file boot option. If no such option exists, it reports that no
-bootable device was found or the attempt failed.
+### Historical front page (`DasharoPayloadPkg/FrontPage`)
 
-From BDS's key registration and the front-page input loop:
+The front page source still defines four actions: **Boot Menu**, **UEFI
+Settings**, **UEFI Shell**, and **Continue**, plus direct shortcut handling.
+It is still listed in the FDF and compiled, but `PlatformBootManager.c` no
+longer references `PcdFrontPageFile` or `PcdFrontPageKey`. It is not reachable
+through the current BDS flow and is not a fallback after the boot list.
 
-| Key | BDS/front-page effect |
-| --- | --- |
-| `F11` | Always-available key to launch the front page from BDS (and `F11` in the boot list returns to the caller). |
-| `F12` | Boot Menu key (`CONFIG_EDK2_BOOT_MENU_KEY` default `0x0016`); from the front page opens the boot-device list. |
-| `ESC` / `F2` | Setup key alias; from the front page opens UEFI Settings (the setup/UiApp path via `PcdBootManagerMenuFile`). |
-| `F3` | Direct Shell shortcut, added for the front page and also handled in the boot list. |
-| Up/Down | Highlight the previous/next boot device or front-page action. |
-| Enter | Boot the highlighted device or invoke the highlighted front-page action. |
-| `F5` / `F6` | In the boot list: restart / shutdown. |
-
-The payload key PCDs default to `BOOT_MENU_KEY=0x0016` (F12),
-`SETUP_MENU_KEY=0x0017` (ESC), and `FRONT_PAGE_KEY=0x0015` (F11). The
-coreboot side passes its configured boot/setup keys in the EDK2 build and
-selects the Dasharo feature set. The `feature/boot-menu` source changed the
-normal path to auto-launch the boot-device list while keeping the front page
-as fallback; it also keeps the front-page `F3` Shell shortcut.
+The key PCDs still defined in the package are `BOOT_MENU_KEY=0x0016` (F12),
+`SETUP_MENU_KEY=0x0017` (ESC), and the now-unused `FRONT_PAGE_KEY=0x0015`
+(F11). The coreboot side passes its configured boot/setup keys in the EDK2
+build and selects the Dasharo feature set. Do not rely on the old F11 or
+front-page claims found in earlier captures or logs.
 
 ### What remains unproven
 
 No retained G4DEL hardware/QEMU test in this documentation set shows the boot
 list appearing, the 10-second countdown, keyboard arrows changing the
 highlight, Enter/timeout booting the intended device, filtering of
-Shell/UiApp, shortcut keys, front-page fallback, Shell access, serial
-mirroring, USB enumeration after the pool-ownership fix, or a completed OS
-handoff. Those are the first checks for the next board run, together with
-capturing the exact build and flash-image hashes and distinguishing
-serial-console output from linear-framebuffer output.
+Shell/UiApp, shortcut keys, Shell access, serial mirroring, USB enumeration
+after the pool-ownership fix, or a completed OS handoff. Those are the first
+checks for the next board run, together with capturing the exact build and
+flash-image hashes and distinguishing serial-console output from
+linear-framebuffer output.
 
 ## Documentation navigation
 

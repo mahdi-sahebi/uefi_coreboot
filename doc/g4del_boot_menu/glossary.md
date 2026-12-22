@@ -27,7 +27,7 @@ explain the general interface only.
 | **UEFIPAYLOAD.fd** | EDK2 payload built into the coreboot CBFS and loaded at the coreboot-to-EDK2 handoff. | [Boot enablement](boot_enablement.md) |
 | **`feature/boot-menu`** | Paired EDK2 branch that adds the timed boot-device list and Dasharo front page. It is external to the 127-commit coreboot count. | [Commit audit](commit_audit.md#paired-edk2-changes) |
 | **`BootManagerMenuApp`** | EDK2 boot-device list application: filtering, first-device highlight, 10-second countdown, shortcuts, and Shell/power actions. | [Boot enablement](boot_enablement.md#boot-device-list-bootmanagermenuapp) |
-| **`FrontPage`** | Dasharo front page with Boot Menu, UEFI Settings, UEFI Shell, and Continue. It is the fallback after the boot list returns. | [Boot enablement](boot_enablement.md#front-page-dasharopayloadpkgfrontpage) |
+| **`FrontPage`** | Historical Dasharo front page; still compiled but no longer launched after EDK2 `88fb535c9b` removed the F11 path. | [Boot menu](boot_menu.md#historical-front-page-and-current-status) |
 | **`G4delUsbDiagnostics.c`** | EDK2 BSP-only USB inventory/status helper. It is not built by default after `aa5a13cfeb`, but its connect/settle path and diagnostics remain in the source. | [Boot enablement](boot_enablement.md#usb-diagnostics-and-enumeration) |
 | **`g4del_stock.py`** | Factory-image region inspector/comparator and FMAP layout validator. It does not modify the input. | [Flash layout](board_fmd_and_flash_layout.md#factory-inspection-tools) |
 | **`g4del_power_isolation.py`** | Generates byte-controlled diagnostic ROM variants from two SHA-256-pinned reference ROMs. It never flashes the board. | [Flash layout](board_fmd_and_flash_layout.md#power-isolation-rom-generator) |

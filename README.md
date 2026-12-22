@@ -47,14 +47,17 @@ audit. Start with the [documentation index](doc/README.md) and the
 1. **Documentation index** — Navigation across current guidance, historical reports, tooling, planning, and the change log; open [doc/README.md](doc/README.md).
 2. **Current G4DEL guide** — The scoped reference for source/build status, local artifacts, coverage, boundaries, and source map; open [the guide](doc/g4del_boot_menu/README.md).
 3. **Build and inspection** — Host packages, configuration, factory-image inputs, ROM build/inspection, serial/SOL, and HOB handoff; open [build.md](doc/build.md).
-4. **Boot enablement** — Serial/SOL, graphics, front page, boot menu, shortcuts, and Shell behavior; open [boot_enablement.md](doc/g4del_boot_menu/boot_enablement.md).
-5. **Problems and fixes** — P01–P16 status, source fixes, commit rationale, and remaining verification; open [bugs_and_fixes.md](doc/g4del_boot_menu/bugs_and_fixes.md).
-6. **Flash layout and tooling** — `board.fmd`, preservation rules, factory inspection, and power-isolation generation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
-7. **Complete commit audit** — All 127 firmware commits through `aa5a13cfeb`, the paired 30-commit EDK2 appendix, and a categorized change-title summary; open [commit_audit.md](doc/g4del_boot_menu/commit_audit.md) or jump to the [change-title summary](doc/g4del_boot_menu/commit_audit.md#change-title-summary).
-8. **Glossary and entities** — Board entities, firmware terms, and keyword search map; open [glossary.md](doc/g4del_boot_menu/glossary.md).
-9. **Diagrams and evidence** — PNG diagrams, visual cards, asset provenance, and screenshot limits; open [evidence_and_images.md](doc/g4del_boot_menu/evidence_and_images.md).
-10. **Historical records** — Dated G4DEL captures, engineering timeline, problem ledger, OS/Kali traces, and old reports; open [doc/g4del/README.md](doc/g4del/README.md).
-11. **Plan and progress** — Historical bring-up plan with an evidence-based checklist distinguishing source/build work from hardware verification; open [plan.md](doc/plan.md#progress-tracker).
+4. **Boot enablement** — Serial/SOL, graphics, USB diagnostics, and the boot path; open [boot_enablement.md](doc/g4del_boot_menu/boot_enablement.md).
+5. **Boot menu and keys** — Timed boot-device list, filtering, countdown, shortcuts, setup path, and removal of F11/front-page launch; open [boot_menu.md](doc/g4del_boot_menu/boot_menu.md).
+6. **UEFI Shell** — Build wiring, F3 launch path, startup files, device inspection, and firmware commands; open [shell.md](doc/g4del_boot_menu/shell.md).
+7. **PCI and USB** — Coreboot resource assignment versus EDK2 consumption, option-ROM policy, xHCI and class drivers, and Shell inspection; open [pci.md](doc/g4del_boot_menu/pci.md) and [usb.md](doc/g4del_boot_menu/usb.md).
+8. **Problems and fixes** — P01–P16 status, source fixes, commit rationale, and remaining verification; open [bugs_and_fixes.md](doc/g4del_boot_menu/bugs_and_fixes.md).
+9. **Flash layout and tooling** — `board.fmd`, preservation rules, factory inspection, and power-isolation generation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
+10. **Complete commit audit** — All 127 firmware commits through `aa5a13cfeb`, the paired EDK2 appendix, and a categorized change-title summary; open [commit_audit.md](doc/g4del_boot_menu/commit_audit.md) or jump to the [change-title summary](doc/g4del_boot_menu/commit_audit.md#change-title-summary).
+11. **Glossary and entities** — Board entities, firmware terms, and keyword search map; open [glossary.md](doc/g4del_boot_menu/glossary.md).
+12. **Diagrams and evidence** — PNG diagrams, visual cards, asset provenance, and screenshot limits; open [evidence_and_images.md](doc/g4del_boot_menu/evidence_and_images.md).
+13. **Historical records** — Dated G4DEL captures, engineering timeline, problem ledger, OS/Kali traces, and old reports; open [doc/g4del/README.md](doc/g4del/README.md).
+14. **Plan and progress** — Historical bring-up plan with an evidence-based checklist distinguishing source/build work from hardware verification; open [plan.md](doc/plan.md#progress-tracker).
 
 ### Firmware concept sections
 

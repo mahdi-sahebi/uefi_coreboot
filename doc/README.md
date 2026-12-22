@@ -33,13 +33,17 @@ For host setup, ROM assembly, serial/SOL, and HOB handoff, use
 ## Start here
 
 1. [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md)
-2. [Boot enablement: serial/SOL, graphics, and boot menu](g4del_boot_menu/boot_enablement.md)
-3. [Problems, source fixes, and remaining verification](g4del_boot_menu/bugs_and_fixes.md)
-4. [How to build and inspect the firmware](build.md)
-5. [Flash descriptor layout and preservation rules](g4del_boot_menu/board_fmd_and_flash_layout.md)
-6. [Complete 127-commit audit, change-title summary, and EDK2 appendix](g4del_boot_menu/commit_audit.md)
-7. [Entities, glossary, and keyword map](g4del_boot_menu/glossary.md)
-8. [Diagrams, images, and capture evidence](g4del_boot_menu/evidence_and_images.md)
+2. [Boot enablement: serial/SOL, graphics, USB, and boot path](g4del_boot_menu/boot_enablement.md)
+3. [Boot menu and key handling](g4del_boot_menu/boot_menu.md)
+4. [UEFI Shell](g4del_boot_menu/shell.md)
+5. [PCI and PCIe](g4del_boot_menu/pci.md)
+6. [USB](g4del_boot_menu/usb.md)
+7. [Problems, source fixes, and remaining verification](g4del_boot_menu/bugs_and_fixes.md)
+8. [How to build and inspect the firmware](build.md)
+9. [Flash descriptor layout and preservation rules](g4del_boot_menu/board_fmd_and_flash_layout.md)
+10. [Complete 127-commit audit, change-title summary, and EDK2 appendix](g4del_boot_menu/commit_audit.md)
+11. [Entities, glossary, and keyword map](g4del_boot_menu/glossary.md)
+12. [Diagrams, images, and capture evidence](g4del_boot_menu/evidence_and_images.md)
 
 Firmware concept sections in dependency order:
 
