@@ -35,7 +35,7 @@ visible menu, a working keyboard, or a booted operating system.
   boot-menu integration.
 - Paired EDK2 checkout:
   `payloads/external/edk2/workspace/mahdi-sahebi`, branch `feature/boot-menu`,
-  current source `af8f0175a95783f64322ad3787ad45e3558b47e2` (30 commits after
+  current source `88fb535c9b771ddcd826fba5d788a4d14b1be707` (31 commits after
   `609f681c4d`). This external repository is **not** part of the 127-commit
   coreboot count; its relevant changes are indexed separately in
   [commit_audit.md](commit_audit.md#paired-edk2-changes).
@@ -95,16 +95,21 @@ board capture.
 ## Local build snapshot
 
 These are local build artifacts, not a claim about the server's flash chip.
-They were recorded on 2026-12-17 +0400:
+They were recorded on 2026-12-26 +0400 after the EDK2 tree reached
+`88fb535c9b771ddcd826fba5d788a4d14b1be707`:
 
 | Artifact | Size | Modification time | SHA-256 |
 | --- | ---: | --- | --- |
-| `build/UEFIPAYLOAD.fd` | 14,876,672 bytes | `2026-12-17 08:24:38 +0400` | `e4ddd7c3b781a92f31b0bbdc159deb926ced0c05e00cab66b49d7440786b561c` |
-| `build/coreboot.rom` | 67,108,864 bytes (64 MiB) | `2026-12-17 08:24:48 +0400` | `8c25405984545415c1ad5f601f4b9fa4e4892c3af337ab5c290a89b4d0b71a8b` |
+| `build/UEFIPAYLOAD.fd` | 14,876,672 bytes | `2026-12-26 04:59:35 +0400` | `a9c5ffe8137a34d62734488e7d96b34ece564ccb090dda41d5dcb4b16b58362b` |
+| `build/coreboot.rom` | 67,108,864 bytes (64 MiB) | `2026-12-26 04:59:41 +0400` | `687e6f87b666f5e5e94af8d84982cd29f2c6003d145191269e9531be4367d477` |
+| `build/Fsp_T.fd` | 32,768 bytes | `2026-12-26 04:58:32 +0400` | `65ea3ea31750d3840d6534024cce2e0cabb83ae48f724e9ded2adac5f381bd84` |
+| `build/Fsp_M.fd` | 3,375,104 bytes | `2026-12-26 04:58:32 +0400` | `0853e533c8e055dd4582261c446ffe90ba6d31cb54d22635065d4b0212f58bc6` |
+| `build/Fsp_S.fd` | 393,216 bytes | `2026-12-26 04:58:32 +0400` | `2f31b08e7cebaedb0fae6ca569ef0b51b53e3c583ab01f7e21c7edf1e63881cd` |
 
 The ROM layout was also checked with the built `cbfstool`; see
-[board_fmd_and_flash_layout.md](board_fmd_and_flash_layout.md). These hashes
-must not be used as proof that the board is running this firmware.
+[board_fmd_and_flash_layout.md](board_fmd_and_flash_layout.md) and the
+[boot-splash evidence](boot_splash.md). These hashes must not be used as
+proof that the board is running this firmware.
 
 ## Coverage map
 
@@ -133,27 +138,50 @@ must not be used as proof that the board is running this firmware.
 
 ## Documents
 
-Firmware concept sections in dependency order:
+Firmware concept sections in dependency order (inspection tools first):
 
-1. [UEFI concepts](uefi_concepts.md)
-2. [menuconfig and updated Dasharo→G4DEL parameters](menuconfig.md)
-3. [CBMEM](cbmem.md)
-4. [Flash Descriptor](flash_descriptor.md)
-5. [board.fmd and flash layout](board_fmd_and_flash_layout.md)
-6. [ME/CSE](me_cse.md)
-7. [SMMSTORE](smmstore.md)
-8. [Boot splash](boot_splash.md)
+1. [BIOS inspection and tools (primary)](bios_inspection.md)
+2. [UEFI concepts](uefi_concepts.md)
+3. [menuconfig and updated Dasharo→G4DEL parameters](menuconfig.md)
+4. [CBMEM](cbmem.md)
+5. [HOB structures](hob.md)
+6. [PI firmware volume](pi_firmware_volume.md)
+7. [SEC core](sec_core.md)
+8. [PEI core](pei_core.md)
+9. [DXE core](dxe_core.md)
+10. [EDK2 packages](edk2_packages.md)
+11. [ACPI](acpi.md)
+12. [PCH](pch.md)
+13. [Flash Descriptor](flash_descriptor.md)
+14. [board.fmd and flash layout](board_fmd_and_flash_layout.md)
+15. [ME/CSE](me_cse.md)
+16. [SMMSTORE](smmstore.md)
+17. [Boot splash](boot_splash.md)
+18. [FSP-T, FSP-M, and FSP-S](fsp.md)
+19. [GPT, MBR, and partition tables](gpt_mbr.md)
+20. [EFI System Partition and boot discovery](esp.md)
+21. [G4DEL compared with ASRock SPC741D8](g4del_vs_asrock_spc741d8.md)
+
+Contributor workflow pages:
+
+1. [Development conventions](development_conventions.md)
+2. [Git workshop](git_workshop.md)
+3. [Building from Dasharo repositories](dasharo_build_guide.md)
 
 Current guide pages:
 
 1. [Boot enablement, serial/SOL, graphics, and boot menu](boot_enablement.md)
-2. [Problems, source fixes, and remaining verification](bugs_and_fixes.md)
-3. [Board flash descriptor layout and preservation rules](board_fmd_and_flash_layout.md)
-4. [Complete 127-commit audit, change-title summary, and EDK2 appendix](commit_audit.md)
-5. [How to build and inspect the firmware](../build.md)
-6. [Entities, glossary, and keyword map](glossary.md)
-7. [Diagrams, images, and capture evidence](evidence_and_images.md)
-8. [EDK2 custom library and VGA example](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_custom_library_and_vga_example.md)
+2. [Boot menu and key handling](boot_menu.md)
+3. [UEFI Shell](shell.md)
+4. [PCI and PCIe](pci.md)
+5. [USB stack and diagnostics](usb.md)
+6. [Problems, source fixes, and remaining verification](bugs_and_fixes.md)
+7. [Board flash descriptor layout and preservation rules](board_fmd_and_flash_layout.md)
+8. [Complete 127-commit audit, change-title summary, and EDK2 appendix](commit_audit.md)
+9. [How to build and inspect the firmware](../build.md)
+10. [Entities, glossary, and keyword map](glossary.md)
+11. [Diagrams, images, and capture evidence](evidence_and_images.md)
+12. [EDK2 G4DEL bring-up and debugging guide](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md)
 
 Related historical material:
 
@@ -201,12 +229,14 @@ or full flash dumps.
 
 | Date | Change | Links |
 | --- | --- | --- |
+| 2026-12-26 | Added FSP, GPT/MBR, ESP, and G4DEL-vs-SPC741D8 pages; refreshed EDK2 to `88fb535c9b` and local build hashes; documented building from Dasharo repositories on Ubuntu 22.04; added rendered coreboot/EDK2 flowcharts. | [FSP](fsp.md), [GPT/MBR](gpt_mbr.md), [ESP](esp.md), [comparison](g4del_vs_asrock_spc741d8.md), [Dasharo build](dasharo_build_guide.md) |
+| 2026-12-22 | Expanded the concept index to all seventeen pages in dependency order with BIOS inspection first, added boot menu/Shell/PCI/USB and contributor workflow pages to the guide list, and replaced dead contributing links. | [Documents](#documents), [Development conventions](development_conventions.md) |
 | 2026-12-20 | Added FMAP binary/C-structure details and Intel Flash Descriptor byte-layout, map-register, master, strap, and VSCC C-structure details. | [Flash layout](board_fmd_and_flash_layout.md), [Flash Descriptor](flash_descriptor.md) |
 | 2026-12-20 | Added decoded IFD partition count/size metadata and documented `ifdtool` and optional `binwalk` usage, offsets, and evidence boundaries. | [Flash layout](board_fmd_and_flash_layout.md#factory-inspection-tools), [Flash Descriptor](flash_descriptor.md#partition-count-and-size-metadata) |
 | 2026-12-20 | Documented how `ifdtool` scans the raw image buffer, decodes `FLMAP` section pointers/counts, and derives region count and sizes. | [Flash Descriptor](flash_descriptor.md#raw-image-reads-used-by-ifdtool) |
 | 2026-12-20 | Added a castable 4 KiB IFD raw overlay with decode helper and documented safe/useful `ifdtool` inspection flags and commands. | [Flash Descriptor](flash_descriptor.md#ifdtool-inspection-options-and-commands), [Flash layout](board_fmd_and_flash_layout.md#factory-inspection-tools) |
 | 2026-12-19 | Added a categorized change-title summary for the coreboot and paired EDK2 ranges. | [Change titles](commit_audit.md#change-title-summary) |
-| 2026-12-19 | Linked the host build/inspection guide and the EDK2 custom-library/VGA example. | [How to build](../build.md), [EDK2 library example](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_custom_library_and_vga_example.md) |
+| 2026-12-19 | Linked the host build/inspection guide and the EDK2 bring-up/debugging guide. | [How to build](../build.md), [EDK2 bring-up guide](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md) |
 | 2026-12-18 | Added PNG visual summary card and documentation-map links; expanded tables and cross-page navigation across the guide pages. | [Documentation map](../images/g4del-doc-map.png), [doc index](../README.md) |
 | 2026-12-18 | `c6b6e7a198` expanded glossary/evidence coverage, P01-P16 status, commit-body rationale, power-isolation/tooling detail, and 127-firmware scope wording. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc) |
 | 2026-12-17 | `67c29af5c1` created this guide and the 127-commit firmware audit. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/67c29af5c11912dbc5246a033c871f5b60a55bd9) |

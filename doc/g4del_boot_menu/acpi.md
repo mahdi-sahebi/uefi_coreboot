@@ -1,5 +1,9 @@
 # ACPI: tables, power, and reset
 
+![Visual table of contents for ACPI: tables, power, and reset](../images/cards/g4del_boot_menu-acpi.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 ACPI describes hardware and power-management interfaces to the operating
 system. Coreboot generates the ACPI tables and publishes their addresses in
 the coreboot table; the EDK2 payload copies/installs them so the OS can find
@@ -48,6 +52,13 @@ Useful static files and commands:
   for review; do not edit the generated binary.
 
 ## Passing tables to EDK2
+
+| ACPI data | Coreboot-to-EDK2 carrier | EDK2 consumer | Purpose |
+| --- | --- | --- | --- |
+| XSDT/RSDT, DSDT, FACS, and companion tables | `gUefiSystemTableInfoGuid` from the coreboot table's ACPI record | `AcpiPlatformDxe`, ACPI table protocol drivers | Install the platform table set and follow XDSDT/DSDT plus XFirmwareCtrl/FirmwareCtrl |
+| FADT timer, PM1 control/event/status, and reset registers | `gUefiAcpiBoardInfoGuid` from `ParseAcpiInfo()` | `AcpiTimerLib`, `ResetSystemLib` | Timer reads, reset writes, and S5 power-off |
+| MCFG ECAM base and size | `gUefiAcpiBoardInfoGuid` | PCIe configuration libraries and PCI host bridge code | Optional firmware access to PCIe configuration space |
+| BGRT | `BootGraphicsResourceTableDxe` after the graphics path supplies a logo | OS boot-graphics consumer | Describe the firmware splash image when one exists |
 
 `BlSupportPei` supplies `gUefiSystemTableInfoGuid` from the coreboot RSDP
 record (`ParseSystemTable()`), carrying the ACPI table base/size and SMBIOS
@@ -136,5 +147,6 @@ EDK2 or the OS.
 - [DXE core](dxe_core.md)
 - [PCH](pch.md)
 - [Boot splash](boot_splash.md)
-- [OS startup bugs](os_startup_bugs.md)
+- [OS startup diagnosis](../g4del_os_startup.md)
+- [Problems and fixes](bugs_and_fixes.md)
 - [BIOS inspection](bios_inspection.md)

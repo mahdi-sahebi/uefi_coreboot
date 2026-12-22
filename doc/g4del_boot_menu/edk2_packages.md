@@ -1,5 +1,9 @@
 # EDK2 packages and build metadata
 
+![Visual table of contents for EDK2 packages and build metadata](../images/cards/g4del_boot_menu-edk2_packages.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 The EDK2 tree is not a normal application source tree: it is a collection of
 packages, each described by `.dec`, `.dsc`, `.fdf`, and `.inf` files. The DSC
 selects libraries/PCDs/components, the FDF lays them out into firmware volumes,

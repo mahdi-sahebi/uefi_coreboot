@@ -59,7 +59,9 @@ G4DEL defconfig is `configs/config.gooxi_g4del`. The firmware baseline in
 this documentation is the merge base of the `dasharo` branch and the current
 source, `f1306aef2b17fd2d2e9fec0024b0b4812309767a`; the current paired
 payload source is the external EDK2 branch `feature/boot-menu` at
-`af8f0175a95783f64322ad3787ad45e3558b47e2`.
+`88fb535c9b771ddcd826fba5d788a4d14b1be707` (31 commits after
+`609f681c4d`). The paired EDK2 tree is an external checkout; it is not part
+of the 127-commit coreboot count.
 
 The G4DEL configuration selects:
 
@@ -159,10 +161,16 @@ stat -c '%n %s bytes' build/coreboot.rom build/UEFIPAYLOAD.fd
 sha256sum build/coreboot.rom build/UEFIPAYLOAD.fd
 ```
 
-`build/coreboot.rom` is 67,108,864 bytes (64 MiB). The EDK2 payload is
-packaged into the CBFS payload region as `UEFIPAYLOAD.fd`; the exact payload
-hash changes when the moving `origin/feature/boot-menu` reference or the
-build host state changes.
+`build/coreboot.rom` is 67,108,864 bytes (64 MiB). The current local rebuild
+on 2026-12-26 has SHA-256
+`687e6f87b666f5e5e94af8d84982cd29f2c6003d145191269e9531be4367d477`;
+`build/UEFIPAYLOAD.fd` is 14,876,672 bytes with SHA-256
+`a9c5ffe8137a34d62734488e7d96b34ece564ccb090dda41d5dcb4b16b58362b`.
+The EDK2 payload is packaged into the CBFS payload region as
+`UEFIPAYLOAD.fd`; the exact payload hash changes when the moving
+`origin/feature/boot-menu` reference or the build host state changes.
+For the Dasharo-repository variant (native crossgcc and Docker routes), see
+[Building from Dasharo repositories](g4del_boot_menu/dasharo_build_guide.md).
 
 Inspect the assembled image without flashing it:
 
@@ -316,9 +324,10 @@ successful validated publish, `BlSupportPei complete`, the DXE IPL handoff,
 inspect the producer and its bounds checks before attributing the failure to
 the next stage. The complete source-level sequence is documented in the
 [EDK2 bring-up guide](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md);
-the custom-library and VGA-library example that explains how to add new
-payload helpers without editing unrelated modules is in the EDK2 repository
-at [g4del_custom_library_and_vga_example.md](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_custom_library_and_vga_example.md).
+the paired EDK2 guide explains the platform source layout and common
+bring-up/debugging steps for adding new payload helpers without editing
+unrelated modules at
+[g4del_porting_and_debugging.md](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md).
 
 ## 7. Acceptance boundary and documentation ownership
 
@@ -338,8 +347,12 @@ image hash, EDK2 revision, persistence method, and observed output.
 Coreboot documentation belongs in this repository under `doc/`; EDK2
 documentation belongs in the external EDK2 repository under `doc/`. The
 nested checkout is at
-`payloads/external/edk2/workspace/mahdi-sahebi`; its G4DEL custom-library
-guide is [g4del_custom_library_and_vga_example.md](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_custom_library_and_vga_example.md).
+`payloads/external/edk2/workspace/mahdi-sahebi`; its G4DEL bring-up and
+debugging guide is [g4del_porting_and_debugging.md](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md).
 Do not move EDK2 instructions into this coreboot tree or vice versa.
+
+---
+
+## Documentation navigation
 
 [Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Flash layout](g4del_boot_menu/board_fmd_and_flash_layout.md) · [Factory inventory](g4del/factory_image_inventory.md) · [Image inspection](inspection/server_bin_memory_layout.md)

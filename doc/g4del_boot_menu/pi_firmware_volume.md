@@ -1,5 +1,9 @@
 # PI firmware volumes in the G4DEL EDK2 payload
 
+![Visual table of contents for PI firmware volumes in the G4DEL EDK2 payload](../images/cards/g4del_boot_menu-pi_firmware_volume.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 The `DasharoPayloadPkg` payload is an EDK2 Platform Initialization (PI)
 firmware image. Unlike coreboot's CBFS container, a PI firmware volume (FV)
 is a byte container made of Firmware File System (FFS) files and sections.

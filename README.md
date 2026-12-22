@@ -38,8 +38,8 @@ audit. Start with the [documentation index](doc/README.md) and the
 4. **G4DEL board target and flash layout** — `ea54e520f5` registers the G4DEL target and 64 MiB `board.fmd`, then preservation and tracked build-input handling are added. [Flash layout](doc/g4del_boot_menu/board_fmd_and_flash_layout.md) · [Factory inventory](doc/g4del/factory_image_inventory.md)
 5. **Diagnostics and source fixes** — FSP, ACPI, VT-d, OS-handoff, SPI, and power-isolation diagnostics are added while runtime results remain separate. [Problems and fixes](doc/g4del_boot_menu/bugs_and_fixes.md) · [Power-isolation generator](doc/g4del_boot_menu/board_fmd_and_flash_layout.md#power-isolation-rom-generator) · [Capture register](doc/g4del_serial_vga_capture_register.md)
 6. **Graphics, splash, and USB** — Linear-framebuffer export, splash packaging, and USB diagnostic fixes are integrated into the payload image. [Graphics and framebuffer](doc/g4del_boot_menu/boot_enablement.md#graphics-and-framebuffer) · [USB diagnostics](doc/g4del_boot_menu/boot_enablement.md#usb-diagnostics-and-enumeration) · [Capture update](doc/g4del_latest_capture_2026-11-22.md)
-7. **Paired EDK2 integration** — Coreboot pins and merges the external `feature/boot-menu` payload, recorded at `af8f0175a95783f64322ad3787ad45e3558b47e2`. [Paired EDK2 changes](doc/g4del_boot_menu/commit_audit.md#paired-edk2-changes) · [Glossary](doc/g4del_boot_menu/glossary.md)
-8. **Menu, front page, and Shell** — `d152dd9bbf` selects `origin/feature/boot-menu`, and paired EDK2 commits add the timed boot-device list, Dasharo front page, shortcuts, and Shell path. [Boot menu and front page](doc/g4del_boot_menu/boot_enablement.md#boot-menu-and-front-page)
+7. **Paired EDK2 integration** — Coreboot pins and merges the external `feature/boot-menu` payload, recorded at `88fb535c9b771ddcd826fba5d788a4d14b1be707`. [Paired EDK2 changes](doc/g4del_boot_menu/commit_audit.md#paired-edk2-changes) · [Glossary](doc/g4del_boot_menu/glossary.md)
+8. **Menu, front page, and Shell** — `d152dd9bbf` selects `origin/feature/boot-menu`, and paired EDK2 commits add the timed boot-device list, shortcuts, Shell path, and FV-application display; `88fb535c9b` removes the F11 front-page fallback. [Boot menu and front page](doc/g4del_boot_menu/boot_enablement.md#boot-menu-and-front-page)
 9. **Current cutoff and evidence boundary** — `aa5a13cfeb` closes the 127-commit firmware range by disabling the default USB diagnostic overlay while retaining linear graphics; later changes are documentation-only. [Current status](doc/g4del_boot_menu/README.md#current-status) · [Unresolved items](doc/g4del_boot_menu/bugs_and_fixes.md#remaining-unresolved-items) · [Evidence and images](doc/g4del_boot_menu/evidence_and_images.md)
 
 ### Documentation sections
@@ -52,25 +52,46 @@ audit. Start with the [documentation index](doc/README.md) and the
 6. **UEFI Shell** — Build wiring, F3 launch path, startup files, device inspection, and firmware commands; open [shell.md](doc/g4del_boot_menu/shell.md).
 7. **PCI and USB** — Coreboot resource assignment versus EDK2 consumption, option-ROM policy, xHCI and class drivers, and Shell inspection; open [pci.md](doc/g4del_boot_menu/pci.md) and [usb.md](doc/g4del_boot_menu/usb.md).
 8. **Problems and fixes** — P01–P16 status, source fixes, commit rationale, and remaining verification; open [bugs_and_fixes.md](doc/g4del_boot_menu/bugs_and_fixes.md).
-9. **Flash layout and tooling** — `board.fmd`, preservation rules, factory inspection, and power-isolation generation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
-10. **Complete commit audit** — All 127 firmware commits through `aa5a13cfeb`, the paired EDK2 appendix, and a categorized change-title summary; open [commit_audit.md](doc/g4del_boot_menu/commit_audit.md) or jump to the [change-title summary](doc/g4del_boot_menu/commit_audit.md#change-title-summary).
-11. **Glossary and entities** — Board entities, firmware terms, and keyword search map; open [glossary.md](doc/g4del_boot_menu/glossary.md).
-12. **Diagrams and evidence** — PNG diagrams, visual cards, asset provenance, and screenshot limits; open [evidence_and_images.md](doc/g4del_boot_menu/evidence_and_images.md).
-13. **Historical records** — Dated G4DEL captures, engineering timeline, problem ledger, OS/Kali traces, and old reports; open [doc/g4del/README.md](doc/g4del/README.md).
-14. **Plan and progress** — Historical bring-up plan with an evidence-based checklist distinguishing source/build work from hardware verification; open [plan.md](doc/plan.md#progress-tracker).
+9. **OS startup and trampoline findings** — One-boot Linux parameters, the Kali low-memory trampoline root cause, and the EDK2 HOB fix; open [g4del_os_startup.md](doc/g4del_os_startup.md) and the [Kali trace](doc/g4del_kali_boot_trace.md).
+10. **Flash layout and tooling** — `board.fmd`, preservation rules, factory inspection, and power-isolation generation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
+11. **Complete commit audit (change log)** — All 127 firmware commits through `aa5a13cfeb`, the paired EDK2 appendix, and a categorized change-title summary; open [commit_audit.md](doc/g4del_boot_menu/commit_audit.md) or jump to the [change-title summary](doc/g4del_boot_menu/commit_audit.md#change-title-summary).
+12. **Development conventions** — Git workflow, branch/commit rules, source style, and evidence boundaries for G4DEL contributors; open [development_conventions.md](doc/g4del_boot_menu/development_conventions.md).
+13. **Git workshop** — Hands-on Git training for firmware contributors; open [git_workshop.md](doc/g4del_boot_menu/git_workshop.md).
+14. **Glossary and entities** — Board entities, firmware terms, and keyword search map; open [glossary.md](doc/g4del_boot_menu/glossary.md).
+15. **Diagrams and evidence** — PNG diagrams, visual cards, asset provenance, and screenshot limits; open [evidence_and_images.md](doc/g4del_boot_menu/evidence_and_images.md).
+16. **Historical records** — Dated G4DEL captures, engineering timeline, problem ledger, OS/Kali traces, and old reports; open [doc/g4del/README.md](doc/g4del/README.md).
+17. **Plan and progress** — Historical bring-up plan with an evidence-based checklist distinguishing source/build work from hardware verification; open [plan.md](doc/plan.md#progress-tracker).
+18. **Dasharo repository build guide** — Ubuntu 22.04 dependencies, crossgcc, Dasharo coreboot/EDK2 checkout, and reaching `build/coreboot.rom`; open [dasharo_build_guide.md](doc/g4del_boot_menu/dasharo_build_guide.md).
 
 ### Firmware concept sections
 
-These eight pages are separate technical sections in dependency order, from the UEFI/payload model through flash, storage, and display:
+These twenty-one pages are separate technical sections in dependency order:
+the inspection tools come first so every later page can refer back to them,
+then the coreboot-to-EDK2 handoff concepts, the PI phases in execution order,
+the payload packaging, the platform standards, and finally flash, storage,
+display, and disk-boot structures:
 
-1. **UEFI concepts** — Coreboot-to-EDK2 handoff, PI phases, HOBs, protocols, firmware volumes, GOP, and BDS; open [uefi_concepts.md](doc/g4del_boot_menu/uefi_concepts.md).
-2. **menuconfig and updated Dasharo→G4DEL parameters** — Kconfig navigation, G4DEL settings, and configuration changes from the Dasharo baseline; open [menuconfig.md](doc/g4del_boot_menu/menuconfig.md).
-3. **CBMEM** — Dynamic CBMEM allocation, console, coreboot-table records, and EDK2 `CbParseLib` translation; open [cbmem.md](doc/g4del_boot_menu/cbmem.md).
-4. **Flash Descriptor** — Intel IFD region windows, `ifdtool` decoding, preservation, and the G4DEL flash map; open [flash_descriptor.md](doc/g4del_boot_menu/flash_descriptor.md).
-5. **board.fmd** — FMD syntax, exact 64 MiB region offsets and sizes, FMAP metadata, and layout validation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
-6. **ME/CSE** — The `SI_ME` region, FPT/BPDT/CPD metadata, local input limits, and CSE tooling; open [me_cse.md](doc/g4del_boot_menu/me_cse.md).
-7. **SMMSTORE** — SMM-mediated persistent storage, v1/v2 commands, EDK2 FV/variable-store wrapper, and UEFI variable persistence; open [smmstore.md](doc/g4del_boot_menu/smmstore.md).
-8. **Boot splash** — The `BOOTSPLASH` CBFS region, coreboot logo packaging, `LB_TAG_LOGO` handoff, EDK2 logo path, and display evidence limits; open [boot_splash.md](doc/g4del_boot_menu/boot_splash.md).
+1. **BIOS inspection and tools (primary)** — `ifdtool`, `cbfstool`, and the read-only G4DEL inspectors with example commands and outputs for `server.bin`; open [bios_inspection.md](doc/g4del_boot_menu/bios_inspection.md).
+2. **UEFI concepts** — Coreboot-to-EDK2 handoff, PI phases, HOBs, protocols, firmware volumes, GOP, and BDS; open [uefi_concepts.md](doc/g4del_boot_menu/uefi_concepts.md).
+3. **menuconfig and updated Dasharo→G4DEL parameters** — Kconfig navigation, G4DEL settings, and configuration changes from the Dasharo baseline; open [menuconfig.md](doc/g4del_boot_menu/menuconfig.md).
+4. **CBMEM** — Dynamic CBMEM allocation, console, coreboot-table records, and EDK2 `CbParseLib` translation; open [cbmem.md](doc/g4del_boot_menu/cbmem.md).
+5. **HOB structures** — Hand-off-block types, producers in coreboot, consumers in EDK2 PEI/DXE, and the low-memory HOB fix; open [hob.md](doc/g4del_boot_menu/hob.md).
+6. **PI firmware volume** — FV header/block layout, file storage, and how SEC/PEI/DXE locate their code; open [pi_firmware_volume.md](doc/g4del_boot_menu/pi_firmware_volume.md).
+7. **SEC core** — Reset vector, the first PI phase, temporality, payload passing to PEI, and the G4DEL source path; open [sec_core.md](doc/g4del_boot_menu/sec_core.md).
+8. **PEI core** — Memory init dispatch, HOB production, the G4DEL PEIM diagnostics, and handoff to DXE; open [pei_core.md](doc/g4del_boot_menu/pei_core.md).
+9. **DXE core** — Driver execution, protocol services, GCD, BDS boot flow, and the G4DEL driver list with source links; open [dxe_core.md](doc/g4del_boot_menu/dxe_core.md).
+10. **EDK2 packages** — `DasharoPayloadPkg`, `MdeModulePkg`, `MdePkg`, and the role each package plays in the G4DEL payload; open [edk2_packages.md](doc/g4del_boot_menu/edk2_packages.md).
+11. **ACPI** — Table structures, coreboot generation, EDK2 installation, and the VT-d/reset fixes; open [acpi.md](doc/g4del_boot_menu/acpi.md).
+12. **PCH** — Platform Controller Hub LPC/eSPI structure, decoding, and use in coreboot and EDK2; open [pch.md](doc/g4del_boot_menu/pch.md).
+13. **Flash Descriptor** — Intel IFD region windows, `ifdtool` decoding, preservation, and the G4DEL flash map; open [flash_descriptor.md](doc/g4del_boot_menu/flash_descriptor.md).
+14. **board.fmd** — FMD syntax, exact 64 MiB region offsets and sizes, FMAP metadata, and layout validation; open [board_fmd_and_flash_layout.md](doc/g4del_boot_menu/board_fmd_and_flash_layout.md).
+15. **ME/CSE** — The `SI_ME` region, FPT/BPDT/CPD metadata, local input limits, and CSE tooling; open [me_cse.md](doc/g4del_boot_menu/me_cse.md).
+16. **SMMSTORE** — SMM-mediated persistent storage, v1/v2 commands, EDK2 FV/variable-store wrapper, and UEFI variable persistence; open [smmstore.md](doc/g4del_boot_menu/smmstore.md).
+17. **Boot splash** — The `BOOTSPLASH` CBFS region, coreboot logo packaging, `LB_TAG_LOGO` handoff, EDK2 logo path, and display evidence limits; open [boot_splash.md](doc/g4del_boot_menu/boot_splash.md).
+18. **FSP-T, FSP-M, and FSP-S** — Intel FSP package split, UPDs, call paths, and the current G4DEL blobs; open [fsp.md](doc/g4del_boot_menu/fsp.md).
+19. **GPT, MBR, and partition tables** — Protective MBR, primary/backup GPT, entry arrays, CRC validation, and boot-partition type GUIDs; open [gpt_mbr.md](doc/g4del_boot_menu/gpt_mbr.md).
+20. **EFI System Partition** — FAT ESP structure, `BOOTX64.EFI`, and how `BmBoot` discovers preinstalled and removable boot loaders; open [esp.md](doc/g4del_boot_menu/esp.md).
+21. **G4DEL versus ASRock SPC741D8** — Source-level comparison of the two Sapphire Rapids boards and what was inherited versus changed; open [g4del_vs_asrock_spc741d8.md](doc/g4del_boot_menu/g4del_vs_asrock_spc741d8.md).
 
 ### Documentation delivery checklist
 
@@ -83,6 +104,8 @@ These eight pages are separate technical sections in dependency order, from the 
 
 | Date | Change | Links |
 | --- | --- | --- |
+| 2026-12-26 | Added FSP, GPT/MBR, ESP, G4DEL-vs-SPC741D8, and Dasharo-repository build pages with Ubuntu 22.04 dependencies and build snapshots, plus rendered coreboot/EDK2 pipeline flowcharts; refreshed EDK2 to `88fb535c9b`. | [FSP](doc/g4del_boot_menu/fsp.md), [GPT/MBR](doc/g4del_boot_menu/gpt_mbr.md), [ESP](doc/g4del_boot_menu/esp.md), [comparison](doc/g4del_boot_menu/g4del_vs_asrock_spc741d8.md), [Dasharo build](doc/g4del_boot_menu/dasharo_build_guide.md) |
+| 2026-12-22 | Indexed every guide and concept page in the root README — BIOS inspection first, then the PI phases (SEC/PEI/DXE), HOB, firmware volume, EDK2 packages, ACPI, PCH, development conventions, Git workshop, and OS startup — and replaced dead contributing/upstream links with valid URLs. | [Firmware concept sections](#firmware-concept-sections), [Development conventions](doc/g4del_boot_menu/development_conventions.md) |
 | 2026-12-20 | Added FMAP and Intel Flash Descriptor C structures, field offsets, observed map/master/strap values, and valid reference links. | [Flash layout](doc/g4del_boot_menu/board_fmd_and_flash_layout.md), [Flash Descriptor](doc/g4del_boot_menu/flash_descriptor.md) |
 | 2026-12-20 | Merged the duplicate `board.fmd` guide into the existing flash-layout reference, preserving FMD syntax, exact offsets, the BIOS-region diagram, validation commands, and preservation/tooling policy. | [Flash layout](doc/g4del_boot_menu/board_fmd_and_flash_layout.md) |
 | 2026-12-20 | Added eight separate firmware concept pages for UEFI concepts, menuconfig/parameter changes, CBMEM, Flash Descriptor, board.fmd, ME/CSE, SMMSTORE, and boot splash, with layout PNGs, source links, visual cards, and ordered navigation. | [UEFI concepts](doc/g4del_boot_menu/uefi_concepts.md), [menuconfig](doc/g4del_boot_menu/menuconfig.md), [CBMEM](doc/g4del_boot_menu/cbmem.md), [Flash Descriptor](doc/g4del_boot_menu/flash_descriptor.md), [board.fmd](doc/g4del_boot_menu/board_fmd_and_flash_layout.md), [ME/CSE](doc/g4del_boot_menu/me_cse.md), [SMMSTORE](doc/g4del_boot_menu/smmstore.md), [boot splash](doc/g4del_boot_menu/boot_splash.md) |
@@ -105,13 +128,11 @@ the command:
 Code reviews are done in [the project's Gerrit
 instance](https://review.coreboot.org/).
 
-The code may be browsed via [coreboot's Gitiles
-instance](https://review.coreboot.org/plugins/gitiles/coreboot/+/HEAD).
-
 The coreboot project also maintains a
 [mirror](https://github.com/coreboot/coreboot) of the project on github.
 This is read-only, as coreboot does not accept github pull requests,
-but allows browsing and downloading the coreboot source.
+but allows browsing and downloading the coreboot source, for example at
+[the master branch](https://github.com/coreboot/coreboot/tree/master).
 
 Payloads
 --------
@@ -134,8 +155,7 @@ documentation](https://doc.coreboot.org/arch/index.html) or the
 
 For details about the specific mainboard devices that coreboot supports,
 please consult the [Mainboard-specific
-documentation](https://doc.coreboot.org/mainboard/index.html) or the
-[Board Status](https://coreboot.org/status/board-status.html) pages.
+documentation](https://doc.coreboot.org/mainboard/index.html).
 
 
 Releases

@@ -1,5 +1,9 @@
 # PCI and PCIe on G4DEL
 
+![Visual table of contents for PCI and PCIe on G4DEL](../images/cards/g4del_boot_menu-pci.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 PCI/PCIe is how coreboot and the EDK2 payload see the chipset, ASPEED VGA,
 USB, SATA/NVMe, network, and add-in-card functions. A PCI address is written
 `bus:device.function` (for example `00:1f.0` or `02:00.0`). Each function has
@@ -96,15 +100,13 @@ for EDK2 drivers; they do not create new PCI addresses.
 installs `EFI_PCI_PLATFORM_PROTOCOL`. Its `PciGetPciRom()` is what `PciBusDxe`
 asks before executing a card's expansion ROM. The policy is:
 
-- UEFI variable `OptionRomPolicy` in the `DasharoSystemFeatures` variable
-  namespace:
-  - `0` = disable all option ROMs
-  - `1` = enable all
-  - `2` = VGA only
-- If that variable is absent, fall back to `PcdLoadOptionRoms` (the build
-  default is `TRUE`).
-- In Fast Boot, only VGA option ROMs are allowed when the base policy would
-  otherwise enable all ROMs.
+| Condition | Option ROM policy | Notes |
+| --- | --- | --- |
+| `OptionRomPolicy=0` | Disable all option ROMs | `OptionRomPolicy` lives in the `DasharoSystemFeatures` variable namespace |
+| `OptionRomPolicy=1` | Enable all option ROMs | Check each function's ROM BAR and PCIR header before blaming policy |
+| `OptionRomPolicy=2` | Enable VGA option ROMs only | Non-VGA expansion ROMs remain disabled |
+| Variable absent | Use `PcdLoadOptionRoms` | The build default is `TRUE` |
+| Fast Boot active | Allow only VGA option ROMs | Applies when the base policy would otherwise enable all ROMs |
 
 `PciGetPciRom` locates the ROM BAR, saves and temporarily enables it, reads the
 ROM image, checks the PCIR signature/length, and restores the BAR when done.

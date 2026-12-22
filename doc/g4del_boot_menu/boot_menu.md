@@ -1,5 +1,9 @@
 # Boot menu and key handling
 
+![Visual table of contents for Boot menu and key handling](../images/cards/g4del_boot_menu-boot_menu.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 The G4DEL EDK2 payload has a timed, text-mode boot-device chooser called
 **Boot Manager Menu** (`BootManagerMenuApp`). It is the first interactive
 screen on the normal boot path: BDS connects devices, refreshes boot options,
@@ -175,3 +179,9 @@ the G4DEL configuration. There is no retained board capture of the current
 menu, its countdown, Up/Down selection, or each shortcut. A board test must
 also distinguish serial-console input from USB/PS2 keyboard input and record
 the exact firmware image; see [Evidence and images](evidence_and_images.md).
+
+---
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

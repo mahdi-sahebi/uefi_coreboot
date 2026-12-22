@@ -103,33 +103,35 @@ The packaged logo and the mapped logo CBMEM buffer are source/build evidence;
 they do not prove that the payload reached BDS or that a monitor showed the
 image.
 
-## Evidence from the dated build artifact
+## Evidence from the local 2026-12-26 build
 
-The local `build/09-26_boot-menu.rom` artifact (a dated local build, not a
-fresh build from the current commit) was inspected with `cbfstool`. Its
-`BOOTSPLASH` region is at `50593792` (`0x03040000`) and is 1 MiB. A
-region/file inspection found `logo.bmp` as raw LZMA data with:
+The local `build/coreboot.rom` (67,108,864 bytes, modified
+`2026-12-26 04:59:41 +0400`, SHA-256
+`687e6f87b666f5e5e94af8d84982cd29f2c6003d145191269e9531be4367d477`)
+was inspected with `cbfstool`. Its `BOOTSPLASH` region is at `50593792`
+(`0x03040000`) and is 1 MiB. The region/file inspection found `logo.bmp` as
+raw LZMA data with:
 
 - compressed size: 5,172 bytes,
 - decompressed size: 200,138 bytes,
 - region: `BOOTSPLASH`,
 - name: `logo.bmp`.
 
-That is useful packaging evidence: the file is present and LZMA-compressed as
-the Makefile rule intends. It is not proof of physical display, and it should
-not be represented as a fresh artifact unless rebuilt and hashed from the
-current tree. A fresh `build/coreboot.rom` is not present in this checkout.
+That is packaging evidence: the file is present and LZMA-compressed as the
+Makefile rule intends. It is not proof of physical display or of what is
+currently flashed on the board. The older `build/09-26_boot-menu.rom` is no
+longer present in this checkout; do not cite it as the current artifact.
 
 ## Build-time verification
 
-After a build, the intended checks are:
+The intended checks are:
 
 ```sh
 # Confirm the region and the logo file inside it.
 build/util/cbfstool/cbfstool build/coreboot.rom layout
 build/util/cbfstool/cbfstool build/coreboot.rom print -r BOOTSPLASH
 
-# Inspect a particular logo file's size/compression without changing regions.
+# Inspect the logo file's size/compression without changing regions.
 build/util/cbfstool/cbfstool build/coreboot.rom extract -r BOOTSPLASH \
   -n logo.bmp -f /tmp/g4del-logo.bmp
 ```

@@ -1,5 +1,9 @@
 # Development conventions: Git and source code
 
+![Visual table of contents for Development conventions: Git and source code](../images/cards/g4del_boot_menu-development_conventions.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This page is the G4DEL quick reference for changing firmware and documentation.
 The longer generic engineering standard is
 [the repository development conventions](../development_conventions.md); the
@@ -100,6 +104,13 @@ upstream source repositories.
 
 ## Pre-commit checklist
 
+| Change type | What the commit or document must record | Verification before committing |
+| --- | --- | --- |
+| Documentation-only | Correct page/index links and the evidence boundary; do not present a dated snapshot as current hardware proof | Check relative links, image paths, anchors, and tables |
+| Firmware behavior or fix | Symptom, root cause or hypothesis, changed source, and reason for the change | Build the exact revision or explicitly state that only source inspection was performed |
+| Board capture or evidence | Date, firmware revision, build/image hash, and full-chip readback identity where relevant | Keep old reports intact; link new evidence instead of rewriting history |
+| Repository-boundary work | Whether the change belongs to coreboot or the nested EDK2 checkout | Commit in the owning repository and keep cross-repository links resolvable |
+
 ```bash
 git diff --check
 git status --short
@@ -120,5 +131,5 @@ git status --short
 - [UEFI concepts](uefi_concepts.md)
 - [BIOS inspection and tools](bios_inspection.md)
 - [Repository conventions](../development_conventions.md)
-- [Coreboot contribution guide](https://doc.coreboot.org/contributing.html)
-- [EDK2 contribution guide](https://github.com/tianocore/edk2/blob/master/Contributing.md)
+- [Coreboot contribution guide](https://doc.coreboot.org/contributing/index.html)
+- [EDK2 contribution guide](https://github.com/tianocore/edk2#contributing)

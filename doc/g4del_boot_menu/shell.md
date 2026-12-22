@@ -1,5 +1,9 @@
 # UEFI Shell
 
+![Visual table of contents for the UEFI Shell](../images/cards/g4del_boot_menu-shell.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 The UEFI Shell is an EFI application that runs before an operating system. It
 provides built-in commands for inspecting firmware devices, drivers, protocols,
 PCI functions, memory maps, variables, and filesystems, and for launching EFI
@@ -153,3 +157,9 @@ The Shell's complete interactive behavior and every command above were not
 re-run on the physical G4DEL during this documentation pass. Treat the
 recommended diagnostic sequence as a test plan, not a completed hardware
 result; see [Evidence and images](evidence_and_images.md).
+
+---
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

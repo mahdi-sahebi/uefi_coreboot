@@ -1,5 +1,9 @@
 # PEI: memory discovery and handoff preparation
 
+![Visual table of contents for PEI: memory discovery and handoff preparation](../images/cards/g4del_boot_menu-pei_core.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 PEI (Pre-EFI Initialization) runs after SEC and before DXE. Its job is to find
 permanent RAM, set up a small PEI heap, dispatch PEIMs, and publish HOBs for
 the DXE core. In `DasharoPayloadPkg`, the PEIFV starts with `PeiMain.inf`

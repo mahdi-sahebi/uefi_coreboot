@@ -1,5 +1,9 @@
 # Git workshop for the G4DEL firmware workspace
 
+![Visual table of contents for Git workshop for the G4DEL firmware workspace](../images/cards/g4del_boot_menu-git_workshop.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This workshop teaches the Git workflow used to maintain the Gooxi G4DEL
 coreboot/EDK2 documentation and firmware branches. It is written for a
 newcomer who can use a terminal but has not maintained a firmware tree before.
@@ -216,6 +220,18 @@ changes out of documentation branches. The GitHub documentation for
 [pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
 and [about branches](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches)
 is a useful reference.
+
+## Command quick reference
+
+| Goal | Command | Boundary or note |
+| --- | --- | --- |
+| Confirm branch and working tree | `git status --short --branch` | Do not commit build artifacts or ROM dumps |
+| Review the G4DEL range | `git log --oneline origin/gooxie-g4del..HEAD` | Resolve the baseline and HEAD explicitly when recording evidence |
+| Check a patch for whitespace errors | `git diff --check` | Run before staging or committing |
+| Stage only intended documentation | `git add doc/path/to/page.md` | Stage individual paths instead of assuming everything is intended |
+| Commit a documentation change | `git commit -m "docs: concise change summary"` | State what changed and the evidence boundary |
+| Synchronize with the remote | `git fetch origin` followed by the chosen rebase or merge | Never rewrite pushed shared history with force-push |
+| Inspect the nested EDK2 checkout | `git -C payloads/external/edk2/workspace/mahdi-sahebi status` | EDK2 changes belong in that repository, not this one |
 
 ## 10. Practice exercises
 

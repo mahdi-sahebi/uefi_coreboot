@@ -31,6 +31,18 @@ flowchart TD
     MENU -->|"timeout or Enter"| DEV["EfiBootManagerBoot selected device"]
 ```
 
+Rendered pipeline diagrams for the same two halves of the path:
+
+![Coreboot execution path from reset through payload handoff to EDK2 entry](../images/g4del_coreboot_flow.png)
+
+*Coreboot stages and the payload handoff. This is a source-level flow, not a
+board capture.*
+
+![EDK2 payload path from SEC through BDS and the boot menu to OS handoff](../images/g4del_edk2_flow.png)
+
+*EDK2 payload stages from SEC to ExitBootServices. The menu and handoff
+remain source-level claims until observed on the G4DEL.*
+
 The current default is the **boot-device list**, not the front page. On the
 normal non-fast-boot, non-quiet-boot, non-FUM path,
 `PlatformBootManagerAfterConsole` launches `BootManagerMenuApp`. The old

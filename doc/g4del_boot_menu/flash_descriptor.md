@@ -691,3 +691,9 @@ exact offsets and sizes.
 - [`util/ifdtool/ifdtool.h`](../../util/ifdtool/ifdtool.h)
 - [`util/ifdtool/ifdtool.c`](../../util/ifdtool/ifdtool.c)
 - [`src/mainboard/gooxi/g4del/board.fmd`](../../src/mainboard/gooxi/g4del/board.fmd)
+
+---
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

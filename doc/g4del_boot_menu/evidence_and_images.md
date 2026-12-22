@@ -14,9 +14,10 @@ that the current build boots.
 
 The current flow is also described as Mermaid diagrams in
 [boot enablement](boot_enablement.md) and
-[flash layout](board_fmd_and_flash_layout.md). The retained PNG renderings and
-SVG sources below are the older capture-oriented diagrams; use the current text
-and source map for current behavior.
+[flash layout](board_fmd_and_flash_layout.md), with current source-level PNG
+flowcharts for the coreboot and EDK2 paths. The older capture-oriented
+renderings and SVG sources remain below; use the current text, flowcharts, and
+source map for current behavior.
 
 | Diagram | PNG | Vector source | Scope |
 | --- | --- | --- | --- |
@@ -26,6 +27,10 @@ and source map for current behavior.
 | Flash-map Mermaid | [board_fmd_and_flash_layout.md](board_fmd_and_flash_layout.md#flash-map-diagram) | Markdown/Mermaid | Current resolved offsets and sizes. |
 | Flash Descriptor regions | [`g4del_flash_descriptor_regions.png`](../images/g4del_flash_descriptor_regions.png) | PNG | 64 MiB IFD window map, region order, offsets, and total. |
 | `board.fmd` BIOS layout | [`g4del_bios_region_layout.png`](../images/g4del_bios_region_layout.png) | PNG | 16 MiB `SI_BIOS` child-region map and total. |
+| Coreboot execution path | [`g4del_coreboot_flow.png`](../images/g4del_coreboot_flow.png) | PNG | Current source-level stages from reset through payload handoff to EDK2 entry. |
+| EDK2 payload path | [`g4del_edk2_flow.png`](../images/g4del_edk2_flow.png) | PNG | Current source-level stages from SEC through BDS/menu to OS handoff. |
+| Build host check | [`dasharo_build_host.png`](../images/dasharo_build_host.png) | PNG | Actual Ubuntu 22.04 host and cross-toolchain version checks. |
+| Local build result | [`dasharo_build_result.png`](../images/dasharo_build_result.png) | PNG | Actual local G4DEL build output and hashes; not a Dasharo board run. |
 
 ![Coreboot through EDK2 menu and Shell](../g4del/images/boot-flow.png)
 
@@ -116,8 +121,9 @@ convert a missing screenshot into a visual claim.
 | Asset group | Files | Purpose |
 | --- | --- | --- |
 | Documentation map | [`doc/images/g4del-doc-map.png`](../images/g4del-doc-map.png) | Visual navigation aid used by the root and documentation indexes. |
-| Page summary cards | [`doc/images/cards/`](../images/cards/) (37 PNGs) | One table-of-contents card per Markdown page under `doc/`; navigation aid only. |
-| Diagram renderings | [`boot-flow.png`](../g4del/images/boot-flow.png), [`flash-map.png`](../g4del/images/flash-map.png) | Raster renderings of the retained SVG diagrams. |
+| Page summary cards | [`doc/images/cards/`](../images/cards/) (57 PNGs) | One table-of-contents card per Markdown page under `doc/`; navigation aid only. |
+| Diagram renderings | [`boot-flow.png`](../g4del/images/boot-flow.png), [`flash-map.png`](../g4del/images/flash-map.png), [`g4del_coreboot_flow.png`](../images/g4del_coreboot_flow.png), [`g4del_edk2_flow.png`](../images/g4del_edk2_flow.png) | Historical flow/flash renderings plus current source-level coreboot and EDK2 flowcharts. |
+| Build snapshots | [`dasharo_build_host.png`](../images/dasharo_build_host.png), [`dasharo_build_result.png`](../images/dasharo_build_result.png) | Actual host/toolchain and local G4DEL build output captured on 2026-12-26; not board proof. |
 
 ## Image provenance checklist
 

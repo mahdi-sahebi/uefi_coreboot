@@ -15,8 +15,8 @@ as proof of a successful boot.
 | Group | Entry point | What it covers |
 | --- | --- | --- |
 | Current technical guide | [G4DEL boot-menu and firmware bring-up](g4del_boot_menu/README.md) | Serial/SOL, graphics, menu/front page, flash layout, fixes, 127-commit audit, evidence, glossary. |
-| Firmware concept sections | [UEFI concepts](g4del_boot_menu/uefi_concepts.md), [menuconfig](g4del_boot_menu/menuconfig.md), [CBMEM](g4del_boot_menu/cbmem.md), [Flash Descriptor](g4del_boot_menu/flash_descriptor.md), [board.fmd](g4del_boot_menu/board_fmd_and_flash_layout.md), [ME/CSE](g4del_boot_menu/me_cse.md), [SMMSTORE](g4del_boot_menu/smmstore.md), [Boot splash](g4del_boot_menu/boot_splash.md) | Ordered sources-first explanations of handoff, configuration, memory, flash, ME metadata, persistent variables, and display. |
-| Build and inspection | [How to build and inspect the firmware](build.md) | Host packages, configuration, factory inputs, ROM build/inspection, serial/SOL, HOB handoff. |
+| Firmware concept sections | [UEFI concepts](g4del_boot_menu/uefi_concepts.md), [menuconfig](g4del_boot_menu/menuconfig.md), [CBMEM](g4del_boot_menu/cbmem.md), [Flash Descriptor](g4del_boot_menu/flash_descriptor.md), [board.fmd](g4del_boot_menu/board_fmd_and_flash_layout.md), [ME/CSE](g4del_boot_menu/me_cse.md), [SMMSTORE](g4del_boot_menu/smmstore.md), [Boot splash](g4del_boot_menu/boot_splash.md), [FSP](g4del_boot_menu/fsp.md), [GPT/MBR](g4del_boot_menu/gpt_mbr.md), [ESP](g4del_boot_menu/esp.md), [G4DEL vs SPC741D8](g4del_boot_menu/g4del_vs_asrock_spc741d8.md) | Ordered sources-first explanations of handoff, configuration, memory, flash, ME metadata, persistent variables, display, FSP, disk partitions, and board inheritance. |
+| Build and inspection | [How to build and inspect the firmware](build.md), [Dasharo repository build guide](g4del_boot_menu/dasharo_build_guide.md) | Host packages, configuration, factory inputs, ROM build/inspection, serial/SOL, HOB handoff, Dasharo checkout, and crossgcc. |
 | Historical capture records | [Old G4DEL overview](g4del/README.md) | Dated captures, problem ledger, engineering history, OS/Kali traces, capture register. |
 | Reference and conventions | [G4DEL glossary](g4del/glossary.md), [annotated references](g4del/references.md), [development conventions](development_conventions.md) | Terminology, upstream standards links, branch/commit conventions. |
 | Tooling and inspection | [Server image inspection](inspection/server_bin_memory_layout.md), [factory image inventory](g4del/factory_image_inventory.md) | Read-only image layout checks, factory-region inventory, tooling boundaries. |
@@ -45,16 +45,36 @@ For host setup, ROM assembly, serial/SOL, and HOB handoff, use
 11. [Entities, glossary, and keyword map](g4del_boot_menu/glossary.md)
 12. [Diagrams, images, and capture evidence](g4del_boot_menu/evidence_and_images.md)
 
-Firmware concept sections in dependency order:
+Firmware concept sections in dependency order; the inspection tools come
+first so every later page can refer back to them:
 
-1. [UEFI concepts](g4del_boot_menu/uefi_concepts.md)
-2. [menuconfig and updated Dasharo→G4DEL parameters](g4del_boot_menu/menuconfig.md)
-3. [CBMEM](g4del_boot_menu/cbmem.md)
-4. [Flash Descriptor](g4del_boot_menu/flash_descriptor.md)
-5. [board.fmd](g4del_boot_menu/board_fmd_and_flash_layout.md)
-6. [ME/CSE](g4del_boot_menu/me_cse.md)
-7. [SMMSTORE](g4del_boot_menu/smmstore.md)
-8. [Boot splash](g4del_boot_menu/boot_splash.md)
+1. [BIOS inspection and tools (primary)](g4del_boot_menu/bios_inspection.md)
+2. [UEFI concepts](g4del_boot_menu/uefi_concepts.md)
+3. [menuconfig and updated Dasharo→G4DEL parameters](g4del_boot_menu/menuconfig.md)
+4. [CBMEM](g4del_boot_menu/cbmem.md)
+5. [HOB structures](g4del_boot_menu/hob.md)
+6. [PI firmware volume](g4del_boot_menu/pi_firmware_volume.md)
+7. [SEC core](g4del_boot_menu/sec_core.md)
+8. [PEI core](g4del_boot_menu/pei_core.md)
+9. [DXE core](g4del_boot_menu/dxe_core.md)
+10. [EDK2 packages](g4del_boot_menu/edk2_packages.md)
+11. [ACPI](g4del_boot_menu/acpi.md)
+12. [PCH](g4del_boot_menu/pch.md)
+13. [Flash Descriptor](g4del_boot_menu/flash_descriptor.md)
+14. [board.fmd](g4del_boot_menu/board_fmd_and_flash_layout.md)
+15. [ME/CSE](g4del_boot_menu/me_cse.md)
+16. [SMMSTORE](g4del_boot_menu/smmstore.md)
+17. [Boot splash](g4del_boot_menu/boot_splash.md)
+18. [FSP-T, FSP-M, and FSP-S](g4del_boot_menu/fsp.md)
+19. [GPT, MBR, and partition tables](g4del_boot_menu/gpt_mbr.md)
+20. [EFI System Partition and boot discovery](g4del_boot_menu/esp.md)
+21. [G4DEL compared with ASRock SPC741D8](g4del_boot_menu/g4del_vs_asrock_spc741d8.md)
+
+Contributor workflow pages:
+
+1. [Development conventions](g4del_boot_menu/development_conventions.md)
+2. [Git workshop](g4del_boot_menu/git_workshop.md)
+3. [Building from Dasharo repositories](g4del_boot_menu/dasharo_build_guide.md)
 
 Historical/wiki material retained with its dated scope:
 
@@ -87,13 +107,15 @@ rewritten to look like current board captures.
 
 | Date | Change | Links |
 | --- | --- | --- |
+| 2026-12-26 | Added FSP, GPT/MBR, ESP, G4DEL-vs-SPC741D8, and Dasharo-repository build pages with Ubuntu 22.04 dependencies, build snapshots, and rendered coreboot/EDK2 flowcharts. | [FSP](g4del_boot_menu/fsp.md), [GPT/MBR](g4del_boot_menu/gpt_mbr.md), [ESP](g4del_boot_menu/esp.md), [comparison](g4del_boot_menu/g4del_vs_asrock_spc741d8.md), [Dasharo build](g4del_boot_menu/dasharo_build_guide.md) |
+| 2026-12-22 | Expanded the firmware concept index to all seventeen pages in dependency order (inspection tools first, then handoff, PI phases, packages, platform standards, flash, storage, and display), added contributor workflow pages, and replaced dead contributing links. | [Firmware concept sections](#start-here), [Development conventions](g4del_boot_menu/development_conventions.md) |
 | 2026-12-20 | Added FMAP and Intel Flash Descriptor C structures, field offsets, observed map/master/strap values, and valid reference links. | [Flash layout](g4del_boot_menu/board_fmd_and_flash_layout.md), [Flash Descriptor](g4del_boot_menu/flash_descriptor.md) |
 | 2026-12-20 | Merged the duplicate `board.fmd` guide into the existing flash-layout reference, preserving FMD syntax, exact offsets, the BIOS-region diagram, validation commands, and preservation/tooling policy. | [Flash layout](g4del_boot_menu/board_fmd_and_flash_layout.md) |
 | 2026-12-20 | Added eight separate firmware concept pages with layout PNGs, generated cards, and dependency-ordered navigation. | [UEFI concepts](g4del_boot_menu/uefi_concepts.md), [menuconfig](g4del_boot_menu/menuconfig.md), [CBMEM](g4del_boot_menu/cbmem.md), [Flash Descriptor](g4del_boot_menu/flash_descriptor.md), [board.fmd](g4del_boot_menu/board_fmd_and_flash_layout.md), [ME/CSE](g4del_boot_menu/me_cse.md), [SMMSTORE](g4del_boot_menu/smmstore.md), [boot splash](g4del_boot_menu/boot_splash.md) |
 | 2026-12-19 | Added a categorized change-title summary for the coreboot and paired EDK2 ranges. | [Change titles](g4del_boot_menu/commit_audit.md#change-title-summary) |
 | 2026-12-19 | Added a host build, factory-input, serial/SOL, and HOB-handoff guide; linked the EDK2 custom-library/VGA example; regenerated the build card. | [How to build](build.md), [visual card](images/cards/build.png) |
 | 2026-12-18 | Added an evidence-based tick/progress tracker to the bring-up plan; source/build items are checked and hardware/readback items remain open. | [Plan](plan.md#progress-tracker) |
-| 2026-12-18 | Added the ordered `dasharo`-to-current change hierarchy, one-sentence documentation sections, and checked delivery checklist to the root README; recorded documentation-delivery progress in the plan tracker. | [Root hierarchy](../README.md#change-hierarchy-dasharo-to-current-code), [plan tracker](plan.md#progress-tracker) |
+| 2026-12-18 | Added the ordered `dasharo`-to-current change hierarchy, one-sentence documentation sections, and checked delivery checklist to the root README; recorded documentation-delivery progress in the plan tracker. | [Root hierarchy](../README.md), [plan tracker](plan.md#progress-tracker) |
 | 2026-12-18 | Added PNG documentation map and one visual summary card per `doc/**/*.md` page; added tables, PNG renderings of the retained SVGs, cross-page navigation links, and README change logs. | [Documentation map](images/g4del-doc-map.png), [visual summaries](images/cards/) |
 | 2026-12-18 | `c6b6e7a198` expanded the current guide with glossary/evidence pages, P01-P16 status, commit-body rationale, power-isolation/tooling details, and 127-firmware versus 128-branch wording. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc), [guide](g4del_boot_menu/README.md) |
 | 2026-12-17 | `67c29af5c1` created the `doc/g4del_boot_menu/` guide, canonical pages, diagrams, and the complete 127-commit firmware audit. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/67c29af5c11912dbc5246a033c871f5b60a55bd9), [audit](g4del_boot_menu/commit_audit.md) |

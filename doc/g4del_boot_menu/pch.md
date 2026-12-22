@@ -1,5 +1,9 @@
 # PCH: LPC/eSPI, SPI, SATA, USB, and low-speed I/O
 
+![Visual table of contents for PCH: LPC/eSPI, SPI, SATA, USB, and low-speed I/O](../images/cards/g4del_boot_menu-pch.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 The Platform Controller Hub (PCH) is the chip that bundles the legacy and
 low-speed interfaces on a server board: LPC/eSPI (SuperIO/BMC), SPI flash,
 SMBus, SATA, USB, GbE, and a set of PCI Express root ports. G4DEL is a

@@ -246,3 +246,9 @@ and [evidence page](evidence_and_images.md).
 - [coreboot Kconfig guide](https://doc.coreboot.org/getting_started/kconfig.html)
 - Local EDK2 platform description: [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
 - Local coreboot payload selection: [`payloads/external/edk2/Kconfig`](../../payloads/external/edk2/Kconfig)
+
+---
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

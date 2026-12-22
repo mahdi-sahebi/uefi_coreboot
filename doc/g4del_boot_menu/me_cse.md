@@ -205,3 +205,9 @@ For a repeatable comparison:
 - [coreboot Intel SoC documentation](https://doc.coreboot.org/soc/intel/index.html)
 - [coreboot mainboard documentation](https://doc.coreboot.org/mainboard/index.html)
 - [coreboot ifdtool/layout documentation](https://doc.coreboot.org/util/ifdtool/layout.html)
+
+---
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](README.md) · [Glossary](glossary.md) · [Evidence and images](evidence_and_images.md) · [Commit audit](commit_audit.md)

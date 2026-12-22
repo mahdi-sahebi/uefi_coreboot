@@ -1,5 +1,9 @@
 # BIOS inspection and firmware tools
 
+![Visual table of contents for BIOS inspection and firmware tools](../images/cards/g4del_boot_menu-bios_inspection.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This is the primary toolbox page for the Gooxi G4DEL coreboot/EDK2 work. It
 explains which tools inspect a factory `server.bin`, a built `coreboot.rom`,
 a standalone descriptor, or a firmware volume; which arguments are useful;

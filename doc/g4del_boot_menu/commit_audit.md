@@ -111,7 +111,7 @@ history, not standalone runtime validation.
 
 ## Change-title summary
 
-This grouped index lists the non-merge subjects in the 127-commit coreboot firmware range and the 29 non-merge titles in the paired EDK2 range. Grouping follows the subject wording and is a navigation aid only; the commit-body notes and [all-commit table](#all-127-commits) remain the evidence reference. Documentation-only commits after `aa5a13cfeb` are excluded from the firmware count.
+This grouped index lists the non-merge subjects in the 127-commit coreboot firmware range and the 30 non-merge titles in the paired EDK2 range. Grouping follows the subject wording and is a navigation aid only; the commit-body notes and [all-commit table](#all-127-commits) remain the evidence reference. Documentation-only commits after `aa5a13cfeb` are excluded from the firmware count.
 
 ### Fixes and corrections
 
@@ -145,7 +145,7 @@ This grouped index lists the non-merge subjects in the 127-commit coreboot firmw
 - 2026-11-17 [`5e52d84265`](https://github.com/mahdi-sahebi/uefi_coreboot/commit/5e52d8426503d17fb30e55bae27c3f6bb238d90c) — Fix missing Xeon-SP VT-d ACPI devices
 - 2026-12-15 [`aa5a13cfeb`](https://github.com/mahdi-sahebi/uefi_coreboot/commit/aa5a13cfebf51b124cb66c553e3ffbc0c3429bef) — payloads/edk2: Disable G4DEL USB diagnostics by default
 
-**Paired EDK2 (8)**
+**Paired EDK2 (9)**
 
 - 2026-11-17 [`e606437817`](https://github.com/mahdi-sahebi/uefi_edk2/commit/e606437817b263d7e2a64374f6f7e63ef83f14cd) — Clarify ExitBootServices success checkpoint
 - 2026-11-21 [`9358611ca7`](https://github.com/mahdi-sahebi/uefi_edk2/commit/9358611ca707cd2400fcba736892ea5a202b1e93) — Skip framebuffer logs until backup is saved
@@ -155,6 +155,7 @@ This grouped index lists the non-merge subjects in the 127-commit coreboot firmw
 - 2026-12-15 [`58cb42693b`](https://github.com/mahdi-sahebi/uefi_edk2/commit/58cb42693b16153e92f3576b32589ac2c497e62b) — FrontPage: Skip FV applications when booting first device
 - 2026-12-16 [`9bdc3d3fd0`](https://github.com/mahdi-sahebi/uefi_edk2/commit/9bdc3d3fd09cb8842249185761ad7d1474aa6b8a) — Boot front page by default; make menu keys robust
 - 2026-12-17 [`0a2805f51b`](https://github.com/mahdi-sahebi/uefi_edk2/commit/0a2805f51bead99781a86133c398061cf9c12413) — BootManagerMenu: Remove obsolete boot-list helpers
+- 2026-12-22 [`88fb535c9b`](https://github.com/mahdi-sahebi/uefi_edk2/commit/88fb535c9b771ddcd826fba5d788a4d14b1be707) — Boot menu: Remove F11 front page and fix FV app display
 
 ### Features and diagnostics
 
@@ -421,7 +422,7 @@ This grouped index lists the non-merge subjects in the 127-commit coreboot firmw
 These commits are in the external checkout
 `payloads/external/edk2/workspace/mahdi-sahebi`, branch `feature/boot-menu`.
 They are **not** part of the 127-commit coreboot count. The recorded source
-snapshot is `af8f0175a95783f64322ad3787ad45e3558b47e2`; the 30 commits after
+snapshot is `88fb535c9b771ddcd826fba5d788a4d14b1be707`; the 31 commits after
 base `609f681c4d4897d018502eca19fdcaca77265f78` are listed below in
 chronological order. The paired range includes diagnostics, source fixes,
 and boot-menu implementation; source/build presence does not establish
@@ -459,6 +460,7 @@ hardware behavior.
 | 2026-12-16 | [`45ac21f935`](https://github.com/mahdi-sahebi/uefi_edk2/commit/45ac21f935547065f0645c0c38f66d78d77c652b) | Boot device list by default with Shell and power shortcuts |
 | 2026-12-17 | [`0a2805f51b`](https://github.com/mahdi-sahebi/uefi_edk2/commit/0a2805f51bead99781a86133c398061cf9c12413) | BootManagerMenu: Remove obsolete boot-list helpers |
 | 2026-12-17 | [`af8f0175a9`](https://github.com/mahdi-sahebi/uefi_edk2/commit/af8f0175a95783f64322ad3787ad45e3558b47e2) | FrontPage: Add F3 Shell shortcut |
+| 2026-12-22 | [`88fb535c9b`](https://github.com/mahdi-sahebi/uefi_edk2/commit/88fb535c9b771ddcd826fba5d788a4d14b1be707) | Boot menu: Remove F11 front page and fix FV app display |
 
 ## Documentation-only commits after the firmware cutoff
 

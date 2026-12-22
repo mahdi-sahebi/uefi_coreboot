@@ -1,5 +1,9 @@
 # SEC core: first payload stage
 
+![Visual table of contents for SEC core: first payload stage](../images/cards/g4del_boot_menu-sec_core.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 SEC (Security) is the first PI phase after reset in a standard EDK2 firmware
 image. In the G4DEL layout, coreboot performs the hardware and DRAM
 initialization; it loads `UEFIPAYLOAD.fd`, and control then enters the

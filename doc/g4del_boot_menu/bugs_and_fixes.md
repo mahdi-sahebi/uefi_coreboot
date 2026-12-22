@@ -59,8 +59,8 @@ snapshot. This table carries its P01-P16 items forward with the current
 
 The following changes live in the paired EDK2 checkout, not in the coreboot
 127-commit count. The external range starts after
-`609f681c4d` and ends at `af8f0175a9` for the recorded snapshot. The complete
-30-commit list is in [commit_audit.md](commit_audit.md#paired-edk2-changes).
+`609f681c4d` and ends at `88fb535c9b` for the recorded snapshot. The complete
+31-commit list is in [commit_audit.md](commit_audit.md#paired-edk2-changes).
 
 | Issue/capability | Key paired EDK2 commits | Verified status / boundary |
 | --- | --- | --- |
@@ -68,6 +68,7 @@ The following changes live in the paired EDK2 checkout, not in the coreboot
 | OS handoff tracing did not reliably identify the image or where Linux stopped. | `f285869ec0` logs a readable EFI image path; `e606437817` clarifies the EBS success checkpoint; `5aa16e0dfc` improves Shell-launched trace; `a92332cca2` adds boot trace/notes; `06ce8c2a1c` traces EBS cleanup to Linux handoff; `51bd8479f3` shows OS image entry diagnostics; `78829e6c6a` adds EBS handoff diagnostics. | Source/build evidence; captures remain external board evidence. |
 | EBS memory-type bounds handling and low-memory availability. | `a7c45bf5ee` uses an unsigned bounds check for EBS memory types; `3164a9ddbb` exposes tested low memory to DXE. | Source fix and build inclusion. The Kali low-memory trampoline failure is documented by coreboot `e3de8cd0be`; the board result after this fix is **not** asserted here. |
 | Boot-device/menu enablement and key behavior. | `f610b27de5` adds the timed selection menu; `c201d1191e` adds the Dasharo front page/key bindings; `9cf0cdd67a`, `58cb42693b`, `208f329acb`, `9bdc3d3fd0`, `b829ee7ded`, `45ac21f935`, `0a2805f51b`, and `af8f0175a9` refine the default flow, device filtering, first-device highlight/countdown, setup alias, Shell/power shortcuts, and F3 front-page shortcut. | Source-level behavior described in [boot_enablement.md](boot_enablement.md); no physical menu/input verification. |
+| F11/front-page fallback and FV-application display. | `88fb535c9b` removes the F11 front-page launch path and fallback from `PlatformBootManager.c`, and fixes `Image.c` so firmware-volume applications (including Shell) are recognized by `GxDxeIsFirmwareVolumeImage()` and remain visible instead of being treated as an OS image and passed to `GxDxePrepareOsImageHandoff()`. | Source-level fix and current build inclusion. The front-page source still builds but is unreachable from current BDS; no hardware menu, Shell-launch, or display verification. |
 | Integrated diagnostics and fixes were merged into the payload branch. | Paired merge `63652f5728` (pull request #10). | Merged into the external branch; still external to the coreboot commit count. |
 
 ## Other diagnostic work documented in the range

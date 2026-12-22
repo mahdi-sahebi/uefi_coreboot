@@ -84,8 +84,10 @@ flash readback.*
 ## What the build and inspection tools show
 
 `cbfstool <rom> layout` reports the populated CBFS/preserve sections by their
-offsets. A layout check on the dated local build artifact
-`build/09-26_boot-menu.rom` matched the boundaries above, including:
+offsets. The current local build `build/coreboot.rom` (67,108,864 bytes,
+modified `2026-12-26 04:59:41 +0400`, SHA-256
+`687e6f87b666f5e5e94af8d84982cd29f2c6003d145191269e9531be4367d477`)
+matches the boundaries above, including:
 
 - `SI_DESC` at 0, `SI_GBE` at 4096, `SI_ME` at 12288, and `SI_DEVICEEXT` at
   50266112.
@@ -98,10 +100,9 @@ offset is the boundary between `BOOTSPLASH` and `COREBOOT`. The generated
 FMAP output records the region size (`0x1dc` bytes of metadata inside the
 `0x800` slot in the checked configuration). The generated files are
 `build/fmap.fmap`, `build/fmap.fmd`, `build/fmap_config.h`, and
-`build/fmap.desc`. A fresh `build/coreboot.rom` is absent in the current
-working tree; do not treat the dated artifact as a fresh build from the
-latest commit. The [build guide](../build.md) describes how to rebuild and
-inspect.
+`build/fmap.desc`. The older `build/09-26_boot-menu.rom` is no longer present;
+use the current `build/coreboot.rom` above and rebuild if the source changes.
+The [build guide](../build.md) describes how to rebuild and inspect.
 
 `src/mainboard/gooxi/g4del/ramstage.c` also records the runtime layout banner
 using `CONFIG_ROM_SIZE` and the board directory; a banner is configuration
@@ -337,9 +338,9 @@ build/util/cbfstool/cbfstool build/coreboot.rom print -r BOOTSPLASH
 
 Also inspect `build/fmap.fmap` and the generated `fmap_config.h`. The
 [build guide](../build.md) covers host prerequisites and the IFD/ME/GbE input
-paths. If you use the dated `build/09-26_boot-menu.rom` for comparison,
-label it as a pre-existing artifact and do not compare it to the latest
-source without rebuilding.
+paths. If you rebuild, record the new `build/coreboot.rom` modification time,
+size, and SHA-256; the `2026-12-26` artifact cited above describes that build
+only.
 
 Physical acceptance requires flashing a recoverable board, reading back the
 full chip, hashing it, and recording the readback separately from the build

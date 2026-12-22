@@ -1,5 +1,9 @@
 # USB and the G4DEL payload
 
+![Visual table of contents for USB and the G4DEL payload](../images/cards/g4del_boot_menu-usb.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 USB support in the EDK2 payload is a stack of drivers, not a single driver:
 
 1. `XhciDxe` binds to the PCI USB host controller and exposes an
@@ -223,6 +227,6 @@ rather than declaring USB fixed from a static source inspection.
 - [DXE core](dxe_core.md)
 - [Boot menu](boot_menu.md)
 - [UEFI Shell](shell.md)
-- [OS startup bugs](os_startup_bugs.md)
+- [OS startup diagnosis](../g4del_os_startup.md)
 - [BIOS inspection](bios_inspection.md)
 - [Problems and fixes](bugs_and_fixes.md)

@@ -204,15 +204,34 @@ The EDK2 side is more than a thin SMI wrapper. The relevant files are:
   constructs the `EFI_FIRMWARE_VOLUME_HEADER` and authenticated
   `VARIABLE_STORE_HEADER` inside the raw SMMSTORE blocks.
 
-`EfiVarsLib.c` shows the wrapper concretely. It gets the SMMSTORE block size
-from `SmmStoreLibGetBlockSize()`, requires the firmware-volume length to be a
-multiple of that block size (the error message refers to 64 KiB), fills the
-volume with `0xff`, writes a `gEfiSystemNvDataFvGuid` firmware volume header
-with a block map, computes the FV checksum, and then writes the variable
-store header. The variable store size is derived so that half the blocks are
-available for the store and the remainder provides Fault Tolerant Write/FTW
-space. This is the layer that turns raw v2 blocks into something the UEFI
-variable services understand.
+`EfiVarsLib.c` shows the wrapper concretely. It gets the block size from
+`SmmStoreLibGetBlockSize()`, requires `Fv.Length` to be a multiple of that
+block size, fills the volume with `0xff`, writes a
+`gEfiSystemNvDataFvGuid` firmware volume header with a block map
+(`NumBlocks = Fv.Length / BlockSize`, `Length = BlockSize`), computes the FV
+checksum, and then writes the variable store header with:
+
+```text
+VarStoreHdr->Size = BlockSize * (Fv.Length / BlockSize / 2 - 1) - VolHdrLen
+```
+
+`BlSupportPei.c` validates and sizes the split before that wrapper runs. It
+requires `NumBlocks >= 4`, then computes:
+
+```text
+NvStorageSize  = NumBlocks * BlockSize
+FtwSpareSize   = (NumBlocks / 2) * BlockSize
+FtwWorkingSize = BlockSize
+NvVariableSize = NvStorageSize - FtwSpareSize - FtwWorkingSize
+```
+
+For the G4DEL four-block store (`4 x 64 KiB`), `NvStorageSize = 0x40000`,
+`FtwSpareSize = 0x20000`, `FtwWorkingSize = 0x10000`, and
+`NvVariableSize = 0x10000`. The host
+[`util/smmstoretool/fv.c`](../../util/smmstoretool/fv.c) uses the same
+64 KiB block size and a single-FV layout when it builds or inspects a store.
+These formulas matter because the raw region is not simply "half variable
+store": one full block is also reserved for FTW working space.
 
 The platform description and flash definition include these components in
 [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)

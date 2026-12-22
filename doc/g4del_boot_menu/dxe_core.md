@@ -1,5 +1,9 @@
 # DXE: driver execution and the boot manager
 
+![Visual table of contents for DXE: driver execution and the boot manager](../images/cards/g4del_boot_menu-dxe_core.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 DXE (Driver Execution Environment) is the phase where most of the UEFI
 platform is constructed. The DXE core creates the handle database, protocol
 interfaces, memory services, and GCD; drivers then bind PCI/console/storage
@@ -112,7 +116,7 @@ Key bindings relevant to this flow:
 | F5 / F6 | Restart / shutdown from `BootManagerMenuApp` |
 | F11 | No longer used as the front-page launch key |
 
-See [Boot menu](boot_menu.md), [EDK2 menu](edk2_menu.md), and
+See [Boot menu](boot_menu.md), [Boot enablement](boot_enablement.md), and
 [UEFI Shell](shell.md) for the user-facing behavior.
 
 ## Inspecting the DXE environment
