@@ -8,9 +8,9 @@ The `DasharoPayloadPkg` payload is an EDK2 Platform Initialization (PI)
 firmware image. Unlike coreboot's CBFS container, a PI firmware volume (FV)
 is a byte container made of Firmware File System (FFS) files and sections.
 The descriptor that builds the G4DEL FVs is
-[`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf),
+[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf),
 and the component selection is in
-[`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc).
+[`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc).
 
 Official background: [UEFI PI Specification, Volume 3 — Firmware
 Volumes](https://uefi.org/specs/PI/1.8A/V3_Code_Definitions.html), the
@@ -21,16 +21,65 @@ and the [EDK2 DEC/DSC/FDF reference](https://github.com/tianocore-docs/edk2-Buil
 
 | PI object | Definition in this tree | Meaning |
 | --- | --- | --- |
-| Firmware Volume (FV) | [`MdePkg/Include/Pi/PiFirmwareVolume.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Include/Pi/PiFirmwareVolume.h) | A contiguous block of flash/ROM with an `EFI_FIRMWARE_VOLUME_HEADER`, block map, and checksum. |
-| FFS file | [`MdePkg/Include/Pi/PiFirmwareFile.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Include/Pi/PiFirmwareFile.h) | A file header, type, attributes, size, state, and content sections. Types include freeform, PEIM, DXE driver, application, and raw. |
+| Firmware Volume (FV) | [`MdePkg/Include/Pi/PiFirmwareVolume.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiFirmwareVolume.h) | A contiguous block of flash/ROM with an `EFI_FIRMWARE_VOLUME_HEADER`, block map, and checksum. |
+| FFS file | [`MdePkg/Include/Pi/PiFirmwareFile.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiFirmwareFile.h) | A file header, type, attributes, size, state, and content sections. Types include freeform, PEIM, DXE driver, application, and raw. |
 | Section | Same header | A typed chunk inside a file, such as PE32, UI name, dependency expression (`DXE_DEPEX` / `PEI_DEPEX`), compression, or raw data. |
-| Protocol/PPI | [`MdePkg/Include/Pi/PiHob.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Include/Pi/PiHob.h), [`MdePkg/Include/Uefi/UefiSpec.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Include/Uefi/UefiSpec.h) | Interfaces installed by PEIMs/drivers on handles or via the PEI PPI database. |
+| Protocol/PPI | [`MdePkg/Include/Pi/PiHob.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiHob.h), [`MdePkg/Include/Uefi/UefiSpec.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Uefi/UefiSpec.h) | Interfaces installed by PEIMs/drivers on handles or via the PEI PPI database. |
 | HOB | `PiHob.h` | A handoff block passed from PEI to DXE and later phases. |
 
 A CBFS stage or payload stored inside coreboot's `COREBOOT` region is **not**
 the same thing as a PI FV. Coreboot packages the built `UEFIPAYLOAD.fd` as one
 CBFS payload item; EDK2 then discovers the PEIFV and DXEFV inside that PI
 image.
+
+## C structures and memory layout
+
+The payload is nested in four container levels. Each level has its own header
+and alignment rules:
+
+```text
+coreboot ROM
+└── COREBOOT CBFS region
+    └── CBFS file: fallback/payload  (UEFIPAYLOAD.fd)
+        └── EFI FD image
+            ├── PEIFV
+            │   ├── EFI_FIRMWARE_VOLUME_HEADER
+            │   ├── FFS file: SEC / PEI modules
+            │   │   └── EFI_COMMON_SECTION_HEADER + PE32/TE/UI/DEPEX sections
+            │   └── FV free space / alignment padding
+            └── DXEFV
+                ├── EFI_FIRMWARE_VOLUME_HEADER
+                ├── FFS file: DxeCore / DXE drivers / applications
+                │   └── EFI_COMMON_SECTION_HEADER + PE32/TE/UI/DEPEX sections
+                └── FV free space / alignment padding
+```
+
+The principal C definitions are in the EDK2 PI headers:
+
+| Structure | Important fields | Meaning |
+| --- | --- | --- |
+| `EFI_FIRMWARE_VOLUME_HEADER` | `ZeroVector[16]`, `FileSystemGuid`, `FvLength`, `Signature`, `Attributes`, `HeaderLength`, `Checksum`, `ExtHeaderOffset`, `Revision`, `BlockMap[]` | Describes one FV's total length, filesystem type, header size, checksum, and erase-block geometry. `BlockMap[]` terminates with a zero entry. |
+| `EFI_FFS_FILE_HEADER` | `Name`, `IntegrityCheck`, `Type`, `Attributes`, `Size[3]`, `State` | Describes one FFS file inside the FV. `Size[3]` is a 24-bit little-endian file size; the file body begins after the aligned header. |
+| `EFI_COMMON_SECTION_HEADER` | `Size[3]`, `Type` | Describes a section inside an FFS file. `PE32`, `TE`, `UI`, `DEPEX`, compression, and raw data are different section types. A size of `0xffffff` selects an extended section header. |
+| `EFI_COMMON_SECTION_HEADER2` | `ExtendedSize`, `Type` | Extended form used when the 24-bit section size is `0xffffff`. |
+
+The definitions are available in [`PiFirmwareVolume.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiFirmwareVolume.h)
+and [`PiFirmwareFile.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiFirmwareFile.h).
+The FDF does not directly become a C struct in memory; it is a build-time
+recipe that serializes these headers and files into the FD image.
+
+For this G4DEL payload, the known FD offsets are:
+
+| Offset within `UEFIPAYLOAD.fd` | Length | Object | Main contents |
+| ---: | ---: | --- | --- |
+| `0x000000` | `0x090000` | `PEIFV` | SEC, PEI core, PEIMs, HOB-producing early modules |
+| `0x090000` | `0xDA0000` | `DXEFV` | DXE core, DXE drivers, boot manager, applications, and Shell |
+| `0xE30000` | — | End of FD | Payload FD size is approximately 14.2 MiB |
+
+These are offsets **inside the payload FD**, not SPI flash offsets. The outer
+CBFS placement is controlled by coreboot's FMAP/CBFS layout. Use
+`cbfstool print -r COREBOOT` for the outer container and an FV-aware tool such
+as UEFIExtract for the inner PEIFV/DXEFV structure.
 
 ## G4DEL payload image layout
 
@@ -127,8 +176,8 @@ the FDF are the authoritative mapping of module to FV.
 - [EDK2 `PiFirmwareVolume.h`](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/Pi/PiFirmwareVolume.h)
 - [EDK2 `PiFirmwareFile.h`](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/Pi/PiFirmwareFile.h)
 - [EDK2 `PiHob.h`](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/Pi/PiHob.h)
-- [DasharoPayloadPkg.fdf](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
-- [DasharoPayloadPkg.dsc](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- [DasharoPayloadPkg.fdf](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [DasharoPayloadPkg.dsc](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
 
 ## Related pages
 

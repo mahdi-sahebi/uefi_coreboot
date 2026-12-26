@@ -21,9 +21,9 @@ Do not confuse the two similarly named components:
   EDK2's existing ESC/F2 setup path uses that PCD.
 
 Source:
-[`PlatformBootManager.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c)
+[`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c)
 and
-[`BootManagerMenu.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenu.c).
+[`BootManagerMenu.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenu.c).
 
 ## When it runs
 
@@ -140,7 +140,7 @@ In `PlatformBootManagerBeforeConsole()`:
 Key remapping uses the normal coreboot EDK2 options
 `CONFIG_EDK2_BOOT_MENU_KEY` and `CONFIG_EDK2_SETUP_MENU_KEY`. The default values
 above are fixed PCDs in
-[`DasharoPayloadPkg.dec`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dec)
+[`DasharoPayloadPkg.dec`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dec)
 unless overridden by the build.
 
 ## Historical front page and current status

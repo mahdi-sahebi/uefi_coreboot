@@ -13,7 +13,7 @@ G4DEL file before reading code.
 The G4DEL workspace checkout is at
 `payloads/external/edk2/workspace/mahdi-sahebi` (nested Git repo, feature
 branch `feature/boot-menu`, current HEAD `88fb535c9b`). The platform package is
-[`DasharoPayloadPkg`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg).
+[`DasharoPayloadPkg`](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg).
 
 Official background: [EDK2 Build Specification](https://github.com/tianocore-docs/edk2-BuildSpecification)
 and [EDK2 package overview](https://github.com/tianocore/tianocore.github.io/wiki/EDK-II).
@@ -22,9 +22,9 @@ and [EDK2 package overview](https://github.com/tianocore/tianocore.github.io/wik
 
 | File | Answers | G4DEL example |
 | --- | --- | --- |
-| `.dec` | What GUIDs, PCDs, includes, and library classes does this package declare? | [`DasharoPayloadPkg.dec`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dec) |
-| `.dsc` | Which libraries, PCDs, build flags, and modules make up this platform? | [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc) |
-| `.fdf` | What goes into each firmware volume and in what order? | [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf) |
+| `.dec` | What GUIDs, PCDs, includes, and library classes does this package declare? | [`DasharoPayloadPkg.dec`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dec) |
+| `.dsc` | Which libraries, PCDs, build flags, and modules make up this platform? | [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc) |
+| `.fdf` | What goes into each firmware volume and in what order? | [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf) |
 | `.inf` | How is one module built and what does it consume/produce? | `SmmStorePei.inf`, `BootManagerMenuApp.inf` |
 | `.uni` | User-visible strings/help for a module | `DasharoPayloadPkg/SmmStorePei/SmmStorePei.uni` |
 
@@ -118,9 +118,9 @@ Common build errors:
 ## Source links
 
 - [EDK2 Build Specification](https://github.com/tianocore-docs/edk2-BuildSpecification)
-- [`DasharoPayloadPkg.dec`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dec)
-- [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
-- [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [`DasharoPayloadPkg.dec`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dec)
+- [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
 - [`payloads/external/edk2/Makefile`](../../payloads/external/edk2/Makefile)
 - [`payloads/external/Makefile.mk`](../../payloads/external/Makefile.mk)
 

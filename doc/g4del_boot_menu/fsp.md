@@ -17,6 +17,247 @@ fields, and each API invocation. Source, configuration, and local build
 artifacts do not by themselves prove that a particular board reached an
 operating system.
 
+**Ownership:** Intel provides the closed FSP-T/FSP-M/FSP-S binaries. Coreboot
+selects, splits, configures, packages, and calls them. EDK2 does not call FSP
+directly in this flow; it consumes the memory, resource, ACPI, framebuffer, and
+CBMEM/table handoff that coreboot prepares after FSP has run.
+
+## Is Intel FSP open source?
+
+**The FSP implementation is not open source.** Intel publishes the FSP package
+for download, but the silicon-initialization and memory-training implementation
+inside `Fsp.fd` is distributed as Intel-controlled binary firmware. You cannot
+read, modify, or rebuild the FSP-T, FSP-M, or FSP-S implementation from the
+coreboot tree. Intel's [FSP repository](https://github.com/intel/FSP/) contains
+the public binary packages, headers, configuration descriptions, tools, and
+license files; the repository README also separates Intel software terms from
+third-party open-source notices.
+
+The surrounding code is open source and has different ownership:
+
+| Part | Status | Where to read it |
+| --- | --- | --- |
+| Intel FSP-T/M/S implementation | Closed Intel binary; use is governed by the FSP license | [`3rdparty/fsp`](../../3rdparty/fsp) and [Intel FSP repository](https://github.com/intel/FSP/) |
+| FSP headers and UPD definitions | Public interface files; check the license shipped with the selected package | [`FSP_HEADER_PATH`](../../src/drivers/intel/fsp2_0/Kconfig) and the selected `3rdparty/fsp/.../Include/` directory |
+| Coreboot FSP wrapper and board callbacks | Open source, GPL-2.0-or-later | [`src/drivers/intel/fsp2_0`](../../src/drivers/intel/fsp2_0), [`src/soc/intel/xeon_sp`](../../src/soc/intel/xeon_sp), and [`src/mainboard/gooxi/g4del`](../../src/mainboard/gooxi/g4del) |
+| EDK2 payload and its FSP support libraries | Open-source EDK2 code, separately licensed; not the FSP implementation used by this coreboot call path | [`vendorcode/intel/edk2`](../../src/vendorcode/intel/edk2) |
+
+“Publicly downloadable” therefore does not mean “open source.” Follow the
+license included with the exact FSP package when redistributing a firmware
+image or the binary components.
+
+## FSP interface APIs used by coreboot
+
+The FSP binary exposes an ABI through its information header. Coreboot reads
+the header's `ImageBase` and entry offsets, prepares an UPD structure, and
+calls the binary through a function pointer. The open-source wrapper APIs are
+documented in [`src/drivers/intel/fsp2_0/include/fsp/api.h`](../../src/drivers/intel/fsp2_0/include/fsp/api.h);
+the low-level function-pointer types are in
+[`src/drivers/intel/fsp2_0/include/fsp/util.h`](../../src/drivers/intel/fsp2_0/include/fsp/util.h).
+
+| FSP API / wrapper | Stage | Input and result | Short purpose |
+| --- | --- | --- | --- |
+| `TempRamInit` → `cache_as_ram` | Bootblock / FSP-T | `FSPT_UPD` is placed on the early stack; `EAX` returns status and `ECX`/`EDX` return the temporary-RAM range | Creates writable temporary RAM before DRAM exists. The call is made directly by [`cache_as_ram_fsp.S`](../../src/soc/intel/common/block/cpu/car/cache_as_ram_fsp.S). |
+| `fsp_memory_init(bool s3wake)` → `FspMemoryInit` | Romstage / FSP-M | `FSPM_UPD *` plus a HOB-list pointer; returns an EFI/FSP status and produces memory/resource HOBs | Initializes and trains DRAM. Coreboot fills defaults and calls [`platform_fsp_memory_init_params_cb()`](../../src/soc/intel/xeon_sp/spr/romstage.c) first. |
+| `fsp_silicon_init()` → `FspSiliconInit` | Ramstage / FSP-S | `FSPS_UPD *`; returns an EFI/FSP status and may produce NVS/HOB data | Performs later silicon, chipset, I/O, and platform initialization. Coreboot fills the UPD through [`platform_fsp_silicon_init_params_cb()`](../../src/soc/intel/xeon_sp/spr/chip.c). |
+| `TempRamExit` → `late_car_teardown()` | End of CAR use | No meaningful configuration argument in this path; returns status | Tears down FSP temporary RAM after permanent memory is available. See [`temp_ram_exit.c`](../../src/drivers/intel/fsp2_0/temp_ram_exit.c). |
+| `FspNotify` → internal `fsp_notify()` | Coreboot boot states | `FSP_NOTIFY_PARAMS` containing `AFTER_PCI_ENUM`, `READY_TO_BOOT`, or `END_OF_FIRMWARE`; returns status | Notifies FSP-S about later boot milestones. The wrapper is intentionally internal in [`notify.c`](../../src/drivers/intel/fsp2_0/notify.c). |
+| `FspMultiPhaseMemInit` / `FspMultiPhaseSiInit` | Optional later FSP revisions | `FSP_MULTI_PHASE_PARAMS`; each call returns status | Runs optional additional memory or silicon phases only when the FSP header and Kconfig enable them. |
+
+### Complete `api.h` declaration map
+
+The following map covers every function declared in
+[`src/drivers/intel/fsp2_0/include/fsp/api.h`](../../src/drivers/intel/fsp2_0/include/fsp/api.h).
+Some are generic hooks with weak defaults; a platform overrides them only when
+it needs that feature.
+
+| Declaration | Implementation or caller | Description |
+| --- | --- | --- |
+| `preload_fspm()` | [`memory_init.c:470`](../../src/drivers/intel/fsp2_0/memory_init.c:470) | Preloads the FSP-M CBFS component when `CONFIG_CBFS_PRELOAD` is enabled. G4DEL does not call it directly. |
+| `fsp_memory_init(bool s3wake)` | [`memory_init.c:480`](../../src/drivers/intel/fsp2_0/memory_init.c:480), called by [`xeon_sp/romstage.c:28`](../../src/soc/intel/xeon_sp/romstage.c:28) | Loads FSP-M, prepares `FSPM_UPD`, calls `FspMemoryInit`, and processes the memory HOB list. |
+| `preload_fsps()` | [`silicon_init.c:248`](../../src/drivers/intel/fsp2_0/silicon_init.c:248) | Preloads FSP-S from CBFS when CBFS preloading is configured. |
+| `fsp_silicon_init()` | [`silicon_init.c:258`](../../src/drivers/intel/fsp2_0/silicon_init.c:258), called by [`xeon_sp/spr/chip.c:87`](../../src/soc/intel/xeon_sp/spr/chip.c:87) | Loads FSP-S, prepares `FSPS_UPD`, calls `FspSiliconInit`, handles status, and saves training data when configured. |
+| `fsps_load()` | [`silicon_init.c:216`](../../src/drivers/intel/fsp2_0/silicon_init.c:216) and called internally by `fsp_silicon_init()` | Loads and validates `fsps.bin` from CBFS or stage cache. |
+| `platform_fsp_memory_init_params_cb(FSPM_UPD *, uint32_t)` | Called by [`memory_init.c:393`](../../src/drivers/intel/fsp2_0/memory_init.c:393); SPR implementation at [`xeon_sp/spr/romstage.c:133`](../../src/soc/intel/xeon_sp/spr/romstage.c:133) | Platform callback for SoC and board memory settings. G4DEL's callback configures SPR defaults and calls the board memory callback. |
+| `platform_fsp_silicon_init_params_cb(FSPS_UPD *)` | Called by [`silicon_init.c:120`](../../src/drivers/intel/fsp2_0/silicon_init.c:120); SPR implementation at [`xeon_sp/spr/chip.c:34`](../../src/soc/intel/xeon_sp/spr/chip.c:34) | Platform callback for FSP-S silicon settings. |
+| `platform_fsp_memory_multi_phase_init_cb(uint32_t)` | Weak default at [`memory_init.c:33`](../../src/drivers/intel/fsp2_0/memory_init.c:33), called at [`memory_init.c:321`](../../src/drivers/intel/fsp2_0/memory_init.c:321) | Lets a platform modify each optional FSP-M multi-phase operation. |
+| `platform_fsp_silicon_multi_phase_init_cb(uint32_t)` | Weak default at [`silicon_init.c:27`](../../src/drivers/intel/fsp2_0/silicon_init.c:27), called at [`silicon_init.c:193`](../../src/drivers/intel/fsp2_0/silicon_init.c:193) | Lets a platform modify each optional FSP-S multi-phase operation. |
+| `fsp_is_multi_phase_init_enabled()` | [`silicon_init.c:73`](../../src/drivers/intel/fsp2_0/silicon_init.c:73) | Checks the relevant Kconfig settings and FSP header entry offset before enabling multi-phase silicon initialization. |
+| `fsp_memory_mainboard_version()` | Weak default at [`memory_init.c:216`](../../src/drivers/intel/fsp2_0/memory_init.c:216), consumed at [`memory_init.c:244`](../../src/drivers/intel/fsp2_0/memory_init.c:244) | Supplies the board-specific 4-bit version used to invalidate/retrain cached memory settings after UPD changes. |
+| `fsp_memory_soc_version()` | Weak default at [`memory_init.c:222`](../../src/drivers/intel/fsp2_0/memory_init.c:222), consumed at [`memory_init.c:245`](../../src/drivers/intel/fsp2_0/memory_init.c:245) | Supplies the SoC-specific 4-bit memory-settings version. |
+| `platform_fsp_notify_status(enum fsp_notify_phase)` | Called at [`notify.c:101`](../../src/drivers/intel/fsp2_0/notify.c:101), weak default at [`notify.c:119`](../../src/drivers/intel/fsp2_0/notify.c:119) | Platform hook executed after a successful FSP notify phase. |
+| `setup_mma(FSP_M_CONFIG *)` | [`mma_core.c:22`](../../src/drivers/intel/fsp2_0/mma_core.c:22), called at [`memory_init.c:406`](../../src/drivers/intel/fsp2_0/memory_init.c:406) | Populates Memory Margin Analysis settings when `CONFIG_MMA` is enabled. |
+| `soc_load_logo(FSPS_UPD *)` | Called at [`silicon_init.c:124`](../../src/drivers/intel/fsp2_0/silicon_init.c:124), weak default at [`silicon_init.c:270`](../../src/drivers/intel/fsp2_0/silicon_init.c:270) | Allows a SoC to place logo/framebuffer configuration into FSP-S UPD. |
+| `soc_update_memory_params_for_mma(FSP_M_CONFIG *, struct mma_config_param *)` | Called at [`mma_core.c:33`](../../src/drivers/intel/fsp2_0/mma_core.c:33); example implementation at [`skylake/fsp_params.c:167`](../../src/soc/intel/skylake/romstage/fsp_params.c:167) | Supplies SoC-specific memory parameters for MMA. |
+| `do_mpinit_after_fsp()` | Implementation at [`fsp_mpinit.c:12`](../../src/drivers/intel/fsp2_0/fsp_mpinit.c:12), called from [`silicon_init.c:160`](../../src/drivers/intel/fsp2_0/silicon_init.c:160) or [`silicon_init.c:208`](../../src/drivers/intel/fsp2_0/silicon_init.c:208) | Reinitializes application processors when FSP-S performed MP initialization and coreboot must regain control. |
+
+The names in the first column are related but not identical: `FspMemoryInit`,
+`FspSiliconInit`, `FspNotify`, and `TempRamExit` are vendor ABI entry points;
+`fsp_memory_init()` and `fsp_silicon_init()` are coreboot wrapper functions.
+The wrapper loads the component from CBFS, validates the FSP header and UPD
+signature, calculates `ImageBase + entry_offset`, switches to 32-bit protected
+mode when required, calls the binary, checks the status, and then processes the
+returned HOBs or reset request.
+
+## Header files required to communicate with FSP
+
+Yes. Coreboot needs the matching FSP headers at **build time**. The headers do
+not contain the FSP implementation; they define the binary contract: UPD
+structures, signatures, common FSP types, and the entry-point calling
+conventions. The FSP binary itself is still loaded from CBFS at runtime.
+
+For G4DEL, `CONFIG_FSP_HEADER_PATH` points to
+`3rdparty/fsp/EagleStreamFspBinPkg/Include`. That directory is supplied by the
+`3rdparty/fsp` submodule and must be initialized before compiling. The checked-
+out submodule can be inspected with:
+
+```sh
+git submodule update --init --checkout 3rdparty/fsp
+git -C 3rdparty/fsp rev-parse HEAD
+find 3rdparty/fsp/EagleStreamFspBinPkg/Include -maxdepth 1 -type f \
+  \( -name 'Fsp*Upd.h' -o -name 'FspEas.h' \) -print
+```
+
+The same public Eagle Stream headers can be viewed in Intel's repository:
+[`FspmUpd.h`](https://github.com/intel/FSP/blob/master/EagleStreamFspBinPkg/Include/FspmUpd.h),
+[`FspsUpd.h`](https://github.com/intel/FSP/blob/master/EagleStreamFspBinPkg/Include/FspsUpd.h),
+[`FsptUpd.h`](https://github.com/intel/FSP/blob/master/EagleStreamFspBinPkg/Include/FsptUpd.h),
+and [`FspEas.h`](https://github.com/intel/FSP/blob/master/EagleStreamFspBinPkg/Include/FspEas.h).
+Use the headers from the **same package revision as `Fsp.fd`**; mixing headers
+from another Intel platform or release can change structure sizes and field
+offsets while still allowing compilation.
+
+### Header/API layers
+
+| Header | Defines | How coreboot uses it |
+| --- | --- | --- |
+| [`FspmUpd.h`](https://github.com/intel/FSP/blob/master/EagleStreamFspBinPkg/Include/FspmUpd.h) | `FSPM_UPD`, `FSPM_ARCH_UPD`, `FSPM_CONFIG`, `FSPM_UPD_SIGNATURE`, and memory-init fields | [`memory_init.c`](../../src/drivers/intel/fsp2_0/memory_init.c) copies the FSP-M defaults, then SoC and board callbacks modify the structure before calling `FspMemoryInit`. |
+| [`FspsUpd.h`](https://github.com/intel/FSP/blob/master/EagleStreamFspBinPkg/Include/FspsUpd.h) | `FSPS_UPD`, silicon configuration fields, and `FSPS_UPD_SIGNATURE` | [`silicon_init.c`](../../src/drivers/intel/fsp2_0/silicon_init.c) copies the defaults, applies platform/mainboard settings, and passes the result to `FspSiliconInit`. |
+| [`FsptUpd.h`](https://github.com/intel/FSP/blob/master/EagleStreamFspBinPkg/Include/FsptUpd.h) | `FSPT_UPD`, temporary-RAM settings, and `FSPT_UPD_SIGNATURE` | [`bootblock.c`](../../src/soc/intel/xeon_sp/bootblock.c) creates `temp_ram_init_params`; [`cache_as_ram_fsp.S`](../../src/soc/intel/common/block/cpu/car/cache_as_ram_fsp.S) places its address on the early call stack for FSP-T. |
+| [`FspEas.h`](https://github.com/intel/FSP/blob/master/EagleStreamFspBinPkg/Include/FspEas.h) | FSP ABI types, status codes, HOB and notify definitions shared by the package | Supplies the common types consumed by the UPD headers and the wrapper's function-pointer calls. |
+| [`api.h`](../../src/drivers/intel/fsp2_0/include/fsp/api.h) | Coreboot-facing declarations such as `fsp_memory_init()`, `fsp_silicon_init()`, `fsps_load()`, callbacks, and notify phases | This is the stable integration surface for SoC and mainboard code; it is not the closed FSP implementation. |
+| [`util.h`](../../src/drivers/intel/fsp2_0/include/fsp/util.h) | `fsp_memory_init_fn`, `fsp_silicon_init_fn`, `fsp_notify_fn`, header/HOB helpers, status formatting, and UPD utilities | Converts the header offsets into callable function pointers, validates data, and handles returned HOBs/status. |
+| [`info_header.h`](../../src/drivers/intel/fsp2_0/include/fsp/info_header.h) | `struct fsp_header` and fields such as `ImageBase`, `CfgRegionOffset`, and entry offsets | Lets coreboot locate `TempRamInit`, `FspMemoryInit`, `FspSiliconInit`, `TempRamExit`, and notify inside each binary. |
+| [`soc_binding.h`](../../src/drivers/intel/fsp2_0/include/fsp/soc_binding.h) | The binding between the generic wrapper and package-specific `FspmUpd.h`/`FspsUpd.h` types | Selects the correct platform header set through `FSP_HEADER_PATH`; this is why the source can use `FSPM_UPD` and `FSPS_UPD` directly. |
+
+The practical communication sequence is therefore:
+
+1. The vendor headers describe `FSPT_UPD`, `FSPM_UPD`, and `FSPS_UPD`.
+2. Coreboot fills those structures through
+   [`mainboard_memory_init_params()`](../../src/mainboard/gooxi/g4del/romstage.c),
+   [`platform_fsp_memory_init_params_cb()`](../../src/soc/intel/xeon_sp/spr/romstage.c),
+   and [`platform_fsp_silicon_init_params_cb()`](../../src/soc/intel/xeon_sp/spr/chip.c).
+3. The generic wrappers read `FSP_INFO_HEADER`, calculate each entry address,
+   and call the binary using the function-pointer types from `util.h`.
+4. The binary returns an EFI/FSP status and, for FSP-M/S, HOB data. Coreboot
+   validates and consumes those results before continuing to the next stage.
+
+Do not edit the vendor header layout to “fix” a board setting. Override the
+UPD fields in the SoC or mainboard callback, and keep the header package,
+`Fsp.fd`, and `CONFIG_PLATFORM_USES_FSP2_*` selection synchronized.
+
+## Where the FSP comes from
+
+The original Eagle Stream FSP package is published by Intel in the official
+[Intel FSP repository on GitHub](https://github.com/IntelFsp/FSP/). Intel's
+repository README identifies `EagleStreamFspBinPkg` as the FSP package for
+4th-generation Intel Xeon Scalable processors (Sapphire Rapids) and labels it
+FSP specification 2.3. The package contains Intel-provided binary firmware;
+coreboot supplies the open-source wrapper, UPD preparation, entry-point calls,
+and CBFS packaging around it.
+
+This checkout does not fetch `Fsp.fd` from GitHub on every build. Coreboot
+tracks the package through its `3rdparty/fsp` submodule, whose configured
+upstream is [`https://review.coreboot.org/fsp.git`](https://review.coreboot.org/fsp/).
+That repository mirrors the public FSP packages used by coreboot. The parent
+checkout pins the submodule to a commit, so the reproducible input is the
+submodule commit plus the `Fsp.fd` hash, not the current tip of Intel's GitHub
+branch.
+
+Check the provenance before building:
+
+```sh
+git submodule update --init --checkout 3rdparty/fsp
+git -C 3rdparty/fsp rev-parse HEAD
+git -C 3rdparty/fsp remote -v
+sha256sum 3rdparty/fsp/EagleStreamFspBinPkg/Fsp.fd
+```
+
+For this board, the selected input is:
+
+```text
+3rdparty/fsp/EagleStreamFspBinPkg/Fsp.fd
+3rdparty/fsp/EagleStreamFspBinPkg/Include/
+```
+
+The paths are supplied by the Sapphire Rapids SoC Kconfig and repeated by the
+G4DEL board Kconfig in [`src/soc/intel/xeon_sp/spr/Kconfig`](../../src/soc/intel/xeon_sp/spr/Kconfig)
+and [`src/mainboard/gooxi/g4del/Kconfig`](../../src/mainboard/gooxi/g4del/Kconfig).
+
+## How it is enabled in Dasharo/coreboot
+
+There are two ways to select it. The tracked G4DEL defconfig already selects
+the board and payload; the board/SoC Kconfig then supplies the FSP paths and
+defaults. To inspect or change those selections interactively:
+
+```sh
+make defconfig KBUILD_DEFCONFIG=configs/config.gooxi_g4del
+make menuconfig
+```
+
+In `menuconfig`:
+
+1. Select `Mainboard` → `Mainboard vendor` = `Gooxi` and
+   `Mainboard model` = `G4DEL`.
+2. In the `Chipset` area, search with `/` for `FSP_USE_REPO` and keep
+   **Use binaries of the Intel FSP repository on GitHub** enabled.
+3. Verify that `FSP_FULL_FD` is enabled so one combined `Fsp.fd` is split at
+   build time, and that `ADD_FSP_BINARIES` is enabled so the components are
+   added to CBFS.
+4. Save `.config`, then run `make olddefconfig` to resolve all defaults.
+
+The exact symbols are defined in
+[`src/drivers/intel/fsp2_0/Kconfig`](../../src/drivers/intel/fsp2_0/Kconfig).
+For G4DEL, the effective configuration is:
+
+| Symbol | G4DEL value | Meaning |
+| --- | --- | --- |
+| `CONFIG_HAVE_INTEL_FSP_REPO` | `y` | The platform has a public FSP package under `3rdparty/fsp`. |
+| `CONFIG_FSP_USE_REPO` | `y` | Use the repository-provided FSP headers and binary defaults. |
+| `CONFIG_FSP_FULL_FD` | `y` | Treat `Fsp.fd` as one combined image and split it during the build. |
+| `CONFIG_ADD_FSP_BINARIES` | `y` | Add FSP components to the coreboot CBFS. |
+| `CONFIG_FSP_HEADER_PATH` | `3rdparty/fsp/EagleStreamFspBinPkg/Include` | UPD/API headers used when compiling coreboot. |
+| `CONFIG_FSP_FD_PATH` | `3rdparty/fsp/EagleStreamFspBinPkg/Fsp.fd` | Combined Intel FSP input image. |
+| `CONFIG_FSP_T_CBFS` | `fspt.bin` | FSP-T CBFS name. |
+| `CONFIG_FSP_M_CBFS` | `fspm.bin` | FSP-M CBFS name. |
+| `CONFIG_FSP_S_CBFS` | `fsps.bin` | FSP-S CBFS name. |
+
+`FSP_USE_REPO` is a Kconfig choice, not a network download command. It selects
+the standard repository paths and enables the combined-image/split behavior.
+If the submodule is missing, initialize it before running the build. If a
+different package is required, disable the repository default and set
+`FSP_HEADER_PATH`, `FSP_FD_PATH`, or the individual `FSP_*_FILE` symbols to
+explicit local inputs; do not silently substitute an FSP from another Intel
+platform.
+
+## What happens during `make`
+
+After `.config` is saved, the FSP driver Makefile performs the following work:
+
+1. `src/drivers/intel/fsp2_0/Makefile.mk` reads `CONFIG_FSP_FD_PATH`.
+2. `3rdparty/fsp/Tools/SplitFspBin.py` splits the combined image into
+   `build/Fsp_T.fd`, `build/Fsp_M.fd`, and `build/Fsp_S.fd`.
+3. The Makefile maps those outputs to `fspt.bin`, `fspm.bin`, and `fsps.bin`
+   with CBFS type `fsp`.
+4. The SoC options apply XIP placement to FSP-T/FSP-M and LZ4 compression to
+   FSP-S, then `cbfstool` embeds them in the `COREBOOT` CBFS region.
+
+The implementation is visible in
+[`src/drivers/intel/fsp2_0/Makefile.mk`](../../src/drivers/intel/fsp2_0/Makefile.mk).
+The build therefore needs the `3rdparty/fsp` submodule, Python 3, and the
+crossgcc/toolchain prerequisites; it does not need a separate manual copy of
+the three split files.
+
 ## FSP package and build-time split
 
 The G4DEL SoC Kconfig sets:
@@ -94,6 +335,34 @@ With `ImageBase` relocated by `--xip`, every callable entry is
 value from `ImageBase` and `TempRamInitEntryOffset` before jumping. It also
 explains why the FSP coreboot checks compare the loaded program address with
 `hdr->image_base` when `FSP_M_XIP=y`.
+
+## Execution order: FSP-T → FSP-M → FSP-S
+
+Coreboot calls the three FSP components in this order. They are not parallel
+features, and EDK2 does not call them directly in this G4DEL flow:
+
+1. **FSP-T runs first in the bootblock.** Coreboot's
+   [`cache_as_ram_fsp.S`](../../src/soc/intel/common/block/cpu/car/cache_as_ram_fsp.S)
+   locates `fspt.bin`, jumps to `TempRamInit`, and receives the temporary RAM
+   range in `ECX`/`EDX`.
+2. **FSP-M runs second in romstage.** Coreboot prepares the platform and
+   G4DEL memory UPDs, then
+   [`fsp_memory_init()`](../../src/drivers/intel/fsp2_0/memory_init.c) calls
+   `FspMemoryInit` from `fspm.bin` for DRAM initialization and training.
+3. **Coreboot consumes the FSP-M result.** It establishes permanent RAM,
+   CBMEM, and the romstage handoff before entering ramstage. FSP-M's HOBs and
+   status are inputs to this handoff; they do not start EDK2.
+4. **FSP-S runs third in ramstage.** The Xeon-SP
+   [`chip_init()`](../../src/soc/intel/xeon_sp/spr/chip.c) path prepares the
+   silicon UPDs and
+   [`fsp_silicon_init()`](../../src/drivers/intel/fsp2_0/silicon_init.c)
+   calls `FspSiliconInit` from `fsps.bin`.
+5. **Coreboot finishes the handoff.** It processes the FSP-S status and any
+   NVS data, creates the coreboot table/CBMEM state, and reaches
+   [`payload_run()`](../../src/lib/prog_loaders.c). Only after that jump does
+   EDK2 BDS start the selected UEFI application and OS loader.
+
+![G4DEL FSP-T, FSP-M, and FSP-S execution order](../images/g4del-fsp-tms-flow.png)
 
 ## FSP-T: temporary RAM in the bootblock
 
@@ -321,8 +590,8 @@ G4DEL implementation rather than redefining that binary ABI.
 - [`src/drivers/intel/fsp2_0/silicon_init.c`](../../src/drivers/intel/fsp2_0/silicon_init.c)
 - [`src/drivers/intel/fsp2_0/include/fsp/info_header.h`](../../src/drivers/intel/fsp2_0/include/fsp/info_header.h)
 - [`src/arch/x86/car.ld`](../../src/arch/x86/car.ld)
-- [`3rdparty/fsp/EagleStreamFspBinPkg/Fsp.fd`](../../3rdparty/fsp/EagleStreamFspBinPkg/Fsp.fd)
-- [`payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md`](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md)
+- [`3rdparty/fsp` submodule declaration](../../.gitmodules) — source remote and pinned-submodule policy. The binary itself is intentionally supplied by the submodule and is not duplicated in this repository.
+- [EDK2 packages and payload integration](edk2_packages.md) — local documentation for the paired payload.
 
 ## Related pages
 

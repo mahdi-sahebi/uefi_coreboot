@@ -15,8 +15,8 @@ verification** throughout.
 
 Specification: [UEFI PI 1.8, Volume 2 — HOBs](https://uefi.org/specs/PI/1.8A/V2_Platform_Initialization.html).
 Header and helper library:
-[`PiHob.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Include/Pi/PiHob.h)
-and [`HobLib`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Library/DxeHobLib/HobLib.c).
+[`PiHob.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiHob.h)
+and [`HobLib`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Library/DxeHobLib/HobLib.c).
 
 ## What HOBs are and why they matter
 
@@ -57,7 +57,7 @@ The bridge is the coreboot table parser plus the payload's PEI support:
 `CbParseLib` validates the coreboot table checksum and locates records;
 `BlSupportPei` owns the policy that converts them into PI structures. The
 source of the record definitions is
-[`Coreboot.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Coreboot.h).
+[`Coreboot.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Coreboot.h).
 
 ## G4DEL HOB inventory
 
@@ -89,18 +89,18 @@ Common types used on G4DEL:
 
 `BlSupportPei` parses the coreboot table and creates the platform records.
 Consult the actual structures in
-[`DasharoPayloadPkg/Include/Guid`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Guid):
+[`DasharoPayloadPkg/Include/Guid`](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid):
 
 | GUID HOB | Structure / source | What it carries | Main consumer |
 | --- | --- | --- | --- |
 | `gUefiSystemTableInfoGuid` | `SYSTEM_TABLE_INFO` | Coreboot's ACPI and SMBIOS table base/size | `AcpiPlatformDxe`, table installation |
-| `gUefiAcpiBoardInfoGuid` | [`AcpiBoardInfoGuid.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h) | PM event/GPE/control bases, PM timer, reset register/value, PCIe ECAM base/size | `AcpiTimerLib`, `ResetSystemLib`, PCIe configuration code |
+| `gUefiAcpiBoardInfoGuid` | [`AcpiBoardInfoGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h) | PM event/GPE/control bases, PM timer, reset register/value, PCIe ECAM base/size | `AcpiTimerLib`, `ResetSystemLib`, PCIe configuration code |
 | `gEfiGraphicsInfoHobGuid` | `EFI_PEI_GRAPHICS_INFO_HOB` | Framebuffer base/size, resolution, stride, pixel format from coreboot | `GraphicsOutputDxe`/GOP setup |
 | `gEfiGraphicsDeviceInfoHobGuid` | `EFI_PEI_GRAPHICS_DEVICE_INFO_HOB` | PCI graphics vendor/device and BAR index | GOP graphics-device selection |
-| `gEfiSmmStoreInfoHobGuid` | [`SmmStoreInfoGuid.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Guid/SmmStoreInfoGuid.h) | SMMSTORE MMIO base, block size/count, communication buffer, APM command | SMMSTORE PEI/SMM and variable drivers |
+| `gEfiSmmStoreInfoHobGuid` | [`SmmStoreInfoGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/SmmStoreInfoGuid.h) | SMMSTORE MMIO base, block size/count, communication buffer, APM command | SMMSTORE PEI/SMM and variable drivers |
 | `gVariableFlashInfoHobGuid` | `VARIABLE_FLASH_INFO` | NVRAM variable, FTW working, and FTW spare ranges | FTW and variable services |
 | `gEdkiiFaultTolerantWriteGuid` | FTW last-write record | Evidence that FTW recovery completed | Fault-tolerant write variable path |
-| `gEfiTcgPhysicalPresenceInfoHobGuid` | [`TcgPhysicalPresenceGuid.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Guid/TcgPhysicalPresenceGuid.h) | TPM physical-presence PPI address/version and TPM version | TCG physical-presence handling |
+| `gEfiTcgPhysicalPresenceInfoHobGuid` | [`TcgPhysicalPresenceGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/TcgPhysicalPresenceGuid.h) | TPM physical-presence PPI address/version and TPM version | TCG physical-presence handling |
 | `gEfiFirmwarePerformanceGuid` | `FIRMWARE_SEC_PERFORMANCE` | SEC performance timestamps from coreboot | Firmware performance records |
 | `gEfiMemoryTypeInformationGuid` | memory type array | Default object counts for DXE memory-type binning | DXE memory-type accounting |
 
@@ -237,7 +237,7 @@ allocation rather than from PEI itself.
     routes G4DEL HOB diagnostics directly to UART so they appear in SOL logs
     without depending on the graphical console.
   - `G4delDiagHobHeaderReason()` in
-    [`G4delDiagnosticChecks.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/G4delDiagnosticChecks/G4delDiagnosticChecks.c)
+    [`G4delDiagnosticChecks.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/G4delDiagnosticChecks/G4delDiagnosticChecks.c)
     distinguishes short headers, lengths exceeding the remaining span, and a
     wrong end-marker length.
 - **Verification boundary:** Diagnostic source/build present; the old
@@ -288,9 +288,9 @@ FS0:\> g4diag run all
 ```
 
 The command is implemented in
-[`G4delDiagCommand.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/G4delDiagCommand/G4delDiagCommand.c)
+[`G4delDiagCommand.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/G4delDiagCommand/G4delDiagCommand.c)
 and its checks in
-[`G4delDiagnosticChecks.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/G4delDiagnosticChecks/G4delDiagnosticChecks.c).
+[`G4delDiagnosticChecks.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/G4delDiagnosticChecks/G4delDiagnosticChecks.c).
 For a static view of the code path, search the EDK2 build log for
 `BuildGuidHob` / `BuildGuidDataHob` and cross-reference with the destination
 library.
@@ -338,14 +338,14 @@ hash.
 ## Source links
 
 - [PI 1.8 Volume 2](https://uefi.org/specs/PI/1.8A/V2_Platform_Initialization.html)
-- [`PiHob.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Include/Pi/PiHob.h)
-- [`BlSupportPei.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
-- [`CbParseLib.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
-- [`Coreboot.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Coreboot.h)
-- [`DasharoPayloadPkg.dec`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dec)
-- [`G4delDiagnosticChecks.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/G4delDiagnosticChecks/G4delDiagnosticChecks.c)
-- [`DxeMain.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c)
-- [`SmmStorePei.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c)
+- [`PiHob.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiHob.h)
+- [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+- [`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+- [`Coreboot.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Coreboot.h)
+- [`DasharoPayloadPkg.dec`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dec)
+- [`G4delDiagnosticChecks.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/G4delDiagnosticChecks/G4delDiagnosticChecks.c)
+- [`DxeMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c)
+- [`SmmStorePei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c)
 - [PI HOB-to-GCD mapping](https://uefi.org/specs/PI/1.8A/V2_DXE_Foundation.html)
 
 ## Related pages

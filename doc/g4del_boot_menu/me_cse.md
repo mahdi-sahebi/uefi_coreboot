@@ -171,6 +171,65 @@ constants used there include `BPDT_HEADER_SZ`, `SUBPART_HEADER_SZ`,
 the runtime-facing side of the same structures; it is not proof that this
 particular blob's subparts were accepted by a board.
 
+## Integration into the G4DEL ROM
+
+The ME file is a build input, not a separate file in CBFS. The current G4DEL
+configuration selects:
+
+```text
+CONFIG_HAVE_ME_BIN=y
+CONFIG_ME_BIN_PATH="deps/blobs/mainboard/asrock/spc741d8/me.bin"
+CONFIG_HAVE_IFD_BIN=y
+CONFIG_IFD_BIN_PATH="deps/blobs/mainboard/asrock/spc741d8/descriptor.bin"
+```
+
+[`src/southbridge/intel/common/firmware/Makefile.mk`](../../src/southbridge/intel/common/firmware/Makefile.mk)
+runs the Intel firmware step after coreboot builds `coreboot.pre`. It first
+copies the descriptor with `dd`, then uses:
+
+```text
+ifdtool -i ME:$(OBJ_ME_BIN) -O coreboot.pre coreboot.pre
+```
+
+This writes the ME blob into the region named by the descriptor. The
+`board.fmd` layout must agree with that descriptor, because it defines where
+the build tooling expects `SI_ME` to be.
+
+The current correct G4DEL map in
+[`src/mainboard/gooxi/g4del/board.fmd`](../../src/mainboard/gooxi/g4del/board.fmd)
+is:
+
+```text
+SI_DESC@0x0      0x1000
+SI_GBE@0x1000    0x2000
+SI_ME@0x3000     0x2fed000
+SI_DEVICEEXT@0x2ff0000  0x10000
+```
+
+The tracked `me.bin` is `0xFED000` bytes (16,699,392 bytes), so the current
+build writes that shorter image at `0x3000`. The `SI_ME` window is larger; the
+remaining bytes are not proven to be empty on a real board.
+
+### Historical ME offset, fan, and power failure
+
+A dead-board incident is recorded in [`logs/chat.3.md`](../../logs/chat.3.md).
+The failing build used a different descriptor and a much larger ME file. Its
+`board.fmd` put `SI_ME` at `0x1000` with size `0x2fef000` instead of `0x3000`
+with size `0x2fed000`. As a result:
+
+- The ME blob was written over the GbE area and the wrong flash offset.
+- The flash descriptor still pointed the PCH to the ME region at `0x3000`.
+- The PCH did not find valid ME firmware, so the board stayed off: no fans,
+  no POST, and no serial output.
+
+The repair restored `SI_ME@0x3000 0x2fed000`, kept `SI_GBE@0x1000 0x2000`,
+and selected the descriptor and ME blob that matched the board's flash
+layout. The build then completed. The failure/recovery record in
+`logs/chat.3.md` is historical ASRock SPC741D8 evidence; it is not a fresh
+G4DEL board test. The current G4DEL source uses the matching `board.fmd` and
+descriptor/ME paths above, but fan control and host power-on still require
+verification on the actual G4DEL board.
+
 ## Tool limitation and safe inspection
 
 The checked-in `build/util/cbfstool/cse_fpt` tool was tried against the local

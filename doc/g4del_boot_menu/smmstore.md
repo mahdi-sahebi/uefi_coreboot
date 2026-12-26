@@ -172,9 +172,9 @@ The record is added in
 [`src/lib/coreboot_table.c`](../../src/lib/coreboot_table.c): after
 `add_cbmem_pointers()`, the table constructor calls `lb_smmstorev2()` when
 `CONFIG(SMMSTORE_V2)` is enabled. The EDK2 parser has a matching tag in
-[`DasharoPayloadPkg/Include/Coreboot.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Coreboot.h)
+[`DasharoPayloadPkg/Include/Coreboot.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Coreboot.h)
 and consumes it in
-[`DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c).
+[`DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c).
 `ParseSMMSTOREInfo()` fills `SMMSTORE_INFO`, and the payload stores that
 description for the SMMSTORE libraries.
 
@@ -187,20 +187,20 @@ the wrong block or fail alignment checks.
 
 The EDK2 side is more than a thin SMI wrapper. The relevant files are:
 
-- [`DasharoPayloadPkg/Library/SmmStoreLib/SmmStore.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/SmmStoreLib/SmmStore.c),
+- [`DasharoPayloadPkg/Library/SmmStoreLib/SmmStore.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/SmmStoreLib/SmmStore.c),
   `SmmStore.h`, `SmmStoreLib.inf`, and `X64/SmmStore.nasm`: the SMI trigger
   and public block/read/write APIs.
-- [`DasharoPayloadPkg/Include/Library/SmmStoreLib.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Library/SmmStoreLib.h):
+- [`DasharoPayloadPkg/Include/Library/SmmStoreLib.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Library/SmmStoreLib.h):
   `SmmStoreLibGetBlockSize`, `GetNumBlocks`, `GetMmioAddress`, `Read`,
   `Write`, `EraseBlock`, and the `ReadAnyBlock`/`WriteAnyBlock`/`EraseAnyBlock`
   variants used by capsule/update code.
-- [`DasharoPayloadPkg/SmmStoreFvb/SmmStoreFvbRuntime.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/SmmStoreFvb/SmmStoreFvbRuntime.c),
+- [`DasharoPayloadPkg/SmmStoreFvb/SmmStoreFvbRuntime.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStoreFvb/SmmStoreFvbRuntime.c),
   `SmmStoreFvbRuntime.h`, and `SmmStoreFvbRuntimeDxe.c`: expose the store as
   a Firmware Volume Block protocol so EDK2's variable driver can use it.
-- [`DasharoPayloadPkg/SmmStorePei/SmmStorePei.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c):
+- [`DasharoPayloadPkg/SmmStorePei/SmmStorePei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c):
   PEI-side initialization that produces the variable-flash info HOB used to
   describe the store.
-- [`DasharoPayloadPkg/Library/EfiVarsLib/EfiVarsLib.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/EfiVarsLib/EfiVarsLib.c):
+- [`DasharoPayloadPkg/Library/EfiVarsLib/EfiVarsLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/EfiVarsLib/EfiVarsLib.c):
   constructs the `EFI_FIRMWARE_VOLUME_HEADER` and authenticated
   `VARIABLE_STORE_HEADER` inside the raw SMMSTORE blocks.
 
@@ -234,8 +234,8 @@ These formulas matter because the raw region is not simply "half variable
 store": one full block is also reserved for FTW working space.
 
 The platform description and flash definition include these components in
-[`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
-and [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf);
+[`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+and [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf);
 `SmmStoreLib` is mapped to the Dasharo implementation there.
 
 ## Data-layout diagram

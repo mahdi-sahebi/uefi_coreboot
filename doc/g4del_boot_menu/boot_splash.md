@@ -84,11 +84,11 @@ allocation fails, the function returns an error and logs a diagnostic rather
 than inventing a logo. The successful path creates a CBMEM logo region and
 adds the coreboot-table logo record: `add_cbmem_pointers()` maps the CBMEM ID
 to `LB_TAG_LOGO` (`0x00a0`), and the payload's
-[`CbParseLib.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+[`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
 looks up `CB_TAG_LOGO`. The EDK2 logo driver is built from
-[`LogoDxe.inf`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Logo/LogoDxe.inf)
+[`LogoDxe.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Logo/LogoDxe.inf)
 with implementation in
-[`Logo.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Logo/Logo.c).
+[`Logo.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Logo/Logo.c).
 
 This split gives two independent failure points:
 

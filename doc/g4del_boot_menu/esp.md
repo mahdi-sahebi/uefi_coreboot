@@ -33,7 +33,7 @@ does not contain the `DasharoPayloadPkg` firmware image on this port.
 
 ## Driver stack in the payload
 
-[`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
 includes the storage and filesystem drivers needed for ESP discovery:
 
 | Driver | FDF role |
@@ -51,7 +51,7 @@ storage exposed during UEFI runtime, not a filesystem partition.
 
 ## How the boot manager finds an ESP
 
-[`BmBoot.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Library/UefiBootManagerLib/BmBoot.c)
+[`BmBoot.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Library/UefiBootManagerLib/BmBoot.c)
 implements the relevant BDS path:
 
 1. `BmEnumeratePreInstalledBootOptions()` locates every

@@ -9,6 +9,10 @@ Dasharo repositories, prepare the cross toolchain, and drive a build to
 `build/coreboot.rom`. It describes two routes: Dasharo's containerized
 `build.sh` and a native host build with `make`.
 
+For revision accounting, the current audit contains 127 coreboot firmware
+commits. The paired external EDK2 range is separate: 31 commits after
+`609f681c4d…`, ending at `88fb535c9b…`.
+
 ## Scope: Dasharo repositories versus this G4DEL tree
 
 The public Dasharo organization publishes two related source trees:

@@ -15,7 +15,7 @@ programs. It is not Linux: commands such as `lsblk`, `lspci`, `dmesg`, and
 - `CONFIG_EDK2_HAVE_EFI_SHELL=y` in the G4DEL `.config` enables Shell support.
   The EDK2 Makefile passes `-D SHELL_TYPE=NONE` only when that option is not
   `y`.
-- [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
   defaults `SHELL_TYPE` to `BUILD_SHELL`, so the Shell is built from
   `ShellPkg/Application/Shell/Shell.inf` rather than taking a prebuilt binary
   from `ShellBinPkg`.

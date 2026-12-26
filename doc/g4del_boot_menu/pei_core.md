@@ -44,7 +44,7 @@ permanent memory via `SecTemporaryRamSupport()`.
 
 ### `SmmStorePei`
 
-Source: [`SmmStorePei.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c)
+Source: [`SmmStorePei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c)
 
 - Parses the coreboot SMMSTORE record using `ParseSMMSTOREInfo()`.
 - Splits the SMMSTORE region into NVRAM variable, FTW working, and FTW spare
@@ -65,7 +65,7 @@ settings.
 
 ### `BlSupportPei`
 
-Source: [`BlSupportPei.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+Source: [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
 
 This is the main coreboot-to-UEFI translation PEIM. It:
 
@@ -98,10 +98,61 @@ Representative HOB sources and consumers:
 | `gEfiCapsuleGuid` / capsule HOBs | `BlSupportPei` | Capsule update / flash-update boot mode |
 
 `BlSupportPei` obtains the coreboot table via
-[`CbParseLib.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c),
+[`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c),
 which checks the `LBIO`/`coreboot` header checksum and locates the full table
 through the `CB_TAG_FORWARD` record if needed. `ParseMemoryInfo()` also
 handles Intel FSP memory-map tables (`TBMS`/`IPCA` signatures) when present.
+
+## PEI problems addressed in DasharoPayloadPkg
+
+### Coreboot memory ranges were mapped too simplistically
+
+The original parser did not preserve the coreboot memory type and flags well
+enough for PEI. Reserved, unusable, MMIO, firmware-device, and system-memory
+ranges could be treated alike, causing inaccurate resource HOBs and unsafe
+memory selection. Commit
+[`2404b80f57f8`](https://github.com/mahdi-sahebi/uefi_edk2/commit/2404b80f57f8620219376a0ad9f5dd88eae28b63)
+updated [`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+to translate coreboot memory types and presence flags explicitly. The
+corresponding [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+logic then emits the appropriate resource and allocation HOBs for RAM, MMIO,
+firmware devices, and reserved ranges.
+
+### Invalid PEI memory handoff could continue silently
+
+Commit
+[`93031d050506`](https://github.com/mahdi-sahebi/uefi_edk2/commit/93031d050506c7359cc719733b27c246429605c9)
+changed `BlSupportPei` to check the result of `ParseMemoryInfo()`, reject a
+low-memory map that cannot provide the configured `PEI_MEM_SIZE`, check the
+return value from `PeiServicesInstallPeiMemory()`, and report the selected PEI
+base and size. It also hardened SMMSTORE/FV geometry and graphics-HOB
+allocation failures instead of relying only on `ASSERT`.
+
+This makes the failure explicit with `EFI_OUT_OF_RESOURCES` or a diagnostic
+message. It does not create RAM that coreboot did not report.
+
+### Low memory was published as reserved instead of tested RAM
+
+Linux/Kali later needs usable memory below 1 MiB for the real-mode trampoline.
+The earlier PEI HOB described the range after the coreboot header as present
+and initialized but omitted `EFI_RESOURCE_ATTRIBUTE_TESTED`; EDK2 GCD therefore
+treated it as reserved. Commit
+[`3164a9ddbbd3`](https://github.com/mahdi-sahebi/uefi_edk2/commit/3164a9ddbbd324b4e36f1b5976d2b343b3d29ae2)
+kept the header page reserved and added `TESTED` to the remaining low-memory
+resource HOB in [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c).
+
+The source fix is verified, but a post-fix board boot still requires an EFI
+`memmap -b` check and a Kali boot test.
+
+### Invalid SMMSTORE geometry could reach FTW consumers
+
+Commit
+[`e202ffc01d`](https://github.com/mahdi-sahebi/uefi_edk2/commit/e202ffc01d8cea19a4efcb7178136605384012b2)
+made [`SmmStorePei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c)
+validate the MMIO base, block size/count, multiplication and address
+overflows, minimum variable-store size, and the GUID HOB allocation before
+publishing `gVariableFlashInfoHobGuid`. This prevents
+`FaultTolerantWritePei` from consuming an invalid flash layout.
 
 ## PEI to DXE
 
@@ -136,13 +187,13 @@ compare PEIM ordering in `DasharoPayloadPkg.fdf`; see
 
 ## Source links
 
-- [`PeiMain.inf`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Core/Pei/PeiMain.inf)
-- [`DxeIpl.inf`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Core/DxeIplPeim/DxeIpl.inf)
-- [`FaultTolerantWritePei.inf`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Universal/FaultTolerantWritePei/FaultTolerantWritePei.inf)
-- [`SmmStorePei.inf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/SmmStorePei/SmmStorePei.inf)
-- [`BlSupportPei.inf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf)
-- [`CbParseLib.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
-- [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf)
+- [`DxeIpl.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/DxeIplPeim/DxeIpl.inf)
+- [`FaultTolerantWritePei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/FaultTolerantWritePei/FaultTolerantWritePei.inf)
+- [`SmmStorePei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.inf)
+- [`BlSupportPei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf)
+- [`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+- [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
 
 ## Related pages
 

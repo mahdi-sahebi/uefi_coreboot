@@ -10,9 +10,9 @@ interfaces, memory services, and GCD; drivers then bind PCI/console/storage
 devices and the Boot Device Selection (BDS) phase chooses what to boot.
 
 In G4DEL, the DXE core is the standard EDK2
-[`MdeModulePkg/Core/Dxe/DxeMain.inf`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Core/Dxe/DxeMain.inf),
+[`MdeModulePkg/Core/Dxe/DxeMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain.inf),
 listed after the `APRIORI DXE` block in
-[`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
+[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
 
 Reference: [UEFI PI 1.8, Volume 2 — DXE](https://uefi.org/specs/PI/1.8A/V2_Platform_Initialization.html)
 and [UEFI Specification — Boot Services](https://uefi.org/specs/UEFI/2.10/06_Services_Runtime.html).
@@ -51,7 +51,7 @@ package was omitted.
 
 ### `BlSupportDxe`
 
-Source: [`BlSupportDxe.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c)
+Source: [`BlSupportDxe.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c)
 
 - Consumes the PEI HOBs (`gUefiSystemTableInfoGuid`, `gEfiGraphicsInfoHobGuid`,
   `gEfiSystemResourceTableGuid`, and the ACPI board info).
@@ -61,7 +61,7 @@ Source: [`BlSupportDxe.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/D
 
 ### ACPI, PCI, SMMSTORE, and variable services
 
-- [`AcpiPlatformDxe`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
+- [`AcpiPlatformDxe`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
   installs the coreboot-provided ACPI tables and applies board-specific
   fixups. See [ACPI](acpi.md).
 - `PciHostBridgeDxe`, `PciBusDxe`, `PciPlatformDxe`, and the chipset/SoC
@@ -86,7 +86,7 @@ the DXE environment. `UiApp` is the standard boot manager/setup browser;
 Dasharo adds `PlatformBootManagerLib` to select boot options and menus.
 
 `PlatformBootManagerLib` in
-[`DasharoPayloadPkg/Library/PlatformBootManagerLib`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PlatformBootManagerLib)
+[`DasharoPayloadPkg/Library/PlatformBootManagerLib`](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib)
 implements:
 
 - `PlatformBootManagerBeforeConsole()`: initializes the USB diagnostics path,
@@ -100,7 +100,7 @@ implements:
 
 The boot menu application is `BootManagerMenuApp.inf`; the file GUID is
 `mBootMenuFile` in
-[`PlatformBootManager.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c).
+[`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c).
 By default, when the menu is enabled and the platform is not in fast/quiet
 boot, the platform launches `BootManagerMenuApp` rather than `FrontPage`.
 `FrontPage` is still built and can be launched explicitly, but it is not the
@@ -140,12 +140,12 @@ in [BIOS inspection](bios_inspection.md).
 
 ## Source links
 
-- [`DxeMain.inf`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Core/Dxe/DxeMain.inf)
-- [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
-- [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
-- [`PlatformBootManager.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c)
-- [`BlSupportDxe.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c)
-- [`G4delUsbDiagnostics.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PlatformBootManagerLib/G4delUsbDiagnostics.c)
+- [`DxeMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain.inf)
+- [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- [`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c)
+- [`BlSupportDxe.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c)
+- [`G4delUsbDiagnostics.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/G4delUsbDiagnostics.c)
 
 ## Related pages
 

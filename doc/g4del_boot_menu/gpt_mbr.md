@@ -18,9 +18,9 @@ and is on [board.fmd](board_fmd_and_flash_layout.md).
 ## Structure definitions and byte layout
 
 The UEFI header definitions are in
-[`MdePkg/Include/Uefi/UefiGpt.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Include/Uefi/UefiGpt.h)
+[`MdePkg/Include/Uefi/UefiGpt.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Uefi/UefiGpt.h)
 and
-[`MdePkg/Include/IndustryStandard/Mbr.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Include/IndustryStandard/Mbr.h)
+[`MdePkg/Include/IndustryStandard/Mbr.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/IndustryStandard/Mbr.h)
 in the paired EDK2 checkout.
 
 ### GPT header and entry
@@ -52,7 +52,7 @@ and `UniquePartitionGUID` (16 bytes each), then `StartingLBA`, `EndingLBA`,
 64-bit `Attributes`, and a 36-character `CHAR16 PartitionName`. The type GUID
 `00000000-0000-0000-0000-000000000000` marks an unused entry; the UEFI System
 Partition type GUID is `C12A7328-F81F-11D2-BA4B-00A0C93EC93B`, declared in
-[`MdePkg/MdePkg.dec`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/MdePkg.dec)
+[`MdePkg/MdePkg.dec`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/MdePkg.dec)
 as `gEfiPartTypeSystemPartGuid` and exposed by `MdePkg/Include/Guid/Gpt.h`.
 
 The primary header is at `PRIMARY_PART_HEADER_LBA`, LBA `1`; the backup header
@@ -94,15 +94,15 @@ the `0xEF` MBR marker with the GPT type GUID above.
 ## EDK2 parsing path
 
 The payload builds the disk stack from
-[`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf),
+[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf),
 which includes `DiskIoDxe`, `PartitionDxe`, SATA/AHCI, NVMe, SCSI, USB mass
 storage, and `FatPkg/EnhancedFatDxe/Fat.inf` (`FatDxe`).
 
-[`MdeModulePkg/Universal/Disk/PartitionDxe/Partition.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Universal/Disk/PartitionDxe/Partition.c)
+[`MdeModulePkg/Universal/Disk/PartitionDxe/Partition.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/Disk/PartitionDxe/Partition.c)
 provides the driver binding and dispatches to either
-[`Gpt.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Universal/Disk/PartitionDxe/Gpt.c)
+[`Gpt.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/Disk/PartitionDxe/Gpt.c)
 or
-[`Mbr.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Universal/Disk/PartitionDxe/Mbr.c)
+[`Mbr.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/Disk/PartitionDxe/Mbr.c)
 for each block device. GPT validation is visible in `Gpt.c`:
 
 - `PartitionValidGptTable()` checks the signature, bounds, `HeaderSize`,
@@ -126,7 +126,7 @@ followed through their EBR chain. The MBR code is for legacy or MBR-formatted
 media and is not a CSM, INT 13h emulator, or BIOS-boot implementation.
 
 For the boot manager, `BmBoot.c` in
-[`MdeModulePkg/Library/UefiBootManagerLib`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Library/UefiBootManagerLib/BmBoot.c)
+[`MdeModulePkg/Library/UefiBootManagerLib`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Library/UefiBootManagerLib/BmBoot.c)
 calls `IsEfiSysPartition()` on `SimpleFileSystem` handles and only creates
 preinstalled options for handles whose `EFI_PARTITION_INFO_PROTOCOL.System`
 is `1`. That is the link between GPT/MBR type parsing and the visible boot

@@ -47,6 +47,25 @@ immutable commit hash, a rebuild can select a newer EDK2 commit than the one
 recorded here. Record the resolved EDK2 HEAD with every future build and
 board capture.
 
+## Source ownership and links
+
+Every technical concept page should identify where the behavior is implemented
+and which firmware layer owns it. Use repository-local links for coreboot
+sources, and use a pinned external GitHub link for EDK2 sources when the
+optional nested EDK2 checkout is not present locally. The current paired EDK2
+source revision is
+[`88fb535c9b771ddcd826fba5d788a4d14b1be707`](https://github.com/mahdi-sahebi/uefi_edk2/commit/88fb535c9b771ddcd826fba5d788a4d14b1be707).
+
+When a topic crosses the handoff, explain both sides explicitly:
+
+| Topic | Coreboot responsibility | EDK2 responsibility |
+| --- | --- | --- |
+| FSP | Selects, configures, calls, and packages FSP binaries. | Consumes the resulting handoff; it does not call FSP in this flow. |
+| Coreboot table/CBMEM | Writes the records and reserves shared data. | Parses the records and converts relevant data into HOBs/protocols. |
+| Framebuffer/logo | Initializes or publishes display metadata and packages assets. | Consumes the framebuffer/GOP path for UEFI graphics. |
+| SMMSTORE | Reserves and services the protected flash region. | Exposes UEFI variable persistence through the variable-store wrapper. |
+| Payload/OS loader | Loads the payload and stops at `payload_run()`. | Runs SEC/PEI/DXE/BDS and starts the selected EFI OS loader. |
+
 ## Current status
 
 ### Verified statically or by local build
@@ -138,29 +157,36 @@ proof that the board is running this firmware.
 
 ## Documents
 
-Firmware concept sections in dependency order (inspection tools first):
+The short source-level stage pages are collected in the [coreboot stage map](../coreboot/README.md). Use it when a log needs to be classified as coreboot-before-handoff or EDK2-after-handoff.
+
+Firmware concept sections in dependency order (inspection tools and coreboot
+prerequisites first, so FSP and early initialization are explained before
+UEFI concepts use them):
 
 1. [BIOS inspection and tools (primary)](bios_inspection.md)
-2. [UEFI concepts](uefi_concepts.md)
-3. [menuconfig and updated Dasharo→G4DEL parameters](menuconfig.md)
-4. [CBMEM](cbmem.md)
-5. [HOB structures](hob.md)
-6. [PI firmware volume](pi_firmware_volume.md)
-7. [SEC core](sec_core.md)
-8. [PEI core](pei_core.md)
-9. [DXE core](dxe_core.md)
-10. [EDK2 packages](edk2_packages.md)
-11. [ACPI](acpi.md)
-12. [PCH](pch.md)
-13. [Flash Descriptor](flash_descriptor.md)
-14. [board.fmd and flash layout](board_fmd_and_flash_layout.md)
-15. [ME/CSE](me_cse.md)
-16. [SMMSTORE](smmstore.md)
-17. [Boot splash](boot_splash.md)
-18. [FSP-T, FSP-M, and FSP-S](fsp.md)
-19. [GPT, MBR, and partition tables](gpt_mbr.md)
-20. [EFI System Partition and boot discovery](esp.md)
-21. [G4DEL compared with ASRock SPC741D8](g4del_vs_asrock_spc741d8.md)
+2. [Coreboot initialization: CPU reset, RAM, and payload](coreboot_initialization.md)
+3. [FSP-T, FSP-M, and FSP-S](fsp.md)
+4. [UEFI concepts](uefi_concepts.md)
+5. [PI platform initialization: SEC, PEI, DXE, and BDS](pi_platform_initialization.md)
+6. [menuconfig and updated Dasharo→G4DEL parameters](menuconfig.md)
+7. [CBMEM](cbmem.md)
+8. [HOB structures](hob.md)
+9. [PI firmware volume](pi_firmware_volume.md)
+10. [SEC core](sec_core.md)
+11. [PEI core](pei_core.md)
+12. [DXE core](dxe_core.md)
+13. [EDK2 packages](edk2_packages.md)
+14. [ACPI](acpi.md)
+15. [PCH](pch.md)
+16. [PCH, ACPI, HOB, and ASPEED communication](pch_acpi_hob_aspeed.md)
+17. [Flash Descriptor](flash_descriptor.md)
+18. [board.fmd and flash layout](board_fmd_and_flash_layout.md)
+19. [ME/CSE](me_cse.md)
+20. [SMMSTORE](smmstore.md)
+21. [Boot splash](boot_splash.md)
+22. [GPT, MBR, and partition tables](gpt_mbr.md)
+23. [EFI System Partition and boot discovery](esp.md)
+24. [G4DEL compared with ASRock SPC741D8](g4del_vs_asrock_spc741d8.md)
 
 Contributor workflow pages:
 
@@ -181,7 +207,7 @@ Current guide pages:
 9. [How to build and inspect the firmware](../build.md)
 10. [Entities, glossary, and keyword map](glossary.md)
 11. [Diagrams, images, and capture evidence](evidence_and_images.md)
-12. [EDK2 G4DEL bring-up and debugging guide](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md)
+12. [EDK2 G4DEL bring-up and debugging guide](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/doc/g4del_porting_and_debugging.md)
 
 Related historical material:
 
@@ -236,7 +262,7 @@ or full flash dumps.
 | 2026-12-20 | Documented how `ifdtool` scans the raw image buffer, decodes `FLMAP` section pointers/counts, and derives region count and sizes. | [Flash Descriptor](flash_descriptor.md#raw-image-reads-used-by-ifdtool) |
 | 2026-12-20 | Added a castable 4 KiB IFD raw overlay with decode helper and documented safe/useful `ifdtool` inspection flags and commands. | [Flash Descriptor](flash_descriptor.md#ifdtool-inspection-options-and-commands), [Flash layout](board_fmd_and_flash_layout.md#factory-inspection-tools) |
 | 2026-12-19 | Added a categorized change-title summary for the coreboot and paired EDK2 ranges. | [Change titles](commit_audit.md#change-title-summary) |
-| 2026-12-19 | Linked the host build/inspection guide and the EDK2 bring-up/debugging guide. | [How to build](../build.md), [EDK2 bring-up guide](../../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md) |
+| 2026-12-19 | Linked the host build/inspection guide and the EDK2 bring-up/debugging guide. | [How to build](../build.md), [EDK2 bring-up guide](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/doc/g4del_porting_and_debugging.md) |
 | 2026-12-18 | Added PNG visual summary card and documentation-map links; expanded tables and cross-page navigation across the guide pages. | [Documentation map](../images/g4del-doc-map.png), [doc index](../README.md) |
 | 2026-12-18 | `c6b6e7a198` expanded glossary/evidence coverage, P01-P16 status, commit-body rationale, power-isolation/tooling detail, and 127-firmware scope wording. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc) |
 | 2026-12-17 | `67c29af5c1` created this guide and the 127-commit firmware audit. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/67c29af5c11912dbc5246a033c871f5b60a55bd9) |

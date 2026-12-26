@@ -125,12 +125,12 @@ reconstructing CBMEM internals.
 The EDK2 side lives in the pinned checkout under
 `payloads/external/edk2/workspace/mahdi-sahebi/`. The relevant files are:
 
-- [`DasharoPayloadPkg/Include/Coreboot.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Coreboot.h)
+- [`DasharoPayloadPkg/Include/Coreboot.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Coreboot.h)
   mirrors coreboot table tags for the payload parser. It defines
   `CB_TAG_SMMSTOREV2` (`0x0039`) and `CB_TAG_LOGO` (`0x00a0`).
-- [`DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+- [`DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
   implements the parser used by the Dasharo payload.
-- [`MdePkg/Include/Pi/PiHob.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdePkg/Include/Pi/PiHob.h)
+- [`MdePkg/Include/Pi/PiHob.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiHob.h)
   defines the HOB types that the payload builds for DXE.
 
 `CbParseLib` performs the translation: it scans the tables by tag and copies

@@ -60,7 +60,7 @@ ECAM/MMCONF is the memory-mapped PCI configuration space. The SoC defaults to
 `CONFIG_ECAM_MMCONF_BUS_NUMBER=256` for one- and two-socket parts (512 is
 selected for four-socket configurations). `BlSupportPei` carries the resulting
 MCFG base/size into `gUefiAcpiBoardInfoGuid`; EDK2's
-[`BasePciExpressLib`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/BasePciExpressLib/PciExpressLib.c)
+[`BasePciExpressLib`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/BasePciExpressLib/PciExpressLib.c)
 uses that HOB, not a hard-coded `0x80000000`.
 
 ## How EDK2 consumes coreboot's assignment
@@ -74,7 +74,7 @@ gEfiMdeModulePkgTokenSpaceGuid.PcdPciDisableBusEnumeration|TRUE
 
 That tells EDK2 PCI bus enumeration not to rewrite BARs or bridge windows. The
 platform implementation is
-[`PciHostBridgeSupport.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PciHostBridgeLib/PciHostBridgeSupport.c):
+[`PciHostBridgeSupport.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PciHostBridgeLib/PciHostBridgeSupport.c):
 
 1. `ScanForRootBridges()` walks every bus/device/function using `PciRead*`.
 2. It reads PCI-to-PCI bridge I/O, memory, and prefetchable-memory windows.
@@ -96,7 +96,7 @@ for EDK2 drivers; they do not create new PCI addresses.
 
 ## Option ROM policy
 
-[`PciPlatformDxe.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/PciPlatformDxe/PciPlatformDxe.c)
+[`PciPlatformDxe.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/PciPlatformDxe/PciPlatformDxe.c)
 installs `EFI_PCI_PLATFORM_PROTOCOL`. Its `PciGetPciRom()` is what `PciBusDxe`
 asks before executing a card's expansion ROM. The policy is:
 
@@ -210,9 +210,9 @@ the [problem ledger](../g4del/problem_ledger.md).
 - [`devicetree.cb`](../../src/mainboard/gooxi/g4del/devicetree.cb)
 - [`sprsp_ac_iio.h`](../../src/mainboard/gooxi/g4del/include/sprsp_ac_iio.h)
 - [`spr/romstage.c`](../../src/soc/intel/xeon_sp/spr/romstage.c)
-- [`PciHostBridgeSupport.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PciHostBridgeLib/PciHostBridgeSupport.c)
-- [`PciPlatformDxe.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/PciPlatformDxe/PciPlatformDxe.c)
-- [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- [`PciHostBridgeSupport.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PciHostBridgeLib/PciHostBridgeSupport.c)
+- [`PciPlatformDxe.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/PciPlatformDxe/PciPlatformDxe.c)
+- [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
 
 ## Related pages
 

@@ -48,14 +48,14 @@ the server has one CPU.
 
 Sources:
 
-- [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
-- [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
 - [`configs/config.gooxi_g4del`](../../configs/config.gooxi_g4del)
 
 ## BDS connection path
 
 The relevant EDK2 code is in
-[`PlatformBootManager.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c).
+[`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c).
 
 In `PlatformBootManagerBeforeConsole()`:
 
@@ -91,7 +91,7 @@ PCI command/BAR state) before changing driver code.
 ## The G4DEL USB diagnostic overlay
 
 The file
-[`G4delUsbDiagnostics.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PlatformBootManagerLib/G4delUsbDiagnostics.c)
+[`G4delUsbDiagnostics.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/G4delUsbDiagnostics.c)
 contains an optional two-page diagnostic display:
 
 - **Driver status page** — lists `UhciDxe`, `EhciDxe`, `XhciDxe`, `UsbBusDxe`,
@@ -215,11 +215,11 @@ rather than declaring USB fixed from a static source inspection.
 
 ## Source links
 
-- [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
-- [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
-- [`PlatformBootManager.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c)
-- [`G4delUsbDiagnostics.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/PlatformBootManagerLib/G4delUsbDiagnostics.c)
-- [`UsbBus.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBus.c)
+- [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c)
+- [`G4delUsbDiagnostics.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/G4delUsbDiagnostics.c)
+- [`UsbBus.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBus.c)
 
 ## Related pages
 

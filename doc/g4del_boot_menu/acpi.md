@@ -71,13 +71,13 @@ base/size. It also consumes the FADT through `ParseAcpiInfo()` and publishes
 - MCFG PCIe ECAM base and size
 
 The ACPI board-info structure is in
-[`AcpiBoardInfoGuid.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h).
+[`AcpiBoardInfoGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h).
 `AcpiTimerLib`, `ResetSystemLib`, and the PCIe configuration libraries read
 this HOB in DXE/runtime code; the HOB is therefore part of power-off, reset,
 timer, and ECAM behavior, not just table enumeration.
 
 `AcpiPlatformDxe`
-([`AcpiPlatform.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c))
+([`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c))
 consumes `gUefiSystemTableInfoGuid` and installs tables from XSDT when
 available, falling back to RSDT. For the FADT it follows XDSDT/DSDT and
 XFirmwareCtrl/FirmwareCtrl to install FACS as well. It also registers
@@ -92,7 +92,7 @@ logo; the splash/logo flow is documented in [Boot splash](boot_splash.md).
 ## Reset and power-off path
 
 `ResetSystemLib`
-([`ResetSystemLib.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c))
+([`ResetSystemLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c))
 uses the ACPI board-info HOB:
 
 - reset writes the FADT reset register value (normally port `0xCF9`)
@@ -136,10 +136,10 @@ EDK2 or the OS.
 - [ACPI 6.5 specification](https://uefi.org/specs/ACPI/6.5/)
 - [`dsdt.asl`](../../src/mainboard/gooxi/g4del/dsdt.asl)
 - [`platform.asl`](../../src/mainboard/gooxi/g4del/acpi/platform.asl)
-- [`AcpiPlatform.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
-- [`AcpiBoardInfoGuid.h`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h)
-- [`ResetSystemLib.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c)
-- [`BlSupportPei.c`](../../payloads/external/edk2/workspace/mahdi-sahebi/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+- [`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
+- [`AcpiBoardInfoGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h)
+- [`ResetSystemLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c)
+- [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
 
 ## Related pages
 
