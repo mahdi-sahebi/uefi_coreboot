@@ -126,8 +126,8 @@ They were recorded on 2026-12-26 +0400 after the EDK2 tree reached
 | `build/Fsp_S.fd` | 393,216 bytes | `2026-12-26 04:58:32 +0400` | `2f31b08e7cebaedb0fae6ca569ef0b51b53e3c583ab01f7e21c7edf1e63881cd` |
 
 The ROM layout was also checked with the built `cbfstool`; see
-[board_fmd_and_flash_layout.md](board_fmd_and_flash_layout.md) and the
-[boot-splash evidence](boot_splash.md). These hashes must not be used as
+[board_fmd_and_flash_layout.md](../01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md) and the
+[boot-splash evidence](../21_boot_splash/boot_splash.md). These hashes must not be used as
 proof that the board is running this firmware.
 
 ## Coverage map
@@ -157,42 +157,42 @@ proof that the board is running this firmware.
 
 ## Documents
 
-The short source-level stage pages are collected in the [coreboot stage map](../coreboot/README.md). Use it when a log needs to be classified as coreboot-before-handoff or EDK2-after-handoff.
+The short source-level stage pages are collected in the [coreboot stage map](../03_coreboot_initialization/coreboot/README.md). Use it when a log needs to be classified as coreboot-before-handoff or EDK2-after-handoff.
 
 Firmware concept sections in dependency order (inspection tools and coreboot
 prerequisites first, so FSP and early initialization are explained before
 UEFI concepts use them):
 
-1. [BIOS inspection and tools (primary)](bios_inspection.md)
-2. [Coreboot initialization: CPU reset, RAM, and payload](coreboot_initialization.md)
-3. [FSP-T, FSP-M, and FSP-S](fsp.md)
-4. [UEFI concepts](uefi_concepts.md)
-5. [PI platform initialization: SEC, PEI, DXE, and BDS](pi_platform_initialization.md)
-6. [menuconfig and updated Dasharo→G4DEL parameters](menuconfig.md)
-7. [CBMEM](cbmem.md)
-8. [HOB structures](hob.md)
-9. [PI firmware volume](pi_firmware_volume.md)
-10. [SEC core](sec_core.md)
-11. [PEI core](pei_core.md)
-12. [DXE core](dxe_core.md)
-13. [EDK2 packages](edk2_packages.md)
-14. [ACPI](acpi.md)
-15. [PCH](pch.md)
-16. [PCH, ACPI, HOB, and ASPEED communication](pch_acpi_hob_aspeed.md)
-17. [Flash Descriptor](flash_descriptor.md)
-18. [board.fmd and flash layout](board_fmd_and_flash_layout.md)
-19. [ME/CSE](me_cse.md)
-20. [SMMSTORE](smmstore.md)
-21. [Boot splash](boot_splash.md)
-22. [GPT, MBR, and partition tables](gpt_mbr.md)
-23. [EFI System Partition and boot discovery](esp.md)
-24. [G4DEL compared with ASRock SPC741D8](g4del_vs_asrock_spc741d8.md)
+1. [BIOS inspection and tools (primary)](../04_bios_inspection/bios_inspection.md)
+2. [Coreboot initialization: CPU reset, RAM, and payload](../03_coreboot_initialization/coreboot_initialization.md)
+3. [FSP-T, FSP-M, and FSP-S](../05_fsp/fsp.md)
+4. [UEFI concepts](../01_uefi_concepts/uefi_concepts.md)
+5. [PI platform initialization: SEC, PEI, DXE, and BDS](../01_uefi_concepts/pi/platform_initialization/pi_platform_initialization.md)
+6. [menuconfig and updated Dasharo→G4DEL parameters](../06_menuconfig/menuconfig.md)
+7. [CBMEM](../01_uefi_concepts/cbmem.md)
+8. [HOB structures](../01_uefi_concepts/hob/hob.md)
+9. [PI firmware volume](../01_uefi_concepts/pi/firmware_volume/pi_firmware_volume.md)
+10. [SEC core](../10_sec_core/sec_core.md)
+11. [PEI core](../11_pei_core/pei_core.md)
+12. [DXE core](../12_dxe_core/dxe_core.md)
+13. [EDK2 packages](../13_edk2_packages/edk2_packages.md)
+14. [ACPI](../01_uefi_concepts/acpi/acpi.md)
+15. [PCH](../01_uefi_concepts/pch/pch.md)
+16. [PCH, ACPI, HOB, and ASPEED communication](../01_uefi_concepts/pch_acpi_hob_aspeed/pch_acpi_hob_aspeed.md)
+17. [Flash Descriptor](../01_uefi_concepts/flash_descriptor/flash_descriptor.md)
+18. [board.fmd and flash layout](../01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md)
+19. [ME/CSE](../01_uefi_concepts/me_cse/me_cse.md)
+20. [SMMSTORE](../01_uefi_concepts/smmstore/smmstore.md)
+21. [Boot splash](../21_boot_splash/boot_splash.md)
+22. [GPT, MBR, and partition tables](../01_uefi_concepts/gpt_mbr/gpt_mbr.md)
+23. [EFI System Partition and boot discovery](../01_uefi_concepts/esp/esp.md)
+24. [G4DEL compared with ASRock SPC741D8](../24_g4del_vs_asrock_spc741d8/g4del_vs_asrock_spc741d8.md)
 
 Contributor workflow pages:
 
 1. [Development conventions](development_conventions.md)
 2. [Git workshop](git_workshop.md)
-3. [Building from Dasharo repositories](dasharo_build_guide.md)
+3. [Building from Dasharo repositories](../02_dasharo_project/dasharo_build_guide.md)
 
 Current guide pages:
 
@@ -202,7 +202,7 @@ Current guide pages:
 4. [PCI and PCIe](pci.md)
 5. [USB stack and diagnostics](usb.md)
 6. [Problems, source fixes, and remaining verification](bugs_and_fixes.md)
-7. [Board flash descriptor layout and preservation rules](board_fmd_and_flash_layout.md)
+7. [Board flash descriptor layout and preservation rules](../01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md)
 8. [Complete 127-commit audit, change-title summary, and EDK2 appendix](commit_audit.md)
 9. [How to build and inspect the firmware](../build.md)
 10. [Entities, glossary, and keyword map](glossary.md)
@@ -255,12 +255,12 @@ or full flash dumps.
 
 | Date | Change | Links |
 | --- | --- | --- |
-| 2026-12-26 | Added FSP, GPT/MBR, ESP, and G4DEL-vs-SPC741D8 pages; refreshed EDK2 to `88fb535c9b` and local build hashes; documented building from Dasharo repositories on Ubuntu 22.04; added rendered coreboot/EDK2 flowcharts. | [FSP](fsp.md), [GPT/MBR](gpt_mbr.md), [ESP](esp.md), [comparison](g4del_vs_asrock_spc741d8.md), [Dasharo build](dasharo_build_guide.md) |
+| 2026-12-26 | Added FSP, GPT/MBR, ESP, and G4DEL-vs-SPC741D8 pages; refreshed EDK2 to `88fb535c9b` and local build hashes; documented building from Dasharo repositories on Ubuntu 22.04; added rendered coreboot/EDK2 flowcharts. | [FSP](../05_fsp/fsp.md), [GPT/MBR](../01_uefi_concepts/gpt_mbr/gpt_mbr.md), [ESP](../01_uefi_concepts/esp/esp.md), [comparison](../24_g4del_vs_asrock_spc741d8/g4del_vs_asrock_spc741d8.md), [Dasharo build](../02_dasharo_project/dasharo_build_guide.md) |
 | 2026-12-22 | Expanded the concept index to all seventeen pages in dependency order with BIOS inspection first, added boot menu/Shell/PCI/USB and contributor workflow pages to the guide list, and replaced dead contributing links. | [Documents](#documents), [Development conventions](development_conventions.md) |
-| 2026-12-20 | Added FMAP binary/C-structure details and Intel Flash Descriptor byte-layout, map-register, master, strap, and VSCC C-structure details. | [Flash layout](board_fmd_and_flash_layout.md), [Flash Descriptor](flash_descriptor.md) |
-| 2026-12-20 | Added decoded IFD partition count/size metadata and documented `ifdtool` and optional `binwalk` usage, offsets, and evidence boundaries. | [Flash layout](board_fmd_and_flash_layout.md#factory-inspection-tools), [Flash Descriptor](flash_descriptor.md#partition-count-and-size-metadata) |
-| 2026-12-20 | Documented how `ifdtool` scans the raw image buffer, decodes `FLMAP` section pointers/counts, and derives region count and sizes. | [Flash Descriptor](flash_descriptor.md#raw-image-reads-used-by-ifdtool) |
-| 2026-12-20 | Added a castable 4 KiB IFD raw overlay with decode helper and documented safe/useful `ifdtool` inspection flags and commands. | [Flash Descriptor](flash_descriptor.md#ifdtool-inspection-options-and-commands), [Flash layout](board_fmd_and_flash_layout.md#factory-inspection-tools) |
+| 2026-12-20 | Added FMAP binary/C-structure details and Intel Flash Descriptor byte-layout, map-register, master, strap, and VSCC C-structure details. | [Flash layout](../01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md), [Flash Descriptor](../01_uefi_concepts/flash_descriptor/flash_descriptor.md) |
+| 2026-12-20 | Added decoded IFD partition count/size metadata and documented `ifdtool` and optional `binwalk` usage, offsets, and evidence boundaries. | [Flash layout](../01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md#factory-inspection-tools), [Flash Descriptor](../01_uefi_concepts/flash_descriptor/flash_descriptor.md#partition-count-and-size-metadata) |
+| 2026-12-20 | Documented how `ifdtool` scans the raw image buffer, decodes `FLMAP` section pointers/counts, and derives region count and sizes. | [Flash Descriptor](../01_uefi_concepts/flash_descriptor/flash_descriptor.md#raw-image-reads-used-by-ifdtool) |
+| 2026-12-20 | Added a castable 4 KiB IFD raw overlay with decode helper and documented safe/useful `ifdtool` inspection flags and commands. | [Flash Descriptor](../01_uefi_concepts/flash_descriptor/flash_descriptor.md#ifdtool-inspection-options-and-commands), [Flash layout](../01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md#factory-inspection-tools) |
 | 2026-12-19 | Added a categorized change-title summary for the coreboot and paired EDK2 ranges. | [Change titles](commit_audit.md#change-title-summary) |
 | 2026-12-19 | Linked the host build/inspection guide and the EDK2 bring-up/debugging guide. | [How to build](../build.md), [EDK2 bring-up guide](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/doc/g4del_porting_and_debugging.md) |
 | 2026-12-18 | Added PNG visual summary card and documentation-map links; expanded tables and cross-page navigation across the guide pages. | [Documentation map](../images/g4del-doc-map.png), [doc index](../README.md) |

@@ -13,7 +13,7 @@ launches the UEFI Shell. Use the [current G4DEL guide](g4del_boot_menu/README.md
 and its [evidence boundary](g4del_boot_menu/README.md#current-status) for
 what has actually been observed on hardware.
 
-[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Flash layout](g4del_boot_menu/board_fmd_and_flash_layout.md) · [Factory inventory](g4del/factory_image_inventory.md) · [Image inspection](inspection/server_bin_memory_layout.md)
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Flash layout](01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md) · [Factory inventory](g4del/factory_image_inventory.md) · [Image inspection](inspection/server_bin_memory_layout.md)
 
 ## 1. Host packages and toolchain
 
@@ -170,7 +170,7 @@ The EDK2 payload is packaged into the CBFS payload region as
 `UEFIPAYLOAD.fd`; the exact payload hash changes when the moving
 `origin/feature/boot-menu` reference or the build host state changes.
 For the Dasharo-repository variant (native crossgcc and Docker routes), see
-[Building from Dasharo repositories](g4del_boot_menu/dasharo_build_guide.md).
+[Building from Dasharo repositories](02_dasharo_project/dasharo_build_guide.md).
 
 Inspect the assembled image without flashing it:
 
@@ -355,4 +355,4 @@ Do not move EDK2 instructions into this coreboot tree or vice versa.
 
 ## Documentation navigation
 
-[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Flash layout](g4del_boot_menu/board_fmd_and_flash_layout.md) · [Factory inventory](g4del/factory_image_inventory.md) · [Image inspection](inspection/server_bin_memory_layout.md)
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Flash layout](01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md) · [Factory inventory](g4del/factory_image_inventory.md) · [Image inspection](inspection/server_bin_memory_layout.md)

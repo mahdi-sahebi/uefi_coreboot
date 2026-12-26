@@ -49,7 +49,7 @@ dispositions describe the evidence level, not an on-board result.
   and 64 MiB layout. `5336bacb05` adds factory-region preservation support;
   `45a926bece` supplies the tracked ASRock SPC741D8 descriptor/ME/GbE blobs;
   the exact region policy is documented in
-  [board_fmd_and_flash_layout.md](board_fmd_and_flash_layout.md).
+  [board_fmd_and_flash_layout.md](../01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md).
 - **Serial/SOL corrections:** `112ed6ccd0` changes the AST2600 SuperIO path
   from `0x4e` to `0x2e`; later entries `93faf3970e` through `ea54e520f5`
   align SPC741D8/G4DEL SOL routing. The final bootblock (`aa5a13cfeb`) keeps

@@ -128,8 +128,8 @@ git status --short
 ## Related pages
 
 - [Git workshop](git_workshop.md)
-- [UEFI concepts](uefi_concepts.md)
-- [BIOS inspection and tools](bios_inspection.md)
+- [UEFI concepts](../01_uefi_concepts/uefi_concepts.md)
+- [BIOS inspection and tools](../04_bios_inspection/bios_inspection.md)
 - [Repository conventions](../development_conventions.md)
 - [Coreboot contribution guide](https://doc.coreboot.org/contributing/index.html)
 - [EDK2 contribution guide](https://github.com/tianocore/edk2#contributing)

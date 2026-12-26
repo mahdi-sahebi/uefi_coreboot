@@ -82,7 +82,7 @@ Never commit build output, downloaded firmware blobs, private keys, or full
 SPI dumps. The coreboot build already puts generated files in `build/`; the
 G4DEL documentation policy keeps factory blobs and full ROMs out of source
 control. See [build and inspection](../build.md) and
-[board.fmd and flash layout](board_fmd_and_flash_layout.md).
+[board.fmd and flash layout](../01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md).
 
 ## 4. Create a working branch
 

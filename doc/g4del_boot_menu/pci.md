@@ -45,7 +45,7 @@ Important pieces:
   (`1f.0`) and the IPMI/KCS interface. The ASPEED VGA function is discovered as
   a PCI display controller; the old captures show vendor/device `1a03:2000`,
   but the current board log is the evidence to use before changing the driver
-  match. See [PCH](pch.md) and [BIOS inspection](bios_inspection.md).
+  match. See [PCH](../01_uefi_concepts/pch/pch.md) and [BIOS inspection](../04_bios_inspection/bios_inspection.md).
 
 FSP configures PCIe root-port link/bifurcation parameters during memory
 initialization. Coreboot's resource allocator then assigns bus numbers, I/O
@@ -115,7 +115,7 @@ variable value, the VGA function's vendor/device ID, and the ROM BAR contents.
 Do not change EDK2 core PCI enumeration to work around a missing ROM.
 
 The G4DEL graphics path normally uses the coreboot framebuffer/HOB and EDK2
-GOP, not an option ROM; see [Boot splash](boot_splash.md) and
+GOP, not an option ROM; see [Boot splash](../21_boot_splash/boot_splash.md) and
 [boot enablement](../../doc/g4del_boot_menu/boot_enablement.md).
 
 ## Observing PCI from Linux and the UEFI Shell
@@ -162,7 +162,7 @@ Useful Shell context:
 
 If you inspect a saved image instead of a live system, use `ifdtool -p lbg -d`
 for the flash descriptor and `cbfstool print -r COREBOOT` for the payload
-contents; see [BIOS inspection](bios_inspection.md). That cannot replace a
+contents; see [BIOS inspection](../04_bios_inspection/bios_inspection.md). That cannot replace a
 live PCI inventory.
 
 ## Reading a PCI capture correctly
@@ -216,8 +216,8 @@ the [problem ledger](../g4del/problem_ledger.md).
 
 ## Related pages
 
-- [PCH](pch.md)
-- [BIOS inspection](bios_inspection.md)
-- [DXE core](dxe_core.md)
+- [PCH](../01_uefi_concepts/pch/pch.md)
+- [BIOS inspection](../04_bios_inspection/bios_inspection.md)
+- [DXE core](../12_dxe_core/dxe_core.md)
 - [USB](usb.md)
-- [Boot splash](boot_splash.md)
+- [Boot splash](../21_boot_splash/boot_splash.md)

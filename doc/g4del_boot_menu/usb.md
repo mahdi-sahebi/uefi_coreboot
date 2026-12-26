@@ -224,9 +224,9 @@ rather than declaring USB fixed from a static source inspection.
 ## Related pages
 
 - [PCI](pci.md)
-- [DXE core](dxe_core.md)
+- [DXE core](../12_dxe_core/dxe_core.md)
 - [Boot menu](boot_menu.md)
 - [UEFI Shell](shell.md)
 - [OS startup diagnosis](../g4del_os_startup.md)
-- [BIOS inspection](bios_inspection.md)
+- [BIOS inspection](../04_bios_inspection/bios_inspection.md)
 - [Problems and fixes](bugs_and_fixes.md)
