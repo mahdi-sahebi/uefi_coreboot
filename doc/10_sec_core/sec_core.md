@@ -88,10 +88,62 @@ handoff is the `EFI_SEC_PEI_HAND_OFF` structure plus the boot FV and the
 initial PPI list; this is not the same as the full HOB list that PEI passes
 to DXE.
 
-The coreboot table pointer arrives as `BootloaderParameter`. Dasharo's SEC
-code forwards it into the early serial/VGA setup. The `CbParseLib` parser in
-PEI later consumes the coreboot tables and produces the HOBs described in
-[HOB](../01_uefi_concepts/hob/hob.md). SEC itself does not create the full G4DEL memory map.
+### Two different objects are called “HOB” in the hand-off notes
+
+Coreboot's [`payload_run()`](../../src/lib/prog_loaders.c#L1155) first obtains
+an EDK2/FSP HOB-list pointer with `fsp_get_hob_list()` and falls back to
+`CBMEM_ID_HOB_POINTER`; it then passes that pointer as the payload argument at
+[`prog_entry(payload)(hob_list)`](../../src/lib/prog_loaders.c#L1184). The SEC
+assembly receives that value as `BootloaderParameter`, and
+[`SecStartup()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c#L77)
+forwards it only to the early serial and VGA helpers. The Dasharo SEC path does
+not walk that EDK2 HOB list.
+
+The **coreboot table** is a separate record format. In the G4DEL PEI path,
+[`GetParameterBase()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c#L135)
+reads `GET_BOOTLOADER_PARAMETER()`, validates the `LBIO` header with
+`IsValidCbTable()`, and, when the argument is not a coreboot-table pointer,
+scans low memory and follows `CB_TAG_FORWARD` to the full table. Then
+[`FindCbTag()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c#L214)
+walks the table records by tag.
+
+### Where coreboot data becomes PEI HOBs
+
+[`BlPeiEntryPoint()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L835)
+is the PEIM that converts those coreboot records into the EDK2 PEI HOB list:
+
+- `ParseMemoryInfo()` at
+  [`BlSupportPei.c:936`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L936)
+  reads `CB_TAG_MEMORY` through `CbParseLib` and installs the PEI memory map.
+- `ParseGfxInfo()` at
+  [`BlSupportPei.c:1091`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L1091)
+  reads the framebuffer record and publishes `gEfiGraphicsInfoHobGuid` with
+  `BuildGuidHob()`.
+- `ParseSystemTable()` at
+  [`BlSupportPei.c:1287`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L1287)
+  reads ACPI/SMBIOS CBMEM records and publishes
+  `gUefiSystemTableInfoGuid` at line 1299.
+- `ParseAcpiInfo()` at
+  [`BlSupportPei.c:1332`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L1332)
+  decodes FADT/MCFG values and publishes `gUefiAcpiBoardInfoGuid` at line
+  1353.
+
+Therefore, the accurate path is:
+
+```text
+coreboot HOB pointer ──passed as payload argument──> SEC (not parsed)
+coreboot table (LBIO records) ──CbParseLib──> BlSupportPei
+                                           └──BuildGuidHob()──> PEI HOB list
+```
+
+The generic `UefiPayloadPkg` entry has a separate HOB walker in
+[`UniversalPayloadEntry.c:_ModuleEntryPoint()`](../../payloads/external/edk2/workspace/dasharo/UefiPayloadPkg/UefiPayloadEntry/UniversalPayloadEntry.c#L452): it assigns
+`mHobList`, calls `PrintHob()`/`BuildHobs()`, and passes the result to DXE. That
+generic entry is not the `DasharoPayloadPkg` SEC/PEI path selected by
+[`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
+
+SEC itself does not create the full G4DEL memory map; `BlSupportPei` and the
+standard PEI HOB services do.
 
 ## Coreboot and EDK2 boundary
 
