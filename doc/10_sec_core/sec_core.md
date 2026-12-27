@@ -44,6 +44,59 @@ The G4DEL SEC implementation does five things before PEI:
 The source includes verification checks for the temporary stack size and
 returns from PEI via `ASSERT`; a PEI return to SEC is fatal.
 
+## What SEC does, and why it runs before PEI Core
+
+SEC is the small bootstrap layer between the coreboot payload jump and the
+generic EDK2 PEI Core. It does not enumerate devices, create the final memory
+map, or dispatch PEIMs. Its job is to create the minimum execution context
+that allows PEI Core to run safely:
+
+1. **Accept the payload entry arguments.** `_ModuleEntryPoint` saves the
+   bootloader argument and receives the payload firmware-volume address and
+   temporary-stack values in
+   [`SecEntry.nasm`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm).
+2. **Install a usable temporary stack.** The assembly switches from the
+   incoming coreboot stack to `PcdPayloadStackTop`; this gives SEC and the
+   first PEI instructions a known stack before PEI memory services exist.
+3. **Initialize the CPU-side environment.**
+   [`SecStartup()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c#L77)
+   runs constructors, initializes floating-point state, and prepares the
+   temporary IDT and early diagnostics.
+4. **Describe the hand-off.** `SecStartup()` fills
+   `EFI_SEC_PEI_HAND_OFF` with the boot firmware volume, temporary RAM, PEI
+   heap, and stack ranges. PEI Core uses this structure to initialize its
+   services; it is not the same thing as the later DXE HOB list.
+5. **Publish SEC's temporary-RAM PPI.** The temporary-RAM support callback lets
+   PEI migrate its heap/stack to permanent memory after memory initialization.
+6. **Locate and call PEI Core.**
+   [`SecStartupPhase2()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c#L219)
+   calls `FindAndReportEntryPoints()` in
+   [`FindPeiCore.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/FindPeiCore.c),
+   finds the `PEI_CORE` file in the boot firmware volume, and invokes the
+   `PeiCore()` entry from `PeiMain.inf`.
+
+### Why PEI Core cannot be the first EDK2 code here
+
+PEI Core is generic code. It assumes that SEC has already supplied the
+`EFI_SEC_PEI_HAND_OFF` data, a valid temporary stack/heap, the boot firmware
+volume containing PEI Core, and the initial PPI list. Without SEC, PEI Core
+would not know where its firmware volume is, where it may allocate early
+objects, or how to migrate temporary memory. That is why the order is:
+
+```text
+coreboot jumps to payload
+  → SecEntry.nasm::_ModuleEntryPoint
+  → SecMain.c::SecStartup()
+  → SecStartupPhase2()/FindPeiCore.c
+  → MdeModulePkg/Core/Pei/PeiMain.inf::PeiCore()
+```
+
+Coreboot has already initialized DRAM on this platform, so Dasharo SEC does
+not perform chipset DRAM training. It still must perform the PI SEC contract:
+establish the payload execution context and hand PEI Core the information it
+needs to start. After PEI begins, `BlSupportPei` parses coreboot records and
+publishes platform HOBs; that work is not SEC's responsibility.
+
 ## SEC problems addressed in DasharoPayloadPkg
 
 These are source-level fixes and diagnostics in the paired EDK2 repository;
