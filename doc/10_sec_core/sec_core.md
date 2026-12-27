@@ -4,10 +4,15 @@
 
 *Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
 
-SEC (Security) is the first PI phase after reset in a standard EDK2 firmware
-image. In the G4DEL layout, coreboot performs the hardware and DRAM
-initialization; it loads `UEFIPAYLOAD.fd`, and control then enters the
-payload's SEC/PEI path. The SEC module in this tree is
+SEC (Security) is the **payload bootstrap target**: its target is to turn the
+coreboot jump into a valid PI hand-off for the generic PEI Core. It owns only
+the pre-PEI environment—entry arguments, temporary stack, CPU/IDT setup, early
+diagnostics, `EFI_SEC_PEI_HAND_OFF`, and the PEI-Core call. It does not target
+device discovery, the final memory map, HOB production, or OS boot policy.
+
+In the G4DEL layout, coreboot performs the hardware and DRAM initialization;
+it loads `UEFIPAYLOAD.fd`, and control then enters the payload's SEC/PEI path.
+The SEC module in this tree is
 [`DasharoPayloadPkg/SecCore/SecCore.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecCore.inf).
 
 Official background: [UEFI PI Specification, Volume 1 (SEC)](https://uefi.org/specs/PI/1.8A/V1_Overview.html)

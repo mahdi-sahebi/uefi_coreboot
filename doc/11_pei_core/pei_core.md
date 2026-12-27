@@ -4,11 +4,15 @@
 
 *Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
 
-PEI (Pre-EFI Initialization) runs after SEC and before DXE. Its job is to find
-permanent RAM, set up a small PEI heap, dispatch PEIMs, and publish HOBs for
-the DXE core. In `DasharoPayloadPkg`, the PEIFV starts with `PeiMain.inf`
-followed by the G4DEL PEIMs required to parse the coreboot tables and variable
-storage.
+PEI (Pre-EFI Initialization) is the **early-platform initialization target**:
+it receives SEC's hand-off, establishes the PEI services/heap, discovers and
+installs permanent memory, dispatches PEIMs, and produces the HOB list that DXE
+will consume. Its target is the PEI execution environment and the
+PEI-to-DXE contract—not the SEC bootstrap and not the final DXE driver policy.
+
+In `DasharoPayloadPkg`, the PEIFV starts with the generic `PeiMain.inf` PEI
+Core, followed by G4DEL PEIMs that translate coreboot records, configure
+variable storage, and prepare the platform data needed by DXE.
 
 Reference: [UEFI PI Specification, Volume 1 — PEI](https://uefi.org/specs/PI/1.8A/V1_Overview.html)
 and [PI Volume 2 — HOBs and PPI](https://uefi.org/specs/PI/1.8A/V2_Platform_Initialization.html).
