@@ -124,6 +124,141 @@ directory, add a `[Components]` entry in the DSC, and add an `INF`/`FILE` entry
 in the appropriate FV in the FDF. A module absent from the FDF is not in the
 ROM even if it is listed in the DSC.
 
+## Structure of `.dec`, `.dsc`, `.fdf`, and `.inf`
+
+These files form a build graph rather than four copies of the same settings:
+
+```text
+Package.dec ── declares names, interfaces, PCDs, and library classes
+     ▲
+Module.inf ── sources + package dependencies + libraries + protocols/PPIs
+     ▲
+Platform.dsc ── selects modules + resolves libraries/PCDs for this build
+     │
+Platform.fdf ── places selected modules into PEIFV/DXEFV/other firmware volumes
+     │
+UEFIPAYLOAD.fd ── firmware volumes consumed by SEC, PEI, DXE, and BDS
+```
+
+### `.dec`: package contract and namespace
+
+A DEC file describes what a package makes available to other packages. It does
+not select a platform image and it does not place code in a firmware volume.
+The common sections are:
+
+```text
+[Defines]
+  DEC_SPECIFICATION = ...
+  PACKAGE_NAME      = DasharoPayloadPkg
+  PACKAGE_GUID      = ...
+  PACKAGE_VERSION   = ...
+
+[Includes]          # public include roots
+[LibraryClasses]    # library-class names and header paths
+[Guids]             # named GUIDs
+[Ppis]              # PEI-to-PEIM interface GUIDs
+[Protocols]         # DXE protocol GUIDs
+[PcdsFixedAtBuild]  # package PCD declarations/defaults
+```
+
+For G4DEL, [`DasharoPayloadPkg.dec`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dec)
+declares the package namespace and the GUID/PCD/library names used by modules
+such as `BlSupportPei`, `AcpiPlatformDxe`, and the diagnostic applications.
+
+### `.inf`: one module's build and interfaces
+
+An INF describes one PEIM, DXE driver, SEC module, or UEFI application. It is
+the file to read when you want to know what a specific module consumes and
+produces:
+
+```text
+[Defines]
+  INF_VERSION      = ...
+  BASE_NAME        = BlSupportPei
+  FILE_GUID        = ...
+  MODULE_TYPE      = PEIM
+  ENTRY_POINT      = BlSupportPeiEntryPoint
+
+[Sources]          # .c/.asm/.uni files
+[Packages]         # DEC files whose headers/GUIDs/PCDs are used
+[LibraryClasses]   # library implementations required by this module
+[Guids]            # GUIDs referenced by the source
+[Ppis]             # PEI PPIs consumed or installed
+[Protocols]        # DXE protocols consumed or installed
+[Depex]            # PEI/DXE dispatch dependency expression
+```
+
+Examples are [`SecCore.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecCore.inf),
+[`BlSupportPei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf),
+and the generic [`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf).
+
+`ENTRY_POINT` names the module function called after the module is dispatched;
+it is not necessarily the first instruction in the firmware volume. SEC is a
+special case because its assembly entry path calls `SecStartup()` in
+`SecMain.c`.
+
+### `.dsc`: platform build selection
+
+A DSC is the platform build description. It chooses the target architecture,
+toolchain and build flags, resolves each library class to an implementation,
+sets PCD values, and lists the components that are eligible for the build.
+Typical sections are:
+
+```text
+[Defines]                  # PLATFORM_NAME, DSC_SPECIFICATION, OUTPUT_DIRECTORY,
+                           # SUPPORTED_ARCHITECTURES, BUILD_TARGETS
+[SkuIds]                   # optional SKU names
+[LibraryClasses]           # library-class → INF implementation mapping
+[PcdsFixedAtBuild]         # resolved build-time values
+[PcdsDynamicDefault]
+[Components]               # INF modules included in the platform build
+```
+
+[`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+is the G4DEL platform selector. A component in the DSC is compiled and linked,
+but it still needs an FDF placement to enter the final payload firmware volume.
+
+### `.fdf`: firmware-volume layout
+
+An FDF describes the binary layout of the firmware image. It defines firmware
+devices/regions, firmware volumes, file-system types, and the files placed in
+each volume. The important G4DEL structure is:
+
+```text
+[FD.UEFIPAYLOAD]
+  [FV.PEIFV]
+    INF DasharoPayloadPkg/SecCore/SecCore.inf
+    FILE PEI_CORE = ...            # PeiMain / PEI core
+    INF DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf
+    INF DasharoPayloadPkg/SmmStorePei/SmmStorePei.inf
+    INF MdeModulePkg/Core/DxeIplPeim/DxeIpl.inf
+
+  [FV.DXEFV]
+    FILE DXE_CORE = ...            # DxeMain
+    INF DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatformDxe.inf
+    INF ...                        # PCI, GOP, variable, Shell, BDS modules
+```
+
+The exact file list and GUIDs are in
+[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
+FDF ordering matters for the SEC/PEI firmware-volume entry path, while PEI and
+DXE dispatch order is also constrained by file types and `Depex` expressions.
+
+## A practical trace from source to execution
+
+When tracing a module, use this order:
+
+1. Find its `MODULE_TYPE`, `ENTRY_POINT`, and dependencies in the `.inf`.
+2. Confirm its package declarations and interfaces in the referenced `.dec`.
+3. Confirm the module is listed under `[Components]` in the `.dsc` and that its
+   library classes/PCDs resolve to the expected implementations.
+4. Confirm an `INF` or `FILE` entry places it in the intended PEI/DXE FV in the
+   `.fdf`.
+5. Inspect `Depex` and the module's phase: a present file can still wait for a
+   PPI/protocol or never dispatch if its dependency is unsatisfied.
+6. Inspect the built `UEFIPAYLOAD.fd`/firmware volumes to prove the module was
+   actually packaged; source presence alone is not image evidence.
+
 ## Package map
 
 ### Platform and board packages
