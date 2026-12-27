@@ -12,6 +12,35 @@ system loader can start.
 This page connects the full path and names the exact source functions. It is
 source/build analysis only. No successful reset-to-OS run is proven here.
 
+## What “PI phase” means in EDK2
+
+PI (Platform Initialization) is the staged firmware architecture that turns a
+processor reset or bootloader jump into a UEFI environment. It is a sequence
+of cooperating cores, not one function and not one package:
+
+- **SEC** has the smallest environment. It establishes a temporary stack and
+  reports the boot firmware volume and temporary RAM to PEI through
+  [`EFI_SEC_PEI_HAND_OFF`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiPeiCis.h).
+- **PEI** owns early memory and dispatches PEIMs. It publishes PPIs and a
+  **HOB list**, whose layout is defined in
+  [`PiHob.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiHob.h).
+- **DXE IPL** is the bridge PEIM: it locates DXE Core, creates the permanent
+  hand-off stack, and transfers the HOB list to DXE.
+- **DXE** creates the UEFI Boot Services environment, installs protocols, and
+  dispatches drivers. Its core interfaces are defined in
+  [`PiDxeCis.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiDxeCis.h).
+- **BDS** is the boot-device-selection policy after DXE architectural
+  services are ready. BDS is implemented by UEFI/EDK2 modules rather than
+  being a separate PI core; its generic entry is
+  [`BdsEntry()`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsEntry.c).
+
+The hand-off objects are the important boundaries: SEC passes a
+`EFI_SEC_PEI_HAND_OFF`, PEI accumulates PPIs and HOBs, DXE consumes the HOB
+list and installs UEFI protocols, and BDS consumes those protocols to select
+the next boot application. A source file being present in the tree does not
+mean it runs; the module must also be selected by the DSC and placed in an FV
+by the FDF.
+
 Related background: [UEFI concepts](../../uefi_concepts.md),
 [PI firmware volume](../../pi/firmware_volume/pi_firmware_volume.md), [SEC core](../../../10_sec_core/sec_core.md),
 [PEI core](../../../11_pei_core/pei_core.md), [DXE core](../../../12_dxe_core/dxe_core.md), [HOB](../../hob/hob.md), and
@@ -114,7 +143,9 @@ is `SecStartup()`. It performs these G4DEL-specific and standard steps:
 
 `SecStartupPhase2()` calls `FindAndReportEntryPoints()` in
 [`FindPeiCore.c:234`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/FindPeiCore.c#L234)
-and invokes the discovered `PeiCoreEntryPoint`. SEC also publishes the
+and invokes the discovered `PeiCore()` entry from
+[`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf).
+SEC also publishes the
 temporary-RAM migration PPI, which re-bases the stack/heap when PEI moves out
 of temporary RAM.
 
