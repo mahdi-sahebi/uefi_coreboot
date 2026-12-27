@@ -10,8 +10,8 @@ and Shell shortcuts, and starts the selected EFI application.
 
 ## Source links
 
-- [`BdsEntry.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsEntry.c) — generic BDS entry.
-- [`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c) — G4DEL/Dasharo policy.
+- [`BdsEntry.c`](../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c) — generic BDS entry.
+- [`PlatformBootManager.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c) — G4DEL/Dasharo policy.
 - [Boot menu guide](../../g4del_boot_menu/boot_menu.md) — current menu behavior and key paths.
 
 ## How to inspect it

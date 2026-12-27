@@ -53,7 +53,7 @@ or the operating system through the hardware registers that ACPI describes.
 
 | Operation | What ACPI supplies | Code that performs or prepares it on G4DEL |
 | --- | --- | --- |
-| Warm/system reset | FADT `ResetReg` address, access width, and `ResetValue` | EDK2 [`ResetSystemLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c) writes the described reset register; coreboot builds the FADT in [`soc_acpi.c`](../../../src/soc/intel/xeon_sp/spr/soc_acpi.c) |
+| Warm/system reset | FADT `ResetReg` address, access width, and `ResetValue` | EDK2 [`ResetSystemLib.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c) writes the described reset register; coreboot builds the FADT in [`soc_acpi.c`](../../../src/soc/intel/xeon_sp/spr/soc_acpi.c) |
 | Soft shutdown / S5 | FADT PM1 control block and the `_S5` sleep type encoded by the ACPI namespace | EDK2 `ResetSystemLib` writes `SLP_TYP_S5` and `SLP_EN` to PM1 control; the OS uses the same ACPI PM1 interface for a normal shutdown |
 | Sleep and wake | `_Sx`/`_S5` definitions, `_PTS`, `_WAK`, wake sources such as `_PRW`, and PM event/GPE registers | The OS evaluates the AML methods; board AML is in [`platform.asl`](../../../src/mainboard/gooxi/g4del/acpi/platform.asl), while PCH PM registers are initialized by coreboot |
 | Coreboot global reset | No ACPI table is required for this early/platform reset path | Coreboot uses [`spr/reset.c`](../../../src/soc/intel/xeon_sp/spr/reset.c) and its CSE/PMC reset helpers; this is separate from an OS ACPI reset request |
@@ -79,7 +79,7 @@ library's selected path before changing AML.
 The main code path is [`dsdt.asl`](../../../src/mainboard/gooxi/g4del/dsdt.asl)
 → [`acpi/platform.asl`](../../../src/mainboard/gooxi/g4del/acpi/platform.asl)
 plus the SPR/PCH includes → generated AML/tables → EDK2
-[`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c).
+[`AcpiPlatform.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c).
 Use the [ACPI 6.5 specification](https://uefi.org/specs/ACPI/6.5/) for table,
 namespace, sleep-state, and AML semantics; use the source links below for the
 G4DEL-specific implementation.
@@ -141,13 +141,13 @@ base/size. It also consumes the FADT through `ParseAcpiInfo()` and publishes
 - MCFG PCIe ECAM base and size
 
 The ACPI board-info structure is in
-[`AcpiBoardInfoGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h).
+[`AcpiBoardInfoGuid.h`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h).
 `AcpiTimerLib`, `ResetSystemLib`, and the PCIe configuration libraries read
 this HOB in DXE/runtime code; the HOB is therefore part of power-off, reset,
 timer, and ECAM behavior, not just table enumeration.
 
 `AcpiPlatformDxe`
-([`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c))
+([`AcpiPlatform.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c))
 consumes `gUefiSystemTableInfoGuid` and installs tables from XSDT when
 available, falling back to RSDT. For the FADT it follows XDSDT/DSDT and
 XFirmwareCtrl/FirmwareCtrl to install FACS as well. It also registers
@@ -162,7 +162,7 @@ logo; the splash/logo flow is documented in [Boot splash](../../21_boot_splash/b
 ## Reset and power-off path
 
 `ResetSystemLib`
-([`ResetSystemLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c))
+([`ResetSystemLib.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c))
 uses the ACPI board-info HOB:
 
 - reset writes the FADT reset register value (normally port `0xCF9`)
@@ -210,11 +210,11 @@ EDK2 or the OS.
 - [`platform.asl`](../../../src/mainboard/gooxi/g4del/acpi/platform.asl)
 - [`soc_acpi.c`](../../../src/soc/intel/xeon_sp/spr/soc_acpi.c) — G4DEL SPR FADT/PM timer fields
 - [`spr/reset.c`](../../../src/soc/intel/xeon_sp/spr/reset.c) — coreboot global reset path
-- [`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
-- [`AcpiBoardInfoGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h)
-- [`ResetSystemLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c)
-- [`UefiRuntimeLib.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Library/UefiRuntimeLib.h) — EDK2 wrapper for the UEFI `ResetSystem()` runtime service
-- [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+- [`AcpiPlatform.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
+- [`AcpiBoardInfoGuid.h`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h)
+- [`ResetSystemLib.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c)
+- [`UefiRuntimeLib.h`](../../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Library/UefiRuntimeLib.h) — EDK2 wrapper for the UEFI `ResetSystem()` runtime service
+- [`BlSupportPei.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
 
 ## Related pages
 

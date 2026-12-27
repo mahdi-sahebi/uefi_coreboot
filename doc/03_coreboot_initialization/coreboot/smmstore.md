@@ -14,7 +14,7 @@ uses it for UEFI variable persistence.
 ## Source links
 
 - Coreboot configuration and region integration: [`src/drivers/smmstore/Kconfig`](../../../src/drivers/smmstore/Kconfig), [`src/mainboard/gooxi/g4del/board.fmd`](../../../src/mainboard/gooxi/g4del/board.fmd).
-- EDK2-facing implementation: [`SmmStore.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/SmmStoreLib/SmmStore.c), [`SmmStoreFvbRuntime.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStoreFvb/SmmStoreFvbRuntime.c).
+- EDK2-facing implementation: [`SmmStore.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/SmmStoreLib/SmmStore.c), [`SmmStoreFvbRuntime.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SmmStoreFvb/SmmStoreFvbRuntime.c).
 
 ## How to inspect it
 

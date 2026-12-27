@@ -12,8 +12,8 @@ coreboot after `payload_run()`.
 ## Source links
 
 - Coreboot handoff boundary: [`src/lib/prog_loaders.c`](../../../src/lib/prog_loaders.c).
-- Generic EDK2 BDS entry: [`BdsEntry.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsEntry.c).
-- G4DEL boot policy: [`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c).
+- Generic EDK2 BDS entry: [`BdsEntry.c`](../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c).
+- G4DEL boot policy: [`PlatformBootManager.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c).
 
 ## Exact boundary
 

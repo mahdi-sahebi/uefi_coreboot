@@ -80,7 +80,7 @@ Coreboot hardware state → ACPI tables/AML → EDK2 installation → OS consump
   SPR uncore, CPU, and PCH AML definitions.
 - [`acpi/platform.asl`](../../../src/mainboard/gooxi/g4del/acpi/platform.asl)
   adds board-specific wake and sleep methods.
-- EDK2 [`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
+- EDK2 [`AcpiPlatform.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
   installs the tables from the coreboot handoff.
 - The normative reference is the [ACPI 6.5 specification](https://uefi.org/specs/ACPI/6.5/).
 

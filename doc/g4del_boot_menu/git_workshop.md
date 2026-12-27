@@ -11,7 +11,7 @@ The examples use the repositories in this workspace:
 
 - Coreboot: `/home/uefi/workspace/uefi_coreboot`
   (`https://github.com/mahdi-sahebi/uefi_coreboot.git`)
-- EDK2 checkout: `payloads/external/edk2/workspace/mahdi-sahebi`
+- EDK2 checkout: `payloads/external/edk2/workspace/dasharo`
   (`https://github.com/mahdi-sahebi/uefi_edk2.git`)
 
 The EDK2 directory is a separate Git checkout nested inside the coreboot
@@ -173,7 +173,7 @@ use it only on a private branch before pushing. See
 ## 8. Work with the nested EDK2 checkout
 
 ```bash
-cd payloads/external/edk2/workspace/mahdi-sahebi
+cd payloads/external/edk2/workspace/dasharo
 git status --short --branch
 git log --oneline --decorate -10
 git remote -v
@@ -231,7 +231,7 @@ is a useful reference.
 | Stage only intended documentation | `git add doc/path/to/page.md` | Stage individual paths instead of assuming everything is intended |
 | Commit a documentation change | `git commit -m "docs: concise change summary"` | State what changed and the evidence boundary |
 | Synchronize with the remote | `git fetch origin` followed by the chosen rebase or merge | Never rewrite pushed shared history with force-push |
-| Inspect the nested EDK2 checkout | `git -C payloads/external/edk2/workspace/mahdi-sahebi status` | EDK2 changes belong in that repository, not this one |
+| Inspect the nested EDK2 checkout | `git -C payloads/external/edk2/workspace/dasharo status` | EDK2 changes belong in that repository, not this one |
 
 ## 10. Practice exercises
 

@@ -420,7 +420,7 @@ This grouped index lists the non-merge subjects in the 127-commit coreboot firmw
 ## Paired EDK2 changes
 
 These commits are in the external checkout
-`payloads/external/edk2/workspace/mahdi-sahebi`, branch `feature/boot-menu`.
+`payloads/external/edk2/workspace/dasharo`, branch `feature/boot-menu`.
 They are **not** part of the 127-commit coreboot count. The recorded source
 snapshot is `88fb535c9b771ddcd826fba5d788a4d14b1be707`; the 31 commits after
 base `609f681c4d4897d018502eca19fdcaca77265f78` are listed below in

@@ -20,4 +20,4 @@ perform the initial board DRAM training in this flow.
 
 - G4DEL memory UPDs: [`src/mainboard/gooxi/g4del/romstage.c`](../../../src/mainboard/gooxi/g4del/romstage.c).
 - FSP-M wrapper: [`src/drivers/intel/fsp2_0/memory_init.c`](../../../src/drivers/intel/fsp2_0/memory_init.c).
-- EDK2 memory/HOB consumer: [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c).
+- EDK2 memory/HOB consumer: [`BlSupportPei.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c).

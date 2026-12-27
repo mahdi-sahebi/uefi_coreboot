@@ -94,15 +94,15 @@ are below.
   `payload_load()` / `payload_run()` in
   [`src/lib/prog_loaders.c`](../../src/lib/prog_loaders.c).
 - **Payload entry + HOBs** — coreboot table parser in
-  [`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+  [`CbParseLib.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
   and HOB producer in
-  [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c).
+  [`BlSupportPei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c).
 - **DXE core** — entry and dispatcher in
-  [`DxeMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c).
+  [`DxeMain.c`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c).
 - **BDS** — generic entry in
-  [`BdsEntry.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsEntry.c)
+  [`BdsEntry.c`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c)
   and G4DEL policy in
-  [`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c).
+  [`PlatformBootManager.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c).
 - **OS loader** — no coreboot code runs after the payload jump. The handoff
   boundary is `payload_run()` in
   [`src/lib/prog_loaders.c`](../../src/lib/prog_loaders.c); the selected UEFI
@@ -168,11 +168,11 @@ every phase in the same way.
   drivers, installs protocols, and provides UEFI boot and runtime services.
   This is the first full EDK2 execution environment in the payload. Its entry
   is implemented by
-  [`MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c).
+  [`MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c).
 - **BDS (Boot Device Selection)**: uses the DXE services to choose and start a
   boot option, run the platform boot manager, display the setup/boot UI, and
   fall back to the UEFI Shell. The EDK2 boot-manager driver is described in
-  [`BdsDxe.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsDxe.inf).
+  [`BdsDxe.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsDxe.inf).
 
 The sequence is the standard PI ordering. A coreboot payload starts directly
 from an EDK2 payload entry that already runs in RAM; do not expect the full
@@ -224,9 +224,9 @@ coreboot/FSP hardware state
   → OS memory map and ACPI namespace
 ```
 
-The G4DEL implementation is in EDK2 [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c),
-[`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c),
-and [`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c).
+The G4DEL implementation is in EDK2 [`BlSupportPei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c),
+[`CbParseLib.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c),
+and [`AcpiPlatform.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c).
 Coreboot's producer side is [`memory_init.c`](../../src/drivers/intel/fsp2_0/memory_init.c),
 [`soc_acpi.c`](../../src/soc/intel/xeon_sp/spr/soc_acpi.c), and the
 [`coreboot_table.c`](../../src/lib/coreboot_table.c) handoff builder.
@@ -250,14 +250,14 @@ later firmware.
 | HOB | PI specification | A memory list passed from an earlier firmware phase to a later one. Coreboot data is translated into HOBs for the EDK2 payload; drivers can consume them without knowing about coreboot tables. |
 
 The EDK2 PI header
-[`PiHob.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiHob.h)
+[`PiHob.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Pi/PiHob.h)
 defines the HOB header and types, including handoff, memory allocation, GUID
 extension, and firmware-volume HOBs (`EFI_HOB_TYPE_HANDOFF`,
 `EFI_HOB_TYPE_MEMORY_ALLOCATION`, `EFI_HOB_TYPE_GUID_EXTENSION`, and
 `EFI_HOB_TYPE_FV`). The payload's coreboot parser is
-[`DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c),
+[`DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c),
 with coreboot tag definitions in
-[`DasharoPayloadPkg/Include/Coreboot.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Coreboot.h).
+[`DasharoPayloadPkg/Include/Coreboot.h`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Include/Coreboot.h).
 CBMEM tags and their conversion to the coreboot table are covered in
 [CBMEM](cbmem.md).
 
@@ -269,9 +269,9 @@ GUID and a table of function pointers installed on one or more handles.
 
 - **Protocol**: a named C interface, for example
   `EFI_GRAPHICS_OUTPUT_PROTOCOL` in
-  [`GraphicsOutput.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Protocol/GraphicsOutput.h)
+  [`GraphicsOutput.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Protocol/GraphicsOutput.h)
   or `EFI_FIRMWARE_VOLUME2_PROTOCOL` in
-  [`FirmwareVolume2.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Protocol/FirmwareVolume2.h).
+  [`FirmwareVolume2.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Protocol/FirmwareVolume2.h).
   A protocol instance is installed on a handle and located with
   `LocateProtocol()` or `HandleProtocol()`.
 - **Handle database**: drivers publish services on handles; later drivers and
@@ -286,7 +286,7 @@ GUID and a table of function pointers installed on one or more handles.
   the OS has taken control.
 
 The service tables and boot/runtime split are declared in
-[`UefiSpec.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Uefi/UefiSpec.h).
+[`UefiSpec.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Uefi/UefiSpec.h).
 In G4DEL terms, a protocol installed on an emulated storage or firmware-volume
 handle is used by the boot manager and Shell; after the OS loader exits boot
 services, the firmware is no longer the normal boot-services provider.
@@ -296,9 +296,9 @@ services, the firmware is no longer the normal boot-services provider.
 A firmware volume (FV) is a container of firmware files with metadata. A file
 is described by a Firmware File System (FFS) header and has a file type. The
 PI headers in this checkout define the volume header in
-[`PiFirmwareVolume.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiFirmwareVolume.h)
+[`PiFirmwareVolume.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Pi/PiFirmwareVolume.h)
 and file headers/types in
-[`PiFirmwareFile.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiFirmwareFile.h),
+[`PiFirmwareFile.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Pi/PiFirmwareFile.h),
 including raw, freeform, driver, and application file types
 (`EFI_FV_FILETYPE_RAW`, `EFI_FV_FILETYPE_FREEFORM`, `EFI_FV_FILETYPE_DRIVER`,
 and `EFI_FV_FILETYPE_APPLICATION`).
@@ -307,10 +307,10 @@ Two protocol families expose firmware volumes:
 
 - `EFI_FIRMWARE_VOLUME2_PROTOCOL` reads files and sections out of an FV and is
   declared in
-  [`FirmwareVolume2.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Protocol/FirmwareVolume2.h).
+  [`FirmwareVolume2.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Protocol/FirmwareVolume2.h).
 - `EFI_FIRMWARE_VOLUME_BLOCK_PROTOCOL` exposes an FV as a block device for
   reads, writes, and erase, and is declared in
-  [`FirmwareVolumeBlock.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Protocol/FirmwareVolumeBlock.h).
+  [`FirmwareVolumeBlock.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Protocol/FirmwareVolumeBlock.h).
 
 The G4DEL variable store is the connection between the two worlds: the
 coreboot `SMMSTORE` region is the flash backing storage, and the EDK2 side
@@ -323,7 +323,7 @@ with coreboot's `COREBOOT(CBFS)` container: coreboot CBFS is not a PI FV.
 
 The Graphics Output Protocol (GOP) is the UEFI display abstraction. It is
 defined as `EFI_GRAPHICS_OUTPUT_PROTOCOL` in
-[`GraphicsOutput.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Protocol/GraphicsOutput.h)
+[`GraphicsOutput.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Protocol/GraphicsOutput.h)
 and exposes a linear framebuffer mode, mode information, and a block-transfer
 operation. A diagram of coreboot framebuffer handoff to GOP is in
 [boot enablement](../g4del_boot_menu/boot_enablement.md#graphics-and-framebuffer).
@@ -333,8 +333,8 @@ the coreboot table/CBMEM handoff. The EDK2 platform can then publish GOP and
 let the logo module draw the UEFI boot logo. The logo source path used by
 this board is the `BOOTSPLASH` region and coreboot-table logo record described
 on the [boot splash page](../21_boot_splash/boot_splash.md); the EDK2 logo driver is
-[`LogoDxe.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Logo/LogoDxe.inf)
-with implementation in [`Logo.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Logo/Logo.c).
+[`LogoDxe.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Logo/LogoDxe.inf)
+with implementation in [`Logo.c`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Logo/Logo.c).
 A source-level path proves the build can provide the image and protocol; it
 does not prove that a particular monitor displayed it.
 
@@ -347,11 +347,11 @@ selected image.
 
 | UEFI object | Role | Source in this checkout |
 | --- | --- | --- |
-| Boot options and boot order | Persistent policy for which image to try; exposed through UEFI variables. | Variable services are defined in [`UefiSpec.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Uefi/UefiSpec.h); variable backing is described in [SMMSTORE](smmstore/smmstore.md). |
-| Loaded image | The image handle and entry point produced by `LoadImage()`; described by `EFI_LOADED_IMAGE_PROTOCOL`. | [`LoadedImage.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Protocol/LoadedImage.h) |
-| Simple file system | Locates and reads files on a boot device. | [`SimpleFileSystem.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Protocol/SimpleFileSystem.h) |
+| Boot options and boot order | Persistent policy for which image to try; exposed through UEFI variables. | Variable services are defined in [`UefiSpec.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Uefi/UefiSpec.h); variable backing is described in [SMMSTORE](smmstore/smmstore.md). |
+| Loaded image | The image handle and entry point produced by `LoadImage()`; described by `EFI_LOADED_IMAGE_PROTOCOL`. | [`LoadedImage.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Protocol/LoadedImage.h) |
+| Simple file system | Locates and reads files on a boot device. | [`SimpleFileSystem.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Protocol/SimpleFileSystem.h) |
 | UEFI Shell | An EFI application used for diagnostics and manual boot commands. | Built from EDK2 ShellPkg when `CONFIG(EDK2_HAVE_EFI_SHELL)` is enabled; the G4DEL configuration defaults this on for `BOARD_ASROCK_SPC741D8` in [`payloads/external/edk2/Kconfig`](../../payloads/external/edk2/Kconfig). |
-| Boot manager | Enumerates and dispatches boot options and the platform UI. | [`BdsDxe.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsDxe.inf) |
+| Boot manager | Enumerates and dispatches boot options and the platform UI. | [`BdsDxe.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsDxe.inf) |
 
 The OS loader is itself a UEFI application. Until it calls
 `ExitBootServices()` the firmware owns boot services and may show the menu or
@@ -388,7 +388,7 @@ and [evidence page](../g4del_boot_menu/evidence_and_images.md).
 - [TianoCore EDK2 repository](https://github.com/tianocore/edk2)
 - [coreboot payload documentation](https://doc.coreboot.org/payloads.html)
 - [coreboot Kconfig guide](https://doc.coreboot.org/getting_started/kconfig.html)
-- Local EDK2 platform description: [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- Local EDK2 platform description: [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
 - Local coreboot payload selection: [`payloads/external/edk2/Kconfig`](../../payloads/external/edk2/Kconfig)
 
 ---

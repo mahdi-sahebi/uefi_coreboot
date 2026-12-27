@@ -51,13 +51,13 @@ responsibilities.
 
 Relevant code:
 
-- [`SecCore.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecCore.inf)
+- [`SecCore.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecCore.inf)
   defines the SEC module and its source/library inputs.
-- [`Ia32/SecEntry.nasm`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm)
+- [`Ia32/SecEntry.nasm`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm)
   is the early entry assembly and calls `SecStartup`.
-- [`SecMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecMain.c)
+- [`SecMain.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c)
   implements `SecStartup()` and the G4DEL SEC policy.
-- [`FindPeiCore.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/FindPeiCore.c)
+- [`FindPeiCore.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/FindPeiCore.c)
   scans the firmware volume for the PEI core file and transfers control to it.
 
 ## PEI core entry: target and application
@@ -82,10 +82,10 @@ ranges to EDK2 and reserves the memory needed by PEI itself.
 
 Relevant code:
 
-- Generic PEI core: [`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf)
-- G4DEL handoff PEIM: [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
-- Coreboot parser: [`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
-- PEI-to-DXE transition: [`DxeIpl.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/DxeIplPeim/DxeIpl.inf)
+- Generic PEI core: [`PeiMain.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain.inf)
+- G4DEL handoff PEIM: [`BlSupportPei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+- Coreboot parser: [`CbParseLib.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+- PEI-to-DXE transition: [`DxeIpl.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeIpl.inf)
 
 ## Where the payload selects SEC as its start
 
@@ -102,7 +102,7 @@ vector.
 
 ### 2. The FDF puts SEC first in the PEI firmware volume
 
-[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+[`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
 places `SecCore.inf` at the beginning of the PEI firmware volume. SEC then
 scans that volume for the file with type `EFI_FV_FILETYPE_PEI_CORE` and finds
 `PeiMain`; the PEI core is not selected by the C source file name.

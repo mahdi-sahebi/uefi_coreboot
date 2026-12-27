@@ -20,19 +20,19 @@ of cooperating cores, not one function and not one package:
 
 - **SEC** has the smallest environment. It establishes a temporary stack and
   reports the boot firmware volume and temporary RAM to PEI through
-  [`EFI_SEC_PEI_HAND_OFF`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiPeiCis.h).
+  [`EFI_SEC_PEI_HAND_OFF`](../../../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Pi/PiPeiCis.h).
 - **PEI** owns early memory and dispatches PEIMs. It publishes PPIs and a
   **HOB list**, whose layout is defined in
-  [`PiHob.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiHob.h).
+  [`PiHob.h`](../../../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Pi/PiHob.h).
 - **DXE IPL** is the bridge PEIM: it locates DXE Core, creates the permanent
   hand-off stack, and transfers the HOB list to DXE.
 - **DXE** creates the UEFI Boot Services environment, installs protocols, and
   dispatches drivers. Its core interfaces are defined in
-  [`PiDxeCis.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiDxeCis.h).
+  [`PiDxeCis.h`](../../../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Pi/PiDxeCis.h).
 - **BDS** is the boot-device-selection policy after DXE architectural
   services are ready. BDS is implemented by UEFI/EDK2 modules rather than
   being a separate PI core; its generic entry is
-  [`BdsEntry()`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsEntry.c).
+  [`BdsEntry()`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c).
 
 The hand-off objects are the important boundaries: SEC passes a
 `EFI_SEC_PEI_HAND_OFF`, PEI accumulates PPIs and HOBs, DXE consumes the HOB
@@ -91,7 +91,7 @@ coreboot tables through `CbParseLib`.
 
 ## 2. Firmware volumes and module order
 
-[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+[`DasharoPayloadPkg.fdf`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
 puts the payload into the outer 16 MiB BIOS region. The EDK2 firmware-device
 layout used by this build is:
 
@@ -121,7 +121,7 @@ are explained in [PI firmware volume](../../pi/firmware_volume/pi_firmware_volum
 The PEIFV starts with `SecCore.inf`. Because SEC has no ordinary C
 `ENTRY_POINT` field, the image entry symbol is `_ModuleEntryPoint` in its
 assembly source:
-[`SecCore/Ia32/SecEntry.nasm`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm):
+[`SecCore/Ia32/SecEntry.nasm`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm):
 
 | Assembly step | Line | What it does |
 | --- | ---: | --- |
@@ -130,7 +130,7 @@ assembly source:
 | Push arguments | 52–67 | Passes the bootloader argument, payload FD base, stack base `BASE_512KB`, and stack size `SIZE_64KB`. |
 | Enter C code | 72 | Calls `SecStartup()`. |
 
-[`SecMain.c:77`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecMain.c#L77)
+[`SecMain.c:77`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c#L77)
 is `SecStartup()`. It performs these G4DEL-specific and standard steps:
 
 - Configures early serial with `SecSerialPortConfigure()` and prints the
@@ -144,9 +144,9 @@ is `SecStartup()`. It performs these G4DEL-specific and standard steps:
 - Calls `InitializeDebugAgent()` with callback `SecStartupPhase2()`.
 
 `SecStartupPhase2()` calls `FindAndReportEntryPoints()` in
-[`FindPeiCore.c:234`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/FindPeiCore.c#L234)
+[`FindPeiCore.c:234`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/FindPeiCore.c#L234)
 and invokes the discovered `PeiCore()` entry from
-[`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf).
+[`PeiMain.inf`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain.inf).
 SEC also publishes the
 temporary-RAM migration PPI, which re-bases the stack/heap when PEI moves out
 of temporary RAM.
@@ -159,7 +159,7 @@ not the same as the normal PEI HOB contract.
 ## 4. PEI: build memory and platform HOBs
 
 PEI Core's entry is `PeiCore()` at
-[`PeiMain.c:349`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain/PeiMain.c#L349).
+[`PeiMain.c:349`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain/PeiMain.c#L349).
 It initializes memory services and creates the PEI HOB list with a handoff
 information table. It then dispatches PEIMs from the discovered firmware
 volumes. The detailed PEI flow is in [PEI core](../../../11_pei_core/pei_core.md).
@@ -176,20 +176,20 @@ G4DEL's main bridge from coreboot to PI is `BlSupportPei`:
 
 At the end of PEI, `DxeIpl` finds or loads the DXE Core, creates the final
 handoff stack, and calls `HandOffToDxeCore()` at
-[`DxeLoad.c:928`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/DxeIplPeim/DxeLoad.c#L928).
+[`DxeLoad.c:928`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeLoad.c#L928).
 
 ## 5. DXE: services, drivers, and tables
 
 `DxeLoadCore()` is at
-[`DxeLoad.c:537`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/DxeIplPeim/DxeLoad.c#L537).
+[`DxeLoad.c:537`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeLoad.c#L537).
 It prepares the DXE environment and reaches `HandOffToDxeCore()`. The
 architecture-specific function at
-[`DxeHandoff.c:207`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/DxeIplPeim/DxeHandoff.c#L207)
+[`DxeHandoff.c:207`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeHandoff.c#L207)
 prepares the new stack and uses `SwitchStack()` at line 348 to enter
 `DxeCoreEntryPoint` with the final HOB list.
 
 `DxeMain()` at
-[`DxeMain.c:1328`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c#L1328)
+[`DxeMain.c:1328`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c#L1328)
 then:
 
 1. Reads vector-handoff data from the incoming HOB list.
@@ -203,11 +203,11 @@ then:
 Platform consumers include:
 
 - `BlSupportDxe` at
-  [`BlSupportDxe.c:249`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c#L249),
+  [`BlSupportDxe.c:249`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c#L249),
   which consumes `gUefiSystemTableInfoGuid` for SMBIOS and handles graphics
   PCDs.
 - `AcpiPlatformDxe`, which consumes `gUefiSystemTableInfoGuid` at
-  [`AcpiPlatform.c:479`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c#L479)
+  [`AcpiPlatform.c:479`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c#L479)
   and installs tables from XSDT first, then RSDT if needed.
 - `AcpiTimerLib`, `ResetSystemLib`, and the PCIe libraries, which consume
   `gUefiAcpiBoardInfoGuid`.
@@ -219,7 +219,7 @@ The driver list and protocol model are covered in [DXE core](../../../12_dxe_cor
 
 After the architectural protocols are available, the DXE dispatcher calls
 BDS through `gEfiBdsArchProtocolGuid`. `BdsEntry()` is at
-[`BdsEntry.c:702`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsEntry.c#L702).
+[`BdsEntry.c:702`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c#L702).
 Its main actions are:
 
 - Call `PlatformBootManagerBeforeConsole()` at line 966.
@@ -232,13 +232,13 @@ Its main actions are:
   boot option according to the platform policy.
 
 G4DEL policy lives in
-[`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c):
+[`PlatformBootManager.c`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c):
 `PlatformBootManagerBeforeConsole()` at line 1173,
 `PlatformBootManagerAfterConsole()` at line 2298,
 `PlatformBootManagerWaitCallback()` at line 2571, and
 `PlatformBootManagerUnableToBoot()` at line 2622. Console device
 registration is in
-[`PlatformConsole.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformConsole.c).
+[`PlatformConsole.c`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformConsole.c).
 
 The actual menu, countdown, hotkeys, Shell, and OS-selection behavior is on
 [Boot menu](../../../g4del_boot_menu/boot_menu.md) and [UEFI Shell](../../../g4del_boot_menu/shell.md). Source flow does not
@@ -267,18 +267,18 @@ policy. Always compare the serial log with the exact local image hash.
 
 - [`src/lib/hardwaremain.c`](../../../../src/lib/hardwaremain.c)
 - [`src/lib/prog_loaders.c`](../../../../src/lib/prog_loaders.c)
-- [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
-- [`SecEntry.nasm`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm)
-- [`SecMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecMain.c)
-- [`FindPeiCore.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/FindPeiCore.c)
-- [`PeiMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain/PeiMain.c)
-- [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
-- [`DxeLoad.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/DxeIplPeim/DxeLoad.c)
-- [`DxeHandoff.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/DxeIplPeim/DxeHandoff.c)
-- [`DxeMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c)
-- [`BdsEntry.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsEntry.c)
-- [`PlatformBootManager.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c)
-- [`PlatformConsole.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformConsole.c)
+- [`DasharoPayloadPkg.fdf`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [`SecEntry.nasm`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm)
+- [`SecMain.c`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c)
+- [`FindPeiCore.c`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/FindPeiCore.c)
+- [`PeiMain.c`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain/PeiMain.c)
+- [`BlSupportPei.c`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+- [`DxeLoad.c`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeLoad.c)
+- [`DxeHandoff.c`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeHandoff.c)
+- [`DxeMain.c`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c)
+- [`BdsEntry.c`](../../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c)
+- [`PlatformBootManager.c`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c)
+- [`PlatformConsole.c`](../../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformConsole.c)
 - [UEFI PI Specification 1.8](https://uefi.org/specs/PI/1.8A/)
 
 ## Related pages

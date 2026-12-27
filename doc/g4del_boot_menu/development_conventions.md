@@ -16,7 +16,7 @@ Git commands are taught in the [Git workshop](git_workshop.md).
   `src/mainboard/gooxi/g4del/` and `configs/config.gooxi_g4del`.
 - The paired EDK2 checkout owns the UEFI/PI payload, BDS policy, setup
   applications, Shell integration, and UEFI drivers. It is a separate Git
-  checkout at `payloads/external/edk2/workspace/mahdi-sahebi`.
+  checkout at `payloads/external/edk2/workspace/dasharo`.
 - The coreboot defconfig currently points at `origin/feature/boot-menu` for
   the payload. Record both the coreboot commit and the resolved EDK2 commit
   (`git rev-parse HEAD`) with every build and board capture.

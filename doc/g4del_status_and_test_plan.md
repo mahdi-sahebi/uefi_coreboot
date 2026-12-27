@@ -13,9 +13,9 @@
 
 This is the coreboot-side record for the `feature/dxe-log` G4DEL port. The
 EDK2 source investigation, marker list and USB/splash test are in
-[the payload report](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_dxe_investigation.md).
+[the payload report](../payloads/external/edk2/workspace/dasharo/doc/g4del_dxe_investigation.md).
 The older coreboot [DXE notes](dxe.md) and the payload's
-[original SOL timeline](../payloads/external/edk2/workspace/mahdi-sahebi/doc/1405_07_29.md)
+[original SOL timeline](../payloads/external/edk2/workspace/dasharo/doc/1405_07_29.md)
 remain historical evidence.
 
 The latest `coreboot_08-02.rom` reportedly fails before host power or any
@@ -143,7 +143,7 @@ before normal error/reset handling, guarded by `BOARD_GOOXI_G4DEL`.
 These complement the outer SoC begin/return checkpoints. FSP-M diagnostics
 are available on serial before normal VGA initialization.
 
-See the companion EDK2 [checkpoint coverage report](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_checkpoint_coverage.md)
+See the companion EDK2 [checkpoint coverage report](../payloads/external/edk2/workspace/dasharo/doc/g4del_checkpoint_coverage.md)
 for PEIM and PPI callback status, dependency diagnostics, early DXE memory
 initialization, VGA limitations and the new image's validation results. The
 hashes in the preceding section refer to the earlier build.

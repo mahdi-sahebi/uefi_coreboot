@@ -1,7 +1,7 @@
 # PEI module inventory
 
 This is the PEI-side inventory for the pinned G4DEL payload. It follows the
-`PEIFV` entries in [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf),
+`PEIFV` entries in [`DasharoPayloadPkg.fdf`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf),
 not merely every PEIM that exists somewhere in the EDK2 tree. A module is part
 of the image only when it is selected by the DSC/FDF and its conditional build
 flags are enabled.

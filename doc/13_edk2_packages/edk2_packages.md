@@ -11,9 +11,9 @@ and each INF describes one module. This page is a map for finding the right
 G4DEL file before reading code.
 
 The G4DEL workspace checkout is at
-`payloads/external/edk2/workspace/mahdi-sahebi` (nested Git repo, feature
+`payloads/external/edk2/workspace/dasharo` (nested Git repo, feature
 branch `feature/boot-menu`, current HEAD `88fb535c9b`). The platform package is
-[`DasharoPayloadPkg`](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg).
+[`DasharoPayloadPkg`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg).
 
 Official background: [EDK2 Build Specification](https://github.com/tianocore-docs/edk2-BuildSpecification)
 and [EDK2 package overview](https://github.com/tianocore/tianocore.github.io/wiki/EDK-II).
@@ -86,16 +86,16 @@ implementation of that function.
 
 | Package | Concrete module or contract | Entry point / key function | Direct code and build links |
 | --- | --- | --- | --- |
-| **`DasharoPayloadPkg`** | Platform SEC and bootloader hand-off | `SecStartup()` → `SecStartupPhase2()`; `BlPeiEntryPoint()`; `SmmStorePeiInitialize()`; `AcpiPlatformEntryPoint()` | [`SecCore.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecCore.inf), [`SecMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecMain.c), [`BlSupportPei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf), [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c), [`SmmStorePei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.inf), [`SmmStorePei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c), [`AcpiPlatformDxe.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatformDxe.inf), [`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c) |
-| **`DasharoModulePkg`** | Shared Dasharo policy modules | No single package entry point; each selected INF has its own `ENTRY_POINT` and `DXE_DEPEX` | [Package source](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoModulePkg); follow each module's INF from the `[Components]` section of the platform DSC |
-| **`UefiPayloadPkg`** | Generic payload-side hand-off and UEFI glue | Package-level integration; the selected module's INF supplies the actual entry point | [`UefiPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/UefiPayloadPkg/UefiPayloadPkg.dsc), [package source](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/UefiPayloadPkg) |
-| **`MdePkg`** | PI/UEFI contracts and library classes | No firmware entry point; modules consume its headers, GUIDs, protocols, PPIs, and libraries | [`UefiBaseType.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Uefi/UefiBaseType.h), [`PiHob.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Pi/PiHob.h), [`DxeHobLib`](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Library/DxeHobLib) |
-| **`MdeModulePkg`** | Generic PEI/DXE cores and common drivers | `PeiCore()`; `PeimInitializeDxeIpl()`; `DxeMain()`; `BdsEntry()` | [`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf), [`PeiMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain/PeiMain.c), [`DxeIpl.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/DxeIplPeim/DxeIpl.inf), [`DxeMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain.inf), [`DxeMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c), [`BdsEntry.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/BdsDxe/BdsEntry.c) |
-| **`UefiCpuPkg`** | x86 CPU architectural support | No package-wide entry point; CPU, MP, timer, and interrupt drivers each expose their own INF entry point | [Package source](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/UefiCpuPkg) |
-| **`IntelFsp2Pkg` / `IntelFsp2WrapperPkg`** | FSP API declarations and EDK2 wrappers | No single EDK2 boot entry; wrapper PEIMs call the FSP-T/M/S APIs selected by the platform | [`IntelFsp2Pkg`](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/IntelFsp2Pkg), [`IntelFsp2WrapperPkg`](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/IntelFsp2WrapperPkg) |
-| **`ShellPkg`** | UEFI Shell application | Shell application entry is declared by the Shell INF; commands are separate shell modules | [`Shell.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/ShellPkg/Application/Shell/Shell.inf), [Shell source](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/ShellPkg/Application/Shell) |
-| **`FatPkg`** | FAT filesystem DXE driver | `FatEntryPoint()` (declared by the FAT INF) | [`Fat.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/FatPkg/EnhancedFatDxe/Fat.inf), [`Fat.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/FatPkg/EnhancedFatDxe/Fat.c) |
-| **`SecurityPkg` / `CryptoPkg`** | TPM, Secure Boot, hashing, and signature verification | No shared entry point; selected TPM/Secure Boot/crypto drivers and libraries provide the entry points | [`SecurityPkg`](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/SecurityPkg), [`CryptoPkg`](https://github.com/mahdi-sahebi/uefi_edk2/tree/88fb535c9b771ddcd826fba5d788a4d14b1be707/CryptoPkg) |
+| **`DasharoPayloadPkg`** | Platform SEC and bootloader hand-off | `SecStartup()` → `SecStartupPhase2()`; `BlPeiEntryPoint()`; `SmmStorePeiInitialize()`; `AcpiPlatformEntryPoint()` | [`SecCore.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecCore.inf), [`SecMain.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c), [`BlSupportPei.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf), [`BlSupportPei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c), [`SmmStorePei.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SmmStorePei/SmmStorePei.inf), [`SmmStorePei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c), [`AcpiPlatformDxe.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatformDxe.inf), [`AcpiPlatform.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c) |
+| **`DasharoModulePkg`** | Shared Dasharo policy modules | No single package entry point; each selected INF has its own `ENTRY_POINT` and `DXE_DEPEX` | [Package source](../../payloads/external/edk2/workspace/dasharo/DasharoModulePkg); follow each module's INF from the `[Components]` section of the platform DSC |
+| **`UefiPayloadPkg`** | Generic payload-side hand-off and UEFI glue | Package-level integration; the selected module's INF supplies the actual entry point | [`UefiPayloadPkg.dsc`](../../payloads/external/edk2/workspace/dasharo/UefiPayloadPkg/UefiPayloadPkg.dsc), [package source](../../payloads/external/edk2/workspace/dasharo/UefiPayloadPkg) |
+| **`MdePkg`** | PI/UEFI contracts and library classes | No firmware entry point; modules consume its headers, GUIDs, protocols, PPIs, and libraries | [`UefiBaseType.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Uefi/UefiBaseType.h), [`PiHob.h`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Pi/PiHob.h), [`DxeHobLib`](../../payloads/external/edk2/workspace/dasharo/MdePkg/Library/DxeHobLib) |
+| **`MdeModulePkg`** | Generic PEI/DXE cores and common drivers | `PeiCore()`; `PeimInitializeDxeIpl()`; `DxeMain()`; `BdsEntry()` | [`PeiMain.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain.inf), [`PeiMain.c`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain/PeiMain.c), [`DxeIpl.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeIpl.inf), [`DxeMain.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain.inf), [`DxeMain.c`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c), [`BdsEntry.c`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c) |
+| **`UefiCpuPkg`** | x86 CPU architectural support | No package-wide entry point; CPU, MP, timer, and interrupt drivers each expose their own INF entry point | [Package source](../../payloads/external/edk2/workspace/dasharo/UefiCpuPkg) |
+| **`IntelFsp2Pkg` / `IntelFsp2WrapperPkg`** | FSP API declarations and EDK2 wrappers | No single EDK2 boot entry; wrapper PEIMs call the FSP-T/M/S APIs selected by the platform | [`IntelFsp2Pkg`](../../payloads/external/edk2/workspace/dasharo/IntelFsp2Pkg), [`IntelFsp2WrapperPkg`](../../payloads/external/edk2/workspace/dasharo/IntelFsp2WrapperPkg) |
+| **`ShellPkg`** | UEFI Shell application | Shell application entry is declared by the Shell INF; commands are separate shell modules | [`Shell.inf`](../../payloads/external/edk2/workspace/dasharo/ShellPkg/Application/Shell/Shell.inf), [Shell source](../../payloads/external/edk2/workspace/dasharo/ShellPkg/Application/Shell) |
+| **`FatPkg`** | FAT filesystem DXE driver | `FatEntryPoint()` (declared by the FAT INF) | [`Fat.inf`](../../payloads/external/edk2/workspace/dasharo/FatPkg/EnhancedFatDxe/Fat.inf), [`Fat.c`](../../payloads/external/edk2/workspace/dasharo/FatPkg/EnhancedFatDxe/Fat.c) |
+| **`SecurityPkg` / `CryptoPkg`** | TPM, Secure Boot, hashing, and signature verification | No shared entry point; selected TPM/Secure Boot/crypto drivers and libraries provide the entry points | [`SecurityPkg`](../../payloads/external/edk2/workspace/dasharo/SecurityPkg), [`CryptoPkg`](../../payloads/external/edk2/workspace/dasharo/CryptoPkg) |
 
 For a symbol-level trace, start at the INF in the fourth column, verify its
 `ENTRY_POINT`, then open the linked source file and search for that exact
@@ -111,8 +111,8 @@ checkout described by this guide. The names commonly confused with it are:
 - **`MdeModulePkg`** — generic PEI/DXE cores and drivers; and
 - **`UefiPayloadPkg`** — generic bootloader/payload integration.
 
-For this board, use [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
-and [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+For this board, use [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+and [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
 as the image's authoritative package/build files. If another repository or
 branch contains a directory named `MdePayloadPkg`, it is a project-specific
 package and must be checked through its own `.dec`, `.dsc`, `.fdf`, and `.inf`
@@ -140,9 +140,9 @@ the PEI/DXE dependency expression together.
 
 | File | Answers | G4DEL example |
 | --- | --- | --- |
-| `.dec` | What GUIDs, PCDs, includes, and library classes does this package declare? | [`DasharoPayloadPkg.dec`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dec) |
-| `.dsc` | Which libraries, PCDs, build flags, and modules make up this platform? | [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc) |
-| `.fdf` | What goes into each firmware volume and in what order? | [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf) |
+| `.dec` | What GUIDs, PCDs, includes, and library classes does this package declare? | [`DasharoPayloadPkg.dec`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dec) |
+| `.dsc` | Which libraries, PCDs, build flags, and modules make up this platform? | [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dsc) |
+| `.fdf` | What goes into each firmware volume and in what order? | [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf) |
 | `.inf` | How is one module built and what does it consume/produce? | `SmmStorePei.inf`, `BootManagerMenuApp.inf` |
 | `.uni` | User-visible strings/help for a module | `DasharoPayloadPkg/SmmStorePei/SmmStorePei.uni` |
 
@@ -188,7 +188,7 @@ The common sections are:
 [PcdsFixedAtBuild]  # package PCD declarations/defaults
 ```
 
-For G4DEL, [`DasharoPayloadPkg.dec`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dec)
+For G4DEL, [`DasharoPayloadPkg.dec`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dec)
 declares the package namespace and the GUID/PCD/library names used by modules
 such as `BlSupportPei`, `AcpiPlatformDxe`, and the diagnostic applications.
 
@@ -215,9 +215,9 @@ produces:
 [Depex]            # PEI/DXE dispatch dependency expression
 ```
 
-Examples are [`SecCore.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecCore.inf),
-[`BlSupportPei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf),
-and the generic [`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf).
+Examples are [`SecCore.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecCore.inf),
+[`BlSupportPei.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf),
+and the generic [`PeiMain.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain.inf).
 
 `ENTRY_POINT` names the module function called after the module is dispatched;
 it is not necessarily the first instruction in the firmware volume. SEC is a
@@ -241,7 +241,7 @@ Typical sections are:
 [Components]               # INF modules included in the platform build
 ```
 
-[`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+[`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
 is the G4DEL platform selector. A component in the DSC is compiled and linked,
 but it still needs an FDF placement to enter the final payload firmware volume.
 
@@ -267,7 +267,7 @@ each volume. The important G4DEL structure is:
 ```
 
 The exact file list and GUIDs are in
-[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
+[`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
 FDF ordering matters for the SEC/PEI firmware-volume entry path, while PEI and
 DXE dispatch order is also constrained by file types and `Depex` expressions.
 
@@ -371,9 +371,9 @@ Common build errors:
 ## Source links
 
 - [EDK2 Build Specification](https://github.com/tianocore-docs/edk2-BuildSpecification)
-- [`DasharoPayloadPkg.dec`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dec)
-- [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
-- [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [`DasharoPayloadPkg.dec`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dec)
+- [`DasharoPayloadPkg.dsc`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
 - [`payloads/external/edk2/Makefile`](../../payloads/external/edk2/Makefile)
 - [`payloads/external/Makefile.mk`](../../payloads/external/Makefile.mk)
 

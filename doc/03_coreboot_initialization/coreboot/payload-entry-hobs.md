@@ -37,8 +37,8 @@ platform records become payload-specific HOBs or tables.
 
 ## Source links
 
-- [`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c) — parses coreboot tables.
-- [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c) — produces the payload HOBs.
+- [`CbParseLib.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c) — parses coreboot tables.
+- [`BlSupportPei.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c) — produces the payload HOBs.
 - [`payload_run()`](../../../src/lib/prog_loaders.c) — coreboot-to-EDK2 transfer boundary.
 
 ## How to inspect it

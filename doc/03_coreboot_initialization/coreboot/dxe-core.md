@@ -10,7 +10,7 @@ boot-device manager.
 
 ## Source links
 
-- [`DxeMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c) — DXE entry and dispatcher setup.
+- [`DxeMain.c`](../../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c) — DXE entry and dispatcher setup.
 - [G4DEL DXE guide](../../12_dxe_core/dxe_core.md) — repository-specific driver and protocol notes.
 
 ## How to inspect it

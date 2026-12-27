@@ -33,7 +33,7 @@ and Linux:
 | --- | --- | --- |
 | Coreboot G4DEL | `src/soc/intel/xeon_sp/uncore.c` declares `0x0–0xa0000` as RAM and `0xa0000–0xc0000` as legacy VGA/MMIO. | The `0x1000–0x9ffff` interval is platform RAM, with the first 4 KiB retained for the coreboot header. |
 | PI HOB attributes | [PI 1.8A HOB definitions](https://uefi.org/specs/PI/1.8A/V3_HOB_Code_Definitions.html) define `EFI_RESOURCE_ATTRIBUTE_TESTED` as indicating that memory has been tested. | A tested attribute is required only when the producer can assert the region is usable RAM. |
-| EDK II DXE GCD | [EDK II Gcd.c](https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Core/Dxe/Gcd/Gcd.c) recognizes System Memory as GCD system memory when Present, Initialized, and Tested are all set; Present+Initialized without Tested becomes Reserved. The checked-out branch uses the same mapping. | The old HOB attributes account for the missing DXE Conventional memory descriptor. |
+| EDK II DXE GCD | [EDK II Gcd.c](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/Gcd/Gcd.c) recognizes System Memory as GCD system memory when Present, Initialized, and Tested are all set; Present+Initialized without Tested becomes Reserved. The checked-out branch uses the same mapping. | The old HOB attributes account for the missing DXE Conventional memory descriptor. |
 | Linux x86 trampoline | [Linux realmode init](https://github.com/torvalds/linux/blob/master/arch/x86/realmode/init.c) allocates the real-mode trampoline with `memblock_phys_alloc_range()` below the real-mode limit and reports failure when no range is available. | The panic follows when Linux's usable memory map offers no allocatable low range. |
 
 This cross-check supports the existing low-memory HOB correction. Coreboot's

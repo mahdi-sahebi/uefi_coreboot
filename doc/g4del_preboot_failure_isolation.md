@@ -13,7 +13,7 @@
 Updated 2026-10-24. This report tracks a new failure that occurs before any
 coreboot, VGA, or SOL checkpoint from the latest image. It supersedes the
 earlier assumption that the next board failure must be in EDK2. The earlier
-[DXE investigation](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_dxe_investigation.md)
+[DXE investigation](../payloads/external/edk2/workspace/dasharo/doc/g4del_dxe_investigation.md)
 still describes the prior, powered-on captures.
 
 ## Observed result and evidence limits

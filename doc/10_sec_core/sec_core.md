@@ -8,38 +8,38 @@ SEC (Security) is the first PI phase after reset in a standard EDK2 firmware
 image. In the G4DEL layout, coreboot performs the hardware and DRAM
 initialization; it loads `UEFIPAYLOAD.fd`, and control then enters the
 payload's SEC/PEI path. The SEC module in this tree is
-[`DasharoPayloadPkg/SecCore/SecCore.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecCore.inf).
+[`DasharoPayloadPkg/SecCore/SecCore.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecCore.inf).
 
 Official background: [UEFI PI Specification, Volume 1 (SEC)](https://uefi.org/specs/PI/1.8A/V1_Overview.html)
-and [EDK2 SEC core documentation](https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Core/Pei/PeiMain.inf).
+and [EDK2 SEC core documentation](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain.inf).
 
 ## Entry and responsibilities
 
 The PEIFV starts with `SecCore.inf` in
-[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
+[`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
 Unlike a PEIM, this SEC INF does not use a C `ENTRY_POINT` field. The firmware
 image entry symbol is `_ModuleEntryPoint` in the IA32 assembly
-[`Ia32/SecEntry.nasm`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm)
+[`Ia32/SecEntry.nasm`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm)
 and `Ia32/Stack.nasm`. `_ModuleEntryPoint` disables interrupts, installs the
 temporary stack, passes the payload/FV arguments, and calls
 `SecStartup()` in
-[`SecMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecMain.c).
+[`SecMain.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c).
 
 The G4DEL SEC implementation does five things before PEI:
 
 1. Reads the coreboot handoff parameter and configures the serial port using
-   [`Library/SecSerialPortLib`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c).
+   [`Library/SecSerialPortLib`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c).
 2. Writes the coreboot version/banner and `[EDK2-DIAG] CHECKPOINT SEC ...` to
    serial, and initializes the optional early VGA text path in
-   [`edkii_vga.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/edkii_vga.c).
+   [`edkii_vga.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/edkii_vga.c).
 3. Processes library constructors, initializes floating-point state, and sets
    up a temporary IDT in temporary RAM.
 4. Fills `EFI_SEC_PEI_HAND_OFF` with the boot firmware volume base/size and
    temporary RAM/stack ranges.
 5. Calls `FindAndReportEntryPoints()` in
-   [`FindPeiCore.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/FindPeiCore.c)
+   [`FindPeiCore.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/FindPeiCore.c)
    to locate the `PEI_CORE` FFS file and transfers control to the `PeiCore()`
-   entry declared by [`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf).
+   entry declared by [`PeiMain.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain.inf).
 
 The source includes verification checks for the temporary stack size and
 returns from PEI via `ASSERT`; a PEI return to SEC is fatal.
@@ -60,9 +60,9 @@ masks, and configuring SEC output from the coreboot framebuffer record.
 
 The implementation is split between:
 
-- [`CbParseLib.c::ParseGfxInfo()`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
-- [`edkii_vga.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/edkii_vga.c)
-- [`SecMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecMain.c)
+- [`CbParseLib.c::ParseGfxInfo()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+- [`edkii_vga.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/edkii_vga.c)
+- [`SecMain.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c)
 
 ### Early serial output was difficult to localize
 
@@ -72,8 +72,8 @@ and [`6bca6ca99244`](https://github.com/mahdi-sahebi/uefi_edk2/commit/6bca6ca992
 routed early SEC output through the board port, mirrored VGA text where
 appropriate, and added checkpoints so a UART stall or missing VGA output could
 be separated from a failure to enter SEC or PEI. The relevant paths are
-[`SecSerialPortLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c)
-and [`SecMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecMain.c).
+[`SecSerialPortLib.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c)
+and [`SecMain.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c).
 
 These changes improve observability; they do not repair a bad coreboot payload
 entry pointer or prove that a captured UART is physically connected.
@@ -109,12 +109,12 @@ Record both source revisions when diagnosing an entry failure.
 
 ## Source links
 
-- [`SecCore.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecCore.inf)
-- [`SecMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecMain.c)
-- [`FindPeiCore.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/FindPeiCore.c)
-- [`edkii_vga.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/edkii_vga.c)
-- [`SecSerialPortLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c)
-- [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [`SecCore.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecCore.inf)
+- [`SecMain.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c)
+- [`FindPeiCore.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/FindPeiCore.c)
+- [`edkii_vga.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/edkii_vga.c)
+- [`SecSerialPortLib.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c)
+- [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
 - [PI 1.8 specification](https://uefi.org/specs/PI/1.8A/)
 
 ## Related pages

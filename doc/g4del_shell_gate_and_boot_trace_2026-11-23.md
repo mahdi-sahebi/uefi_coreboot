@@ -66,9 +66,9 @@ trace will reveal whether that later prompt is reached.
   [UEFI Specification 2.10, Boot Manager](https://uefi.org/specs/UEFI/2.10/03_Boot_Manager.html).
 - The TianoCore EDK2 boot manager iterates active boot options and records
   their attempt status:
-  [BdsEntry.c](https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Universal/BdsDxe/BdsEntry.c)
+  [BdsEntry.c](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c)
   and
-  [UefiBootManagerLib.h](https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Include/Library/UefiBootManagerLib.h).
+  [UefiBootManagerLib.h](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Include/Library/UefiBootManagerLib.h).
 
 ## Verification status
 

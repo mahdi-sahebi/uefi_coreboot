@@ -34,7 +34,7 @@ visible menu, a working keyboard, or a booted operating system.
   files do not provide a complete 127-commit index or document the new
   boot-menu integration.
 - Paired EDK2 checkout:
-  `payloads/external/edk2/workspace/mahdi-sahebi`, branch `feature/boot-menu`,
+  `payloads/external/edk2/workspace/dasharo`, branch `feature/boot-menu`,
   current source `88fb535c9b771ddcd826fba5d788a4d14b1be707` (31 commits after
   `609f681c4d`). This external repository is **not** part of the 127-commit
   coreboot count; its relevant changes are indexed separately in
@@ -207,7 +207,7 @@ Current guide pages:
 9. [How to build and inspect the firmware](../build.md)
 10. [Entities, glossary, and keyword map](glossary.md)
 11. [Diagrams, images, and capture evidence](evidence_and_images.md)
-12. [EDK2 G4DEL bring-up and debugging guide](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/doc/g4del_porting_and_debugging.md)
+12. [EDK2 G4DEL bring-up and debugging guide](../../payloads/external/edk2/workspace/dasharo/doc/g4del_porting_and_debugging.md)
 
 Related historical material:
 
@@ -240,7 +240,7 @@ Related historical material:
 | `util/g4del_stock.py`, `util/g4del_bios_inventory.py` | Factory-image layout inspection and metadata-only BIOS inventory extraction. |
 | `doc/inspection/inspect_server_bin.py` | Read-only server image IFD/FMAP/region inspector. |
 | `Documentation/coreboot_logo.bmp` | Configured G4DEL CBFS `logo.bmp` source; generic coreboot artwork. |
-| `payloads/external/edk2/workspace/mahdi-sahebi/` | Paired EDK2 source (external checkout; read-only reference from coreboot history perspective). |
+| `payloads/external/edk2/workspace/dasharo/` | Paired EDK2 source (external checkout; read-only reference from coreboot history perspective). |
 
 ## Boundary for maintainers
 
@@ -262,7 +262,7 @@ or full flash dumps.
 | 2026-12-20 | Documented how `ifdtool` scans the raw image buffer, decodes `FLMAP` section pointers/counts, and derives region count and sizes. | [Flash Descriptor](../01_uefi_concepts/flash_descriptor/flash_descriptor.md#raw-image-reads-used-by-ifdtool) |
 | 2026-12-20 | Added a castable 4 KiB IFD raw overlay with decode helper and documented safe/useful `ifdtool` inspection flags and commands. | [Flash Descriptor](../01_uefi_concepts/flash_descriptor/flash_descriptor.md#ifdtool-inspection-options-and-commands), [Flash layout](../01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md#factory-inspection-tools) |
 | 2026-12-19 | Added a categorized change-title summary for the coreboot and paired EDK2 ranges. | [Change titles](commit_audit.md#change-title-summary) |
-| 2026-12-19 | Linked the host build/inspection guide and the EDK2 bring-up/debugging guide. | [How to build](../build.md), [EDK2 bring-up guide](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/doc/g4del_porting_and_debugging.md) |
+| 2026-12-19 | Linked the host build/inspection guide and the EDK2 bring-up/debugging guide. | [How to build](../build.md), [EDK2 bring-up guide](../../payloads/external/edk2/workspace/dasharo/doc/g4del_porting_and_debugging.md) |
 | 2026-12-18 | Added PNG visual summary card and documentation-map links; expanded tables and cross-page navigation across the guide pages. | [Documentation map](../images/g4del-doc-map.png), [doc index](../README.md) |
 | 2026-12-18 | `c6b6e7a198` expanded glossary/evidence coverage, P01-P16 status, commit-body rationale, power-isolation/tooling detail, and 127-firmware scope wording. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc) |
 | 2026-12-17 | `67c29af5c1` created this guide and the 127-commit firmware audit. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/67c29af5c11912dbc5246a033c871f5b60a55bd9) |

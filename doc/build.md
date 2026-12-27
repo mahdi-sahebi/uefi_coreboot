@@ -323,11 +323,11 @@ successful validated publish, `BlSupportPei complete`, the DXE IPL handoff,
 `[GX-DXE] serial entry`, and then BDS/menu markers. If one side is missing,
 inspect the producer and its bounds checks before attributing the failure to
 the next stage. The complete source-level sequence is documented in the
-[EDK2 bring-up guide](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md);
+[EDK2 bring-up guide](../payloads/external/edk2/workspace/dasharo/doc/g4del_porting_and_debugging.md);
 the paired EDK2 guide explains the platform source layout and common
 bring-up/debugging steps for adding new payload helpers without editing
 unrelated modules at
-[g4del_porting_and_debugging.md](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md).
+[g4del_porting_and_debugging.md](../payloads/external/edk2/workspace/dasharo/doc/g4del_porting_and_debugging.md).
 
 ## 7. Acceptance boundary and documentation ownership
 
@@ -347,8 +347,8 @@ image hash, EDK2 revision, persistence method, and observed output.
 Coreboot documentation belongs in this repository under `doc/`; EDK2
 documentation belongs in the external EDK2 repository under `doc/`. The
 nested checkout is at
-`payloads/external/edk2/workspace/mahdi-sahebi`; its G4DEL bring-up and
-debugging guide is [g4del_porting_and_debugging.md](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_porting_and_debugging.md).
+`payloads/external/edk2/workspace/dasharo`; its G4DEL bring-up and
+debugging guide is [g4del_porting_and_debugging.md](../payloads/external/edk2/workspace/dasharo/doc/g4del_porting_and_debugging.md).
 Do not move EDK2 instructions into this coreboot tree or vice versa.
 
 ---

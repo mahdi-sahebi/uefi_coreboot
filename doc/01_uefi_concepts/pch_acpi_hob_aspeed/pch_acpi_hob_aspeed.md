@@ -94,7 +94,7 @@ The build passes that path to EDK2 in two steps:
    adds `-D SOL_UART_BASE=$(CONFIG_TTYS0_BASE)`, serial-terminal flags, and
    `-D UART_ON_SUPERIO=TRUE` when that setting is `y`.
 
-In [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+In [`DasharoPayloadPkg.dsc`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
 the defaults `SOL_UART_BASE = 0x3f8` at line 44 and
 `UART_ON_SUPERIO = FALSE` at line 59 are therefore overridden by the G4DEL
 build. The PCDs become `PcdSerialOnSuperIo = TRUE` and
@@ -104,7 +104,7 @@ build. The PCDs become `PcdSerialOnSuperIo = TRUE` and
 
 There are two serial consumers before the full DXE console is ready:
 
-- **SEC:** [`SecSerialPortLib.c:74`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c#L74)
+- **SEC:** [`SecSerialPortLib.c:74`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c#L74)
   reads `CB_TAG_SERIAL` from the coreboot table and copies its base, stride,
   and I/O-versus-MMIO type. The compile-time fallback is
   `SEC_UART_DEFAULT_BASE`, set from `SOL_UART_BASE`. It does not configure the
@@ -146,12 +146,12 @@ platform HOBs used by DXE come from PEI, after `BlSupportPei` parses the
 coreboot records:
 
 - `ParseSystemTable()` at
-  [`BlSupportPei.c:1287`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L1287)
+  [`BlSupportPei.c:1287`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L1287)
   reads the coreboot ACPI and SMBIOS table addresses. On success, line 1299
   creates `gUefiSystemTableInfoGuid` with `SYSTEM_TABLE_INFO`.
 - `ParseAcpiInfo()` at line 328 reads the RSDP, scans RSDT and then XSDT for
   the FADT and MCFG table, and extracts the fields shown below.
-- [`BlSupportPei.c:1353`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L1353)
+- [`BlSupportPei.c:1353`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L1353)
   creates `gUefiAcpiBoardInfoGuid` with `ACPI_BOARD_INFO`.
 
 | FADT/MCFG field | `ACPI_BOARD_INFO` field | Main consumer |
@@ -164,19 +164,19 @@ coreboot records:
 | MCFG base address and bus span | `PcieBaseAddress` / `PcieBaseSize` | PCIe ECAM access libraries |
 
 The structure is defined in
-[`AcpiBoardInfoGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h).
-The consumers are [`AcpiTimerLib.c:56`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/AcpiTimerLib/AcpiTimerLib.c#L56),
-[`ResetSystemLib.c:37`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c#L37),
-[`BasePciExpressLib/PciExpressLib.c:97`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/BasePciExpressLib/PciExpressLib.c#L97),
+[`AcpiBoardInfoGuid.h`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h).
+The consumers are [`AcpiTimerLib.c:56`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/AcpiTimerLib/AcpiTimerLib.c#L56),
+[`ResetSystemLib.c:37`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c#L37),
+[`BasePciExpressLib/PciExpressLib.c:97`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/BasePciExpressLib/PciExpressLib.c#L97),
 and
-[`BasePciLibPciExpress/PciLib.c:77`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/BasePciLibPciExpress/PciLib.c#L77).
+[`BasePciLibPciExpress/PciLib.c:77`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/BasePciLibPciExpress/PciLib.c#L77).
 
 DXE then uses the HOBs:
 
-- [`BlSupportDxe.c:249`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c#L249)
+- [`BlSupportDxe.c:249`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c#L249)
   finds `gUefiSystemTableInfoGuid` and installs the SMBIOS configuration
   table. Its graphics section also reads `gEfiGraphicsInfoHobGuid`.
-- [`AcpiPlatformDxe/AcpiPlatform.c:479`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c#L479)
+- [`AcpiPlatformDxe/AcpiPlatform.c:479`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c#L479)
   finds `gUefiSystemTableInfoGuid`, installs tables from XSDT first, falls
   back to RSDT, and installs FACS/DSDT as required. It also registers
   EndOfDxe and ExitBootServices handling.
@@ -226,15 +226,15 @@ Useful inspection points:
 - [`src/superio/aspeed/ast2400/superio.c`](../../../src/superio/aspeed/ast2400/superio.c)
 - [`payloads/external/Makefile.mk`](../../../payloads/external/Makefile.mk)
 - [`payloads/external/edk2/Makefile`](../../../payloads/external/edk2/Makefile)
-- [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
-- [`SecSerialPortLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c)
-- [`PlatformConsole.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformConsole.c)
+- [`DasharoPayloadPkg.dsc`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+- [`SecSerialPortLib.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/SecSerialPortLib/SecSerialPortLib.c)
+- [`PlatformConsole.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformConsole.c)
 - [`src/mainboard/gooxi/g4del/dsdt.asl`](../../../src/mainboard/gooxi/g4del/dsdt.asl)
 - [`src/soc/intel/xeon_sp/spr/soc_acpi.c`](../../../src/soc/intel/xeon_sp/spr/soc_acpi.c)
-- [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
-- [`BlSupportDxe.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c)
-- [`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
-- [`AcpiBoardInfoGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h)
+- [`BlSupportPei.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+- [`BlSupportDxe.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c)
+- [`AcpiPlatform.c`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
+- [`AcpiBoardInfoGuid.h`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h)
 
 ## Related pages
 

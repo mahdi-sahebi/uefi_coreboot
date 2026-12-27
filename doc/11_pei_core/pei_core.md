@@ -44,7 +44,7 @@ permanent memory via `SecTemporaryRamSupport()`.
 
 ### `SmmStorePei`
 
-Source: [`SmmStorePei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c)
+Source: [`SmmStorePei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c)
 
 - Parses the coreboot SMMSTORE record using `ParseSMMSTOREInfo()`.
 - Splits the SMMSTORE region into NVRAM variable, FTW working, and FTW spare
@@ -65,7 +65,7 @@ settings.
 
 ### `BlSupportPei`
 
-Source: [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+Source: [`BlSupportPei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
 
 This is the main coreboot-to-UEFI translation PEIM. It:
 
@@ -98,7 +98,7 @@ Representative HOB sources and consumers:
 | `gEfiCapsuleGuid` / capsule HOBs | `BlSupportPei` | Capsule update / flash-update boot mode |
 
 `BlSupportPei` obtains the coreboot table via
-[`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c),
+[`CbParseLib.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c),
 which checks the `LBIO`/`coreboot` header checksum and locates the full table
 through the `CB_TAG_FORWARD` record if needed. `ParseMemoryInfo()` also
 handles Intel FSP memory-map tables (`TBMS`/`IPCA` signatures) when present.
@@ -112,9 +112,9 @@ enough for PEI. Reserved, unusable, MMIO, firmware-device, and system-memory
 ranges could be treated alike, causing inaccurate resource HOBs and unsafe
 memory selection. Commit
 [`2404b80f57f8`](https://github.com/mahdi-sahebi/uefi_edk2/commit/2404b80f57f8620219376a0ad9f5dd88eae28b63)
-updated [`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+updated [`CbParseLib.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
 to translate coreboot memory types and presence flags explicitly. The
-corresponding [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
+corresponding [`BlSupportPei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
 logic then emits the appropriate resource and allocation HOBs for RAM, MMIO,
 firmware devices, and reserved ranges.
 
@@ -139,7 +139,7 @@ and initialized but omitted `EFI_RESOURCE_ATTRIBUTE_TESTED`; EDK2 GCD therefore
 treated it as reserved. Commit
 [`3164a9ddbbd3`](https://github.com/mahdi-sahebi/uefi_edk2/commit/3164a9ddbbd324b4e36f1b5976d2b343b3d29ae2)
 kept the header page reserved and added `TESTED` to the remaining low-memory
-resource HOB in [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c).
+resource HOB in [`BlSupportPei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c).
 
 The source fix is verified, but a post-fix board boot still requires an EFI
 `memmap -b` check and a Kali boot test.
@@ -148,7 +148,7 @@ The source fix is verified, but a post-fix board boot still requires an EFI
 
 Commit
 [`e202ffc01d`](https://github.com/mahdi-sahebi/uefi_edk2/commit/e202ffc01d8cea19a4efcb7178136605384012b2)
-made [`SmmStorePei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c)
+made [`SmmStorePei.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SmmStorePei/SmmStorePei.c)
 validate the MMIO base, block size/count, multiplication and address
 overflows, minimum variable-store size, and the GUID HOB allocation before
 publishing `gVariableFlashInfoHobGuid`. This prevents
@@ -187,13 +187,13 @@ compare PEIM ordering in `DasharoPayloadPkg.fdf`; see
 
 ## Source links
 
-- [`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf)
-- [`DxeIpl.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/DxeIplPeim/DxeIpl.inf)
-- [`FaultTolerantWritePei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Universal/FaultTolerantWritePei/FaultTolerantWritePei.inf)
-- [`SmmStorePei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SmmStorePei/SmmStorePei.inf)
-- [`BlSupportPei.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf)
-- [`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
-- [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+- [`PeiMain.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain.inf)
+- [`DxeIpl.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeIpl.inf)
+- [`FaultTolerantWritePei.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/FaultTolerantWritePei/FaultTolerantWritePei.inf)
+- [`SmmStorePei.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SmmStorePei/SmmStorePei.inf)
+- [`BlSupportPei.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.inf)
+- [`CbParseLib.c`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c)
+- [`DasharoPayloadPkg.fdf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
 
 ## Related pages
 

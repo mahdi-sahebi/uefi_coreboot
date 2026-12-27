@@ -1,7 +1,7 @@
 # DXE module inventory
 
 This inventory follows the DXE entries in the pinned
-[`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
+[`DasharoPayloadPkg.fdf`](../../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
 The DXE Core starts first; it then dispatches the `APRIORI DXE` list and all
 other DXE modules when their `DXE_DEPEX` expressions are satisfied. Textual FDF
 order is useful for understanding the image, but DEPEX/protocol availability
