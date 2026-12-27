@@ -14,6 +14,38 @@ status, see the [G4DEL guide](g4del/README.md),
 [problem ledger](g4del/problem_ledger.md). The old video reaching DXE Core does
 not prove current-image DXE completion or menu/Shell operation.
 
+## DXE target, inputs, applications, and outputs
+
+DXE (Driver Execution Environment) targets the construction of a usable UEFI
+runtime environment after PEI has prepared memory and platform HOBs. Its main
+target is not DRAM training or coreboot-table parsing; it is to turn the PEI
+handoff into UEFI Boot Services, protocols, device drivers, and a boot policy.
+
+| Area | DXE responsibility in this payload | Primary code |
+| --- | --- | --- |
+| **Input: PEI hand-off** | Receive the final HOB list and DXE hand-off data from DXE IPL. | [`DxeLoad.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeLoad.c), [`DxeHandoff.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeHandoff.c) |
+| **DXE Core target** | Build memory/GCD services, the handle database, protocol database, events, image services, and the DXE dispatcher. | [`DxeMain.inf`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain.inf), [`DxeMain.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c) |
+| **DXE driver applications** | Consume HOBs and bind platform devices: ACPI, PCI, graphics/GOP, variables, storage, USB, console, and network. | [`DasharoPayloadPkg.fdf`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf), [`BlSupportDxe.c`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c), [`AcpiPlatform.c`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c) |
+| **Output: UEFI interfaces** | Install protocols and configuration tables such as ACPI, SMBIOS, GOP, variable services, PCI, filesystem, console, and boot options. | [`DxeMain.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c), [`AcpiPlatform.c`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c) |
+| **Output: BDS hand-off** | Transfer control to generic BDS and Dasharo `PlatformBootManagerLib`, which selects Shell, the boot menu, or an OS loader. | [`BdsEntry.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c), [`PlatformBootManager.c`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c) |
+
+The execution boundary is:
+
+```text
+PEI HOB list + DXE hand-off
+  → DxeIpl / DxeLoad
+  → DxeMain() and DXE dispatcher
+  → platform DXE drivers and protocols
+  → BdsEntry() / PlatformBootManagerLib
+  → BootManagerMenuApp, Shell, or OS loader
+```
+
+DXE does not automatically execute every source file in an EDK2 package. A
+driver must be selected in the platform DSC, placed in the DXE firmware volume
+by the FDF, and satisfy its `DXE_DEPEX` expression before the dispatcher starts
+it. The detailed phase-oriented explanation is also available in
+[DXE core: driver execution and the boot manager](12_dxe_core/dxe_core.md).
+
 ## Investigation snapshot
 
 | Item | Recorded result | Evidence limit |
