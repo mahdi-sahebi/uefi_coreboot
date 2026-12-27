@@ -10,6 +10,10 @@ PCI functions, memory maps, variables, and filesystems, and for launching EFI
 programs. It is not Linux: commands such as `lsblk`, `lspci`, `dmesg`, and
 `sudo` do not exist in the Shell.
 
+For the package-level build path and runtime dispatch path, see
+[ShellPkg build](../13_edk2_packages/shellpkg_build.md) and
+[ShellPkg execution](../13_edk2_packages/shellpkg_execution.md).
+
 ## How G4DEL builds and starts it
 
 - `CONFIG_EDK2_HAVE_EFI_SHELL=y` in the G4DEL `.config` enables Shell support.
