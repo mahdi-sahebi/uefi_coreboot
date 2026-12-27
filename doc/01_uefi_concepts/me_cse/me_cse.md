@@ -34,6 +34,50 @@ This document uses "ME/CSE" to mean the firmware subsystem and "ME region"
 for the flash window in `board.fmd`. On G4DEL the region is 0x02fed000 bytes
 and begins at flash offset `0x00003000`.
 
+## Short description: what ME/CSE does
+
+ME/CSE is a separate embedded processor and firmware environment associated
+with the Intel platform controller. It starts and runs independently of the
+x86 cores. Its exact services depend on the Sapphire Rapids/C741 firmware
+package, but its responsibilities can be summarized as:
+
+- **Platform security and boot policy:** verifies or participates in the
+  platform's measured, authenticated, and recovery boot decisions.
+- **Management communication:** exposes chipset management services through
+  interfaces such as HECI when the platform enables them.
+- **Power and platform coordination:** supports chipset power-management and
+  other services that must continue outside the x86 payload's execution.
+- **Firmware storage and recovery:** owns internal partitions, manifests,
+  version data, and recovery metadata inside the ME/CSE image.
+- **Platform-specific services:** may include provisioning, telemetry,
+  protected-media, or other components named in the image's BPDT/CPD
+  partitions. A partition name alone does not prove that the service is
+  enabled on this board.
+
+ME/CSE is necessary because those management and security functions need an
+isolated execution environment and must be available before, during, or
+outside the coreboot/EDK2 payload. Coreboot supplies or preserves the matching
+firmware image and configures the host-side interface; it does not reimplement
+the closed ME/CSE algorithms.
+
+ME/CSE does **not** replace the other firmware layers:
+
+- It is not the PCH hardware; it runs on an embedded engine associated with
+  the platform.
+- It is not coreboot and does not create the coreboot table, CBMEM, or the
+  EDK2 payload handoff.
+- It is not FSP-T/M/S. FSP performs the documented CPU/platform initialization
+  calls from coreboot; ME/CSE is a separate firmware subsystem.
+- It is not ACPI. Coreboot generates ACPI tables for the OS, while ME/CSE
+  firmware occupies the `SI_ME` flash region and provides its own services.
+- It is not a UEFI application, DXE driver, filesystem, or operating system.
+
+The presence of an `SI_ME` region or a `me.bin` build input proves only that a
+region/image was supplied. It does not by itself prove that the image is the
+correct G4DEL firmware, that CSE accepted it, or that every optional service
+is active. Use the exact blob hash, descriptor map, parser output, and board
+runtime logs when making those claims.
+
 ## Region versus image
 
 `board.fmd` reserves the whole `SI_ME` window:
