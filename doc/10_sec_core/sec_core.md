@@ -97,6 +97,19 @@ establish the payload execution context and hand PEI Core the information it
 needs to start. After PEI begins, `BlSupportPei` parses coreboot records and
 publishes platform HOBs; that work is not SEC's responsibility.
 
+## SEC Core versus PEI Core responsibilities
+
+| Component | Responsibility | Evidence in this source tree |
+| --- | --- | --- |
+| **Dasharo `SecCore`** | Bootstrap the payload: consume the entry arguments, install the temporary stack, initialize constructors/FPU/IDT and early diagnostics, fill `EFI_SEC_PEI_HAND_OFF`, publish temporary-RAM support, locate `PEI_CORE`, and call it. | [`SecMain.c:77`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c#L77), [`SecStartupPhase2()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c#L219), [`SecTemporaryRamSupport()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecMain.c#L318), [`SecCore.inf`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/SecCore/SecCore.inf) |
+| **Generic `PeiCore`** | Run the PEI execution environment: consume SEC's hand-off, initialize PEI services and the HOB list, dispatch PEIMs according to firmware-volume/dependency rules, install permanent PEI memory, process PPIs, and finish the PEI-to-DXE hand-off. | [`PeiCore()`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain/PeiMain.c#L349), [`PeiDispatcher()`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain/PeiMain.c#L941), [`PeiMain.inf`](../../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Pei/PeiMain.inf) |
+| **G4DEL `BlSupportPei`** | A PEIM dispatched by PEI Core; parse coreboot records and convert them into platform resource, graphics, ACPI, SMMSTORE, TPM, and other GUID HOBs. | [`BlPeiEntryPoint()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c#L835), [`CbParseLib::FindCbTag()`](../../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c#L214) |
+
+In short: **SEC prepares the conditions for PEI Core; PEI Core runs the PEI
+framework; PEIMs such as `BlSupportPei` perform board-specific parsing and
+publish the data that DXE consumes.** SEC is not a second PEI Core, and PEI
+Core is not the board-specific coreboot-table parser.
+
 ## SEC problems addressed in DasharoPayloadPkg
 
 These are source-level fixes and diagnostics in the paired EDK2 repository;
