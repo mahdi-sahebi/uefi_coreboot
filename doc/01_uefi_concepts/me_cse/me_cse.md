@@ -255,6 +255,8 @@ For a repeatable comparison:
 
 ## Source and reference links
 
+- [PCH, ACPI, and ME/CSE comparison](../pch_acpi_me_comparison.md)
+
 - [`src/soc/intel/common/block/include/intelblocks/cse_layout.h`](../../../src/soc/intel/common/block/include/intelblocks/cse_layout.h)
 - [`src/soc/intel/common/block/cse/cse_lite.c`](../../../src/soc/intel/common/block/cse/cse_lite.c)
 - [`util/cbfstool/cse_fpt.c`](../../../util/cbfstool/cse_fpt.c)

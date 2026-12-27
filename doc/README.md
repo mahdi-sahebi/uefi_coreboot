@@ -43,7 +43,7 @@ structures.
    - [HOB Structures](01_uefi_concepts/hob/hob.md)
    - [PI Firmware Volume](01_uefi_concepts/pi/firmware_volume/pi_firmware_volume.md)
    - [PI Platform Initialization](01_uefi_concepts/pi/platform_initialization/pi_platform_initialization.md)
-   - [ACPI](01_uefi_concepts/acpi/acpi.md), [PCH](01_uefi_concepts/pch/pch.md), [ASPEED AST2600 / G4DEL integration](01_uefi_concepts/aspeed/aspeed.md), and [PCH/ACPI/HOB/ASPEED Communication](01_uefi_concepts/pch_acpi_hob_aspeed/pch_acpi_hob_aspeed.md)
+   - [ACPI](01_uefi_concepts/acpi/acpi.md), [PCH](01_uefi_concepts/pch/pch.md), [PCH/ACPI/ME comparison](01_uefi_concepts/pch_acpi_me_comparison.md), [ASPEED AST2600 / G4DEL integration](01_uefi_concepts/aspeed/aspeed.md), and [PCH/ACPI/HOB/ASPEED Communication](01_uefi_concepts/pch_acpi_hob_aspeed/pch_acpi_hob_aspeed.md)
    - [Flash Descriptor](01_uefi_concepts/flash_descriptor/flash_descriptor.md) and [board.fmd](01_uefi_concepts/board_fmd/board_fmd_and_flash_layout.md)
    - [ME/CSE](01_uefi_concepts/me_cse/me_cse.md), [SMMSTORE](01_uefi_concepts/smmstore/smmstore.md), [GPT/MBR](01_uefi_concepts/gpt_mbr/gpt_mbr.md), and [EFI System Partition](01_uefi_concepts/esp/esp.md)
 2. [Dasharo Project](02_dasharo_project/dasharo_project.md)

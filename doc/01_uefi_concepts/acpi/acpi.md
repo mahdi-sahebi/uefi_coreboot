@@ -163,6 +163,7 @@ EDK2 or the OS.
 - [HOB](../hob/hob.md)
 - [DXE core](../../12_dxe_core/dxe_core.md)
 - [PCH](../pch/pch.md)
+- [PCH, ACPI, and ME/CSE comparison](../pch_acpi_me_comparison.md)
 - [Boot splash](../../21_boot_splash/boot_splash.md)
 - [OS startup diagnosis](../../g4del_os_startup.md)
 - [Problems and fixes](../../g4del_boot_menu/bugs_and_fixes.md)

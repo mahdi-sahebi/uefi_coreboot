@@ -176,6 +176,7 @@ not necessarily included in a given build.
 ## Related pages
 
 - [ACPI](../acpi/acpi.md)
+- [PCH, ACPI, and ME/CSE comparison](../pch_acpi_me_comparison.md)
 - [PCI](../../g4del_boot_menu/pci.md)
 - [USB](../../g4del_boot_menu/usb.md)
 - [ME and CSE](../me_cse/me_cse.md)
