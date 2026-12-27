@@ -51,6 +51,64 @@ Use the phase inventories for the module-level view:
 - [DXE Core and DXE driver inventory](../12_dxe_core/drivers/README.md)
 - [PI phase order and firmware-volume layout](../01_uefi_concepts/pi/platform_initialization/pi_platform_initialization.md)
 
+## Important packages: target and application
+
+The package name tells you **who owns the code**; the DSC/FDF and module
+dependencies tell you **whether that code is in this G4DEL payload**. The
+following map is the practical way to choose a package when tracing a boot
+problem.
+
+| Package | Target | Application in the G4DEL payload |
+| --- | --- | --- |
+| **`DasharoPayloadPkg`** | The G4DEL/Dasharo platform payload | Board-specific SEC entry, coreboot-table parsing, PEI HOB production, ACPI handoff, PCH/PCI policy, graphics, SMMSTORE, diagnostics, boot menu, and platform boot manager. This is the first package to inspect for G4DEL-specific behavior. |
+| **`DasharoModulePkg`** | Reusable Dasharo policy and feature modules | Shared boot policies, VT-d/platform policy, and modules that should not be tied to one board package. It supports `DasharoPayloadPkg` rather than replacing it. |
+| **`UefiPayloadPkg`** | Generic UEFI payload integration | Provides the generic payload entry, coreboot handoff helpers, HOB/graphics/BGRT support, and glue used when EDK2 is launched by a bootloader such as coreboot. It is the generic bridge; `DasharoPayloadPkg` supplies the G4DEL policy. |
+| **`MdePkg`** | The base PI/UEFI type and interface layer | Defines protocols, GUIDs, PCD/library classes, CPU-independent types, `HobLib`, `BaseLib`, `DebugLib`, PCI interfaces, and standard headers consumed by almost every module. It normally does not provide a complete driver or platform image by itself. |
+| **`MdeModulePkg`** | Generic EDK2 firmware cores and drivers | Supplies `PeiMain`, `DxeIpl`, `DxeMain`, variable/FTW services, ACPI table support, PCI/USB/storage, console, HII, BDS helpers, and other reusable modules. The DSC/FDF selects which of these enter the PEI/DXE firmware volumes. |
+| **`UefiCpuPkg`** | x86 CPU architectural support | CPU I/O, MP, timer, interrupt, and architectural drivers used after the payload has entered the EDK2 environment. |
+| **`PcAtChipsetPkg`** | PC/AT-compatible platform devices | Legacy timer, RTC, and related PC-compatible drivers where the selected platform needs them. |
+| **`IntelFsp2Pkg` / `IntelFsp2WrapperPkg`** | Intel FSP API and wrapper integration | Defines the FSP-facing interfaces and wrapper modules. Coreboot performs the G4DEL FSP-T/M/S calls; these packages are not a replacement for coreboot’s FSP call path. |
+| **`ShellPkg`** | UEFI Shell environment | Shell application, commands, and libraries used for firmware inspection and bring-up. |
+| **`FatPkg`** | FAT filesystem access | Reads EFI applications and boot files from FAT-formatted EFI System Partitions. |
+| **`NetworkPkg`** | UEFI network stack | PXE, network protocols, and network boot drivers when networking is enabled in the DSC/FDF. |
+| **`SecurityPkg` / `CryptoPkg`** | Security protocols and cryptographic primitives | TPM, Secure Boot, hashing, signature verification, and crypto implementations selected by the build. |
+| **`FmpDevicePkg` / `SignedCapsulePkg`** | Firmware update and capsule delivery | Firmware Management Protocol and signed capsule support when capsule-update configuration is enabled. |
+| **`OvmfPkg`** | Virtual-machine platform support | QEMU/virtio helpers for virtual targets; it is not the normal G4DEL hardware package. |
+
+### About `MdePayloadPkg`
+
+`MdePayloadPkg` is not a package directory or package target in the G4DEL
+checkout described by this guide. The names commonly confused with it are:
+
+- **`MdePkg`** — base UEFI/PI interfaces and libraries;
+- **`MdeModulePkg`** — generic PEI/DXE cores and drivers; and
+- **`UefiPayloadPkg`** — generic bootloader/payload integration.
+
+For this board, use [`DasharoPayloadPkg.dsc`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.dsc)
+and [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf)
+as the image's authoritative package/build files. If another repository or
+branch contains a directory named `MdePayloadPkg`, it is a project-specific
+package and must be checked through its own `.dec`, `.dsc`, `.fdf`, and `.inf`
+files rather than assumed to be an EDK2 standard package.
+
+## How a package becomes a running module
+
+For a package component to execute, all four links must exist:
+
+1. The module has an `.inf` file describing its source, libraries, packages,
+   protocols, PPIs, and dependency expression.
+2. The platform `.dsc` includes the component and resolves its libraries and
+   PCD values.
+3. The package `.dec` or another listed package supplies the referenced GUIDs,
+   include paths, PCDs, and library classes.
+4. The `.fdf` places the module in a PEI or DXE firmware volume, or includes it
+   as a boot application. A module listed in the DSC but absent from the FDF
+   is not present in the payload image.
+
+This is why a source directory alone does not prove that a driver runs. Check
+the module's INF, the DSC component list, the FDF firmware-volume entry, and
+the PEI/DXE dependency expression together.
+
 ## Metadata file types
 
 | File | Answers | G4DEL example |
