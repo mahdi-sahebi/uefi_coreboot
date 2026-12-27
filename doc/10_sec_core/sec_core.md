@@ -117,6 +117,7 @@ Record both source revisions when diagnosing an entry failure.
 
 ## Related pages
 
+- [SEC versus PEI entry path](sec_pei_entry.md)
 - [PI firmware volume](../01_uefi_concepts/pi/firmware_volume/pi_firmware_volume.md)
 - [PEI core](../11_pei_core/pei_core.md)
 - [HOB](../01_uefi_concepts/hob/hob.md)

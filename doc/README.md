@@ -51,7 +51,7 @@ structures.
 4. [BIOS Inspection and Tools](04_bios_inspection/bios_inspection.md)
 5. [FSP-T, FSP-M, and FSP-S](05_fsp/fsp.md)
 6. [Menuconfig and Updated Dasharo→G4DEL Parameters](06_menuconfig/menuconfig.md)
-7. [SEC Core](10_sec_core/sec_core.md)
+7. [SEC Core](10_sec_core/sec_core.md) and [SEC versus PEI entry path](10_sec_core/sec_pei_entry.md)
 8. [PEI Core](11_pei_core/pei_core.md)
 9. [DXE Core](12_dxe_core/dxe_core.md)
 10. [EDK2 Packages](13_edk2_packages/edk2_packages.md)

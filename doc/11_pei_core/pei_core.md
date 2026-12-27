@@ -197,6 +197,7 @@ compare PEIM ordering in `DasharoPayloadPkg.fdf`; see
 
 ## Related pages
 
+- [SEC versus PEI entry path](../10_sec_core/sec_pei_entry.md)
 - [PI firmware volume](../01_uefi_concepts/pi/firmware_volume/pi_firmware_volume.md)
 - [SEC core](../10_sec_core/sec_core.md)
 - [HOB](../01_uefi_concepts/hob/hob.md)
