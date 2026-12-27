@@ -17,9 +17,11 @@ and [EDK2 SEC core documentation](https://github.com/tianocore/edk2/blob/master/
 
 The PEIFV starts with `SecCore.inf` in
 [`DasharoPayloadPkg.fdf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/DasharoPayloadPkg.fdf).
-The SEC entry is IA32 assembly in
+Unlike a PEIM, this SEC INF does not use a C `ENTRY_POINT` field. The firmware
+image entry symbol is `_ModuleEntryPoint` in the IA32 assembly
 [`Ia32/SecEntry.nasm`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm)
-and `Ia32/Stack.nasm`, which establish a temporary stack and call
+and `Ia32/Stack.nasm`. `_ModuleEntryPoint` disables interrupts, installs the
+temporary stack, passes the payload/FV arguments, and calls
 `SecStartup()` in
 [`SecMain.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/SecMain.c).
 
@@ -36,8 +38,8 @@ The G4DEL SEC implementation does five things before PEI:
    temporary RAM/stack ranges.
 5. Calls `FindAndReportEntryPoints()` in
    [`FindPeiCore.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/FindPeiCore.c)
-   to locate the `PEI_CORE` FFS file and transfers control to
-   `PeiCoreEntryPoint`.
+   to locate the `PEI_CORE` FFS file and transfers control to the `PeiCore()`
+   entry declared by [`PeiMain.inf`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdeModulePkg/Core/Pei/PeiMain.inf).
 
 The source includes verification checks for the temporary stack size and
 returns from PEI via `ASSERT`; a PEI return to SEC is fatal.

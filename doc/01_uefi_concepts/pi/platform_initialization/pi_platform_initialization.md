@@ -118,7 +118,9 @@ are explained in [PI firmware volume](../../pi/firmware_volume/pi_firmware_volum
 
 ## 3. SEC: first payload code
 
-The PEIFV starts with `SecCore.inf`. Its assembly entry is
+The PEIFV starts with `SecCore.inf`. Because SEC has no ordinary C
+`ENTRY_POINT` field, the image entry symbol is `_ModuleEntryPoint` in its
+assembly source:
 [`SecCore/Ia32/SecEntry.nasm`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/SecCore/Ia32/SecEntry.nasm):
 
 | Assembly step | Line | What it does |

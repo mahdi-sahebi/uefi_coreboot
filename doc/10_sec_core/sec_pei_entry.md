@@ -94,9 +94,10 @@ statement “`SecMain.c` is the EDK2 base.”
 
 ### 1. The SEC module is described by `SecCore.inf`
 
-`SecCore.inf` identifies the SEC module, its entry-point implementation, its
-assembly sources, and its library classes. The C function is reached through
-the assembly entry path; the INF does not make a C file into a raw reset
+`SecCore.inf` identifies the SEC module, its assembly sources, and its library
+classes. It has no ordinary C `ENTRY_POINT` field: the generated SEC image
+starts at `_ModuleEntryPoint` in `Ia32/SecEntry.nasm`, and that assembly calls
+`SecStartup()` in `SecMain.c`. The INF does not make a C file into a raw reset
 vector.
 
 ### 2. The FDF puts SEC first in the PEI firmware volume
