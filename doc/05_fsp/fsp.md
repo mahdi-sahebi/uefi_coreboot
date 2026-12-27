@@ -577,6 +577,35 @@ nonzero status can be reported through the `[GX-FSP] FspSiliconInit raw
 return` diagnostic; that diagnostic is a source-defined checkpoint, not proof
 of a completed DXE handoff.
 
+### What FSP-S does that FSP-T and FSP-M do not
+
+FSP-S is the **post-memory silicon initialization** service. It runs after
+temporary RAM and DRAM are available and programs the platform devices that
+depend on that memory-backed execution environment. Its `FSPS_UPD` describes
+policy for the already-selected board, including PCIe/IIO and PCH resources,
+GPIO and interrupt routing, power-management settings, debug/serial options,
+and other Sapphire Rapids silicon features. The exact fields vary by the FSP
+package revision; the matching `FspsUpd.h` is the authority for this image.
+
+| Component | What it owns | What it does **not** do |
+| --- | --- | --- |
+| **FSP-T / `TempRamInit`** | Brings up temporary cache-as-RAM and returns its usable range to bootblock | Does not train permanent DRAM, enumerate the chipset, or configure the final PCIe/IIO policy |
+| **FSP-M / `FspMemoryInit`** | Detects, trains, and initializes DRAM; returns memory/resource HOBs and related memory-init status | Does not perform the complete post-memory chipset/device setup or create the coreboot-to-EDK2 payload handoff |
+| **FSP-S / `FspSiliconInit`** | Initializes post-memory SoC/chipset silicon: PCH, PCIe/IIO, GPIO, interrupts, power management, and related platform hardware; may return NVS/HOB data | Does not create UEFI protocols, run DXE/BDS, load an OS, or replace coreboot's device enumeration, ACPI generation, CBMEM/coreboot-table construction, or payload jump |
+
+The distinction is therefore based on **resource lifetime and ownership**:
+FSP-T makes a stack possible, FSP-M makes permanent memory possible, and
+FSP-S makes the memory-backed platform devices usable. FSP-S is not a second
+memory-training call, and it is not an EDK2 phase. After it returns, coreboot
+still performs its own ramstage work and publishes the records that EDK2 PEI
+will later translate into HOBs.
+
+FSP-S may also expose `FspMultiPhaseSiInit`. That optional entry point is
+additional silicon work requested after the main `FspSiliconInit` call; it is
+not the same as FSP-M and it is used only when both the FSP header and the
+coreboot configuration enable it. A header field or a source-level call path
+alone does not prove that the G4DEL image executed a multiphase call.
+
 ## FSP-T/M/S call graph
 
 ```mermaid

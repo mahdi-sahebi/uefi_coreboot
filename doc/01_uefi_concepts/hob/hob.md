@@ -39,6 +39,85 @@ A missing, short, or incorrectly attributed HOB can therefore look like a
 later DXE or OS failure. Check the producer's HOB attributes and ranges before
 changing a DXE consumer.
 
+## What data a HOB carries and where it is used
+
+A HOB carries **handoff metadata**, not a general-purpose message stream. Its
+generic header identifies the HOB type and byte length; the body then carries
+one of the PI-defined payloads below. A GUID-extension HOB adds a GUID so a
+platform-specific structure can be found without hard-coding its position in
+the list.
+
+| HOB data | Example contents | First consumer on G4DEL | Later use |
+| --- | --- | --- | --- |
+| Handoff/PHIT | Boot mode, bottom/top of usable memory, free memory range, end of HOB list | `DxeIpl` and `DxeMain` | DXE establishes its memory services and validates the list bounds |
+| Resource descriptor | System RAM, reserved RAM, MMIO, firmware-device ranges, resource attributes such as `PRESENT`, `INITIALIZED`, and `TESTED` | DXE core GCD builder | DXE allocations and the EFI memory map presented to the OS |
+| Memory allocation | Address, length, memory type, and owner GUID for payload or firmware allocations | DXE core | Prevents allocations from overlapping the payload FD, PEI memory, or other reserved ranges |
+| Firmware-volume HOB | Firmware-volume base and length | PEI/DXE firmware-volume discovery | Dispatches PEIM/DXE modules from the payload firmware volumes |
+| Graphics GUID HOB | Framebuffer base/size, resolution, stride, and pixel format | `GraphicsOutputDxe`/GOP | Console output, splash rendering, and the UEFI display protocol |
+| ACPI/system-table GUID HOB | ACPI and SMBIOS table addresses plus board PM/reset/ECAM data | ACPI, timer, reset, and PCI platform drivers | Installs ACPI tables and supplies OS-visible platform descriptions |
+| Variable/SMMSTORE GUID HOB | Flash base, block geometry, variable/FTW ranges, communication buffer, and command port | SMMSTORE, variable, and FTW PEI/DXE drivers | UEFI variable reads/writes and recovery across reboot |
+| Performance/timestamp GUID HOB | Coreboot/SEC timestamp records | Firmware performance consumers | Boot-time diagnostics and performance reporting |
+
+HOBs are normally consumed during the same boot. DXE may turn their contents
+into protocols, configuration tables, GCD descriptors, or installed ACPI
+tables; the original HOB list is not a persistent store and is not an OS
+interface by itself. In this flow, `BlSupportPei` is the producer of the
+G4DEL platform GUID HOBs, `DxeMain` and platform DXE drivers are the consumers,
+and `ExitBootServices` ends the firmware phase that owns those transient
+structures.
+
+## Coreboot table members versus HOB members
+
+The two terms refer to different binary formats and different owners. A
+**coreboot table member** is a tagged record written by coreboot. Every record
+starts with the common member pair shown by
+[`struct lb_record`](../../../src/commonlib/include/commonlib/coreboot_tables.h):
+
+```c
+struct lb_record {
+        uint32_t tag;  /* LB_TAG_MEMORY, LB_TAG_FRAMEBUFFER, ... */
+        uint32_t size; /* bytes in this record, including the common header */
+};
+```
+
+The `tag` tells `CbParseLib` which record structure follows, and `size` lets a
+newer producer be skipped safely by an older parser. For example,
+`struct lb_memory` contains an array of `lb_memory_range` entries, while
+`struct lb_cbmem_entry` contains a CBMEM address, entry size, and CBMEM ID.
+Other members carry framebuffer geometry, ACPI RSDP pointers, serial settings,
+timestamps, SMMSTORE geometry, or references to CBMEM objects. These records
+are coreboot's producer-side ABI; they are not HOBs and they are not UEFI
+protocols.
+
+A **HOB member** is an entry in the PI HOB list. Its common member is the
+`EFI_HOB_GENERIC_HEADER` (`HobType`, `HobLength`, and `Reserved`), followed by
+the body for a handoff, resource descriptor, memory allocation, firmware
+volume, CPU, or GUID-extension HOB. A GUID HOB's body contains the GUID and the
+platform structure identified by that GUID. HOBs are owned by PEI/DXE and are
+consumed through PI helpers such as `GetFirstGuidHob()` and the DXE GCD and
+firmware-volume services.
+
+The conversion is selective rather than a byte-for-byte copy:
+
+```text
+coreboot table member + CBMEM object
+        │  CbParseLib validates tag/size and finds the record
+        ▼
+BlSupportPei policy converts fields and chooses PI attributes
+        ▼
+HOB member in the PEI HOB list
+        │
+        ├─ resource/allocation HOB → DXE GCD and EFI memory map
+        ├─ graphics GUID HOB → GOP/console
+        ├─ ACPI/system GUID HOB → ACPI and platform drivers
+        └─ SMMSTORE/variable GUID HOB → variable and FTW drivers
+```
+
+For that reason, a valid coreboot-table member does not prove that its
+corresponding HOB exists or has the right attributes. Debug both sides: first
+check the coreboot record's tag, size, pointer, and source values; then check
+the produced HOB type, GUID, length, address range, and resource attributes.
+
 ## From coreboot tables to EDK2 HOBs
 
 The bridge is the coreboot table parser plus the payload's PEI support:
