@@ -14,6 +14,23 @@ common Intel PCH/sleep-state support.
 Specification: [ACPI Specification 6.5](https://uefi.org/specs/ACPI/6.5/)
 and [UEFI PI 1.8 ACPI table conventions](https://uefi.org/specs/PI/1.8A/V5_Table_Definitions.html).
 
+## Short description
+
+ACPI is the firmware-to-OS description of the machine. It tells the OS which
+CPUs, buses, interrupts, timers, power states, reset controls, and devices
+exist and how to operate them. On G4DEL, coreboot emits the tables and the
+EDK2 payload installs them through the EFI system table; the OS then reads the
+RSDP/XSDT and evaluates the DSDT/SSDT AML. ACPI is a description and control
+interface, not the code that initializes DRAM or enumerates every device.
+
+The main code path is [`dsdt.asl`](../../../src/mainboard/gooxi/g4del/dsdt.asl)
+→ [`acpi/platform.asl`](../../../src/mainboard/gooxi/g4del/acpi/platform.asl)
+plus the SPR/PCH includes → generated AML/tables → EDK2
+[`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c).
+Use the [ACPI 6.5 specification](https://uefi.org/specs/ACPI/6.5/) for table,
+namespace, sleep-state, and AML semantics; use the source links below for the
+G4DEL-specific implementation.
+
 ## Coreboot side
 
 The board enters ACPI through

@@ -22,6 +22,27 @@ Source map:
   — CPU IIO/PCIe stack routing table; currently the Archer City dual-socket
   table pending verified G4DEL routing.
 
+## Short description
+
+The Intel Platform Controller Hub (PCH) is the board's southbridge-style I/O
+controller. It supplies the low-speed and platform-management functions that
+the CPU does not provide directly: LPC/eSPI, SPI flash, SMBus, SATA, USB,
+PCH-rooted PCIe ports, PMC/power management, GbE, and thermal/audio devices.
+The Sapphire Rapids CPU's IIO root ports are a separate PCIe fabric, so a
+device on a CPU IIO port and a device on a PCH root port can have different
+lane routing, reset, power, and ACPI paths.
+
+In this tree, coreboot describes the PCH in
+[`chipset.cb`](../../../src/soc/intel/xeon_sp/spr/chipset.cb), applies G4DEL
+overrides in [`devicetree.cb`](../../../src/mainboard/gooxi/g4del/devicetree.cb),
+and opens the early LPC/eSPI and UART windows in
+[`bootblock.c`](../../../src/mainboard/gooxi/g4del/bootblock.c). Later PCI and
+ACPI code exposes the initialized functions to EDK2 and the OS. The official
+Intel [Sapphire Rapids register data sheet](https://cdrdv2-public.intel.com/814094/814094__SPR_Data_Sheet_Vol_2_Registers_Rev_001.pdf)
+is the hardware-register reference; the [coreboot PNP/LPC guide](https://doc.coreboot.org/superio/common/pnp.html)
+provides the relevant LPC/Super I/O model. Board-specific routing remains
+source- and schematic-dependent.
+
 ## PCI topology in the board source
 
 The SoC chipset definition lists the PCH functions at bus 0:
