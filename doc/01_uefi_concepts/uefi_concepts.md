@@ -159,10 +159,11 @@ every phase in the same way.
   execution environment and hands control onward. In this project the reset
   and early x86 environment are coreboot's bootblock/romstage, not a separate
   EDK2 SEC binary.
-- **PEI (Pre-EFI Initialization)**: discovers and initializes permanent memory
-  and produces a Hand-Off Block (HOB) list for the next phase. On G4DEL,
-  coreboot's romstage and FSP-M perform this role for DRAM, and the payload
-  entry converts coreboot table data into the HOBs EDK2 consumes.
+- **PEI (Pre-EFI Initialization)**: normally discovers permanent memory and
+  produces a Hand-Off Block (HOB) list for the next phase. On G4DEL, coreboot's
+  romstage and FSP-M have already initialized DRAM; G4DEL PEI establishes the
+  EDK2 memory view, reserves its PEI ranges, and converts coreboot data into
+  the HOBs EDK2 consumes.
 - **DXE (Driver Execution Environment)**: has permanent memory, dispatches
   drivers, installs protocols, and provides UEFI boot and runtime services.
   This is the first full EDK2 execution environment in the payload. Its entry
@@ -178,6 +179,57 @@ from an EDK2 payload entry that already runs in RAM; do not expect the full
 EDK2 SEC/PEI firmware-volume boot path before DXE. The conversion of coreboot
 data into HOBs is in the payload entry and `BlParseLib`/`CbParseLib` sources
 referenced below.
+
+## Why PEI and DXE appear to establish memory and ACPI again
+
+They are consuming and republishing handoff data, not repeating coreboot's
+hardware initialization:
+
+| Layer | What actually happens on G4DEL | What it does not repeat |
+| --- | --- | --- |
+| Coreboot romstage + FSP-M | Trains DRAM, determines the physical memory map, and makes RAM usable | — this is the hardware memory initialization |
+| Coreboot ramstage | Reserves CBMEM, enumerates devices, generates ACPI/SMBIOS tables, and publishes pointers in the coreboot table | — it creates the ACPI table bytes |
+| EDK2 SEC/PEI payload entry | Reads the coreboot table and CBMEM, allocates the HOB list, creates resource/allocation HOBs, and calls `PeiServicesInstallPeiMemory()` for EDK2's allocator | It does not retrain DRAM or regenerate the ACPI AML |
+| EDK2 DXE | Converts resource HOBs into the GCD/UEFI memory model, dispatches drivers, and installs the existing ACPI tables through `AcpiPlatformDxe` | It does not create a second independent ACPI design or initialize DRAM again |
+
+### Memory has two meanings
+
+- **Physical memory initialization:** FSP-M and coreboot configure the memory
+  controller, train the DIMMs, and produce the usable/reserved ranges. This
+  work must happen before the payload can run.
+- **Firmware memory model:** PEI describes those already-working ranges with
+  HOBs and selects a PEI allocation area. DXE turns the HOB attributes into
+  GCD descriptors and later the EFI memory map. These structures are needed
+  because EDK2 APIs cannot consume coreboot's `LB_TAG_MEMORY` records directly.
+
+### ACPI has three representations
+
+- **Generated table bytes:** coreboot builds DSDT/SSDT/FADT/MADT/MCFG and
+  related tables from the board and PCH state.
+- **Handoff pointer:** the coreboot table carries the RSDP/table address and
+  size. PEI copies that information into `gUefiSystemTableInfoGuid` and the
+  board PM/reset/ECAM values into `gUefiAcpiBoardInfoGuid`.
+- **Installed OS interface:** DXE's `AcpiPlatformDxe` publishes the existing
+  table set through the ACPI table protocol and EFI system table. The OS then
+  reads the installed RSDP/XSDT; DXE is installing and exposing the tables,
+  not regenerating the board's ACPI AML.
+
+The handoff is therefore a format conversion and ownership change:
+
+```text
+coreboot/FSP hardware state
+  → coreboot table + CBMEM + ACPI table bytes
+  → PEI HOBs and PEI memory services
+  → DXE GCD + ACPI table protocol + UEFI services
+  → OS memory map and ACPI namespace
+```
+
+The G4DEL implementation is in EDK2 [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c),
+[`CbParseLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/CbParseLib/CbParseLib.c),
+and [`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c).
+Coreboot's producer side is [`memory_init.c`](../../src/drivers/intel/fsp2_0/memory_init.c),
+[`soc_acpi.c`](../../src/soc/intel/xeon_sp/spr/soc_acpi.c), and the
+[`coreboot_table.c`](../../src/lib/coreboot_table.c) handoff builder.
 
 ## HOBs, coreboot tables, and CBMEM are three different carriers
 
