@@ -45,6 +45,37 @@ the OS then reads the RSDP/XSDT and evaluates the DSDT/SSDT AML. ACPI describes
 and controls the platform after firmware initialization; it does not train
 DRAM, replace the PCH, or run the ME/CSE firmware.
 
+## Is ACPI responsible for reset and shutdown?
+
+**ACPI defines the interface and the register values; it is not the complete
+reset or shutdown implementation.** The actual write is performed by firmware
+or the operating system through the hardware registers that ACPI describes.
+
+| Operation | What ACPI supplies | Code that performs or prepares it on G4DEL |
+| --- | --- | --- |
+| Warm/system reset | FADT `ResetReg` address, access width, and `ResetValue` | EDK2 [`ResetSystemLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c) writes the described reset register; coreboot builds the FADT in [`soc_acpi.c`](../../../src/soc/intel/xeon_sp/spr/soc_acpi.c) |
+| Soft shutdown / S5 | FADT PM1 control block and the `_S5` sleep type encoded by the ACPI namespace | EDK2 `ResetSystemLib` writes `SLP_TYP_S5` and `SLP_EN` to PM1 control; the OS uses the same ACPI PM1 interface for a normal shutdown |
+| Sleep and wake | `_Sx`/`_S5` definitions, `_PTS`, `_WAK`, wake sources such as `_PRW`, and PM event/GPE registers | The OS evaluates the AML methods; board AML is in [`platform.asl`](../../../src/mainboard/gooxi/g4del/acpi/platform.asl), while PCH PM registers are initialized by coreboot |
+| Coreboot global reset | No ACPI table is required for this early/platform reset path | Coreboot uses [`spr/reset.c`](../../../src/soc/intel/xeon_sp/spr/reset.c) and its CSE/PMC reset helpers; this is separate from an OS ACPI reset request |
+
+The data path is:
+
+```text
+coreboot soc_acpi.c
+  → FADT fields + ACPI tables + coreboot ACPI record
+  → BlSupportPei gUefiAcpiBoardInfoGuid HOB
+  → EDK2 ResetSystemLib / AcpiTimerLib
+  → reset register or PM1 control write
+  → PCH hardware performs reset, S5, or wake transition
+```
+
+For reset, `ResetSystemLib` uses the FADT reset register when the table marks
+one as valid. For shutdown, it uses the PM1 control base and the ACPI S5 sleep
+type. The PCH performs the electrical transition after the register write;
+ACPI does not itself toggle power rails. If reset or shutdown fails, inspect
+the generated FADT values, the `gUefiAcpiBoardInfoGuid` HOB, and the EDK2
+library's selected path before changing AML.
+
 The main code path is [`dsdt.asl`](../../../src/mainboard/gooxi/g4del/dsdt.asl)
 → [`acpi/platform.asl`](../../../src/mainboard/gooxi/g4del/acpi/platform.asl)
 plus the SPR/PCH includes → generated AML/tables → EDK2
@@ -173,11 +204,16 @@ EDK2 or the OS.
 ## Source links
 
 - [ACPI 6.5 specification](https://uefi.org/specs/ACPI/6.5/)
+- [UEFI 2.10 Runtime Services `ResetSystem()`](https://uefi.org/specs/UEFI/2.10/08_Services_Runtime_Services.html#reset-system)
+- [`acpi_create_fadt()`](../../../src/acpi/acpi.c) and [`acpi_fadt_t`](../../../src/include/acpi/acpi.h)
 - [`dsdt.asl`](../../../src/mainboard/gooxi/g4del/dsdt.asl)
 - [`platform.asl`](../../../src/mainboard/gooxi/g4del/acpi/platform.asl)
+- [`soc_acpi.c`](../../../src/soc/intel/xeon_sp/spr/soc_acpi.c) — G4DEL SPR FADT/PM timer fields
+- [`spr/reset.c`](../../../src/soc/intel/xeon_sp/spr/reset.c) — coreboot global reset path
 - [`AcpiPlatform.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c)
 - [`AcpiBoardInfoGuid.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Include/Guid/AcpiBoardInfoGuid.h)
 - [`ResetSystemLib.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/Library/ResetSystemLib/ResetSystemLib.c)
+- [`UefiRuntimeLib.h`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/MdePkg/Include/Library/UefiRuntimeLib.h) — EDK2 wrapper for the UEFI `ResetSystem()` runtime service
 - [`BlSupportPei.c`](https://github.com/mahdi-sahebi/uefi_edk2/blob/88fb535c9b771ddcd826fba5d788a4d14b1be707/DasharoPayloadPkg/BlSupportPei/BlSupportPei.c)
 
 ## Related pages
