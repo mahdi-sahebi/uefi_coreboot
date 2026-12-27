@@ -16,12 +16,34 @@ and [UEFI PI 1.8 ACPI table conventions](https://uefi.org/specs/PI/1.8A/V5_Table
 
 ## Short description
 
-ACPI is the firmware-to-OS description of the machine. It tells the OS which
-CPUs, buses, interrupts, timers, power states, reset controls, and devices
-exist and how to operate them. On G4DEL, coreboot emits the tables and the
-EDK2 payload installs them through the EFI system table; the OS then reads the
-RSDP/XSDT and evaluates the DSDT/SSDT AML. ACPI is a description and control
-interface, not the code that initializes DRAM or enumerates every device.
+ACPI is the firmware-to-OS description of the machine. It tells the OS what
+hardware exists, where it is, and which standard operations are available.
+The items below have different jobs; they are not all power features:
+
+- **Devices and buses:** describe CPUs, PCIe roots, USB, SATA, serial devices,
+  and their addresses so the OS can match drivers to hardware.
+- **Interrupts:** describe how a device signals the CPU, including interrupt
+  controllers and routing. This lets the OS deliver a USB, storage, or network
+  interrupt to the correct CPU handler.
+- **Timers:** identify the PM timer and other clock sources. The OS uses them
+  for timekeeping, scheduling, and timeout measurement; a timer is not a power
+  state.
+- **Memory mapped configuration:** the MCFG table gives PCIe ECAM base and
+  size so software can access PCI configuration registers.
+- **Power states:** describe sleep and wake behavior such as S0 working state,
+  S3 suspend-to-RAM where supported, and S5 soft off. These are the ACPI
+  features specifically concerned with power management.
+- **Reset and shutdown:** the FADT supplies the reset register/value and PM1
+  control information used to reset or power off the machine.
+- **AML control methods:** DSDT/SSDT bytecode implements methods such as `_PTS`,
+  `_WAK`, `_PRW`, and device `_STA`/`_CRS` descriptions. The OS evaluates these
+  methods when it needs a device or sleep/wake operation.
+
+On G4DEL, coreboot generates these tables and publishes their addresses in the
+coreboot handoff. The EDK2 payload installs them through the EFI system table;
+the OS then reads the RSDP/XSDT and evaluates the DSDT/SSDT AML. ACPI describes
+and controls the platform after firmware initialization; it does not train
+DRAM, replace the PCH, or run the ME/CSE firmware.
 
 The main code path is [`dsdt.asl`](../../../src/mainboard/gooxi/g4del/dsdt.asl)
 → [`acpi/platform.asl`](../../../src/mainboard/gooxi/g4del/acpi/platform.asl)
