@@ -1,5 +1,9 @@
 # G4DEL Shell gate and OS boot trace — 2026-11-23
 
+![Visual table of contents for G4DEL Shell gate and OS boot trace — 2026-11-23](images/cards/g4del_shell_gate_and_boot_trace_2026-11-23.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 ## Capture evidence
 
 Reviewed the SOL captures and VGA screenshot in
@@ -62,9 +66,9 @@ trace will reveal whether that later prompt is reached.
   [UEFI Specification 2.10, Boot Manager](https://uefi.org/specs/UEFI/2.10/03_Boot_Manager.html).
 - The TianoCore EDK2 boot manager iterates active boot options and records
   their attempt status:
-  [BdsEntry.c](https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Universal/BdsDxe/BdsEntry.c)
+  [BdsEntry.c](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c)
   and
-  [UefiBootManagerLib.h](https://github.com/tianocore/edk2/blob/master/MdeModulePkg/Include/Library/UefiBootManagerLib.h).
+  [UefiBootManagerLib.h](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Include/Library/UefiBootManagerLib.h).
 
 ## Verification status
 
@@ -325,3 +329,7 @@ Core contains the GOP handoff and serial-only diagnostic markers. The packaged
 2026-11-25 12:12:58 +04 (Asia/Muscat). This is build/package verification only;
 the ROM has not yet been flashed or validated on the server, so neither the
 framebuffer hypothesis nor OS boot completion is confirmed.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

@@ -1,5 +1,18 @@
 # G4DEL SOL and VGA capture findings — 2026-11-23
 
+![Visual table of contents for G4DEL SOL and VGA capture findings — 2026-11-23](images/cards/g4del_sol_capture_2026-11-23.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
+## Artifact matrix
+
+| Artifact | Finding | Boundary |
+| --- | --- | --- |
+| SOL archives | Archive 3 reaches DXE entry/checkpoint 16, then repeats `[GX-VGA] row=...` and ends before BDS. | Does not form a continuous trace with the later screenshots. |
+| VGA screenshots/recording | Show [preboot dashboard](g4del_latest_capture_2026-11-22.md), USB inventory, interactive Shell, and a clipped `BOOTX64.EFI` attempt. | Do not prove a completed image load, GRUB, or OS handoff. |
+| Source change | Removes VGA-row echoes from serial; keeps [structured checkpoints](g4del_shell_gate_and_boot_trace_2026-11-23.md). | Logging-only change; board serial chronology remains unverified. |
+| Build check | Clean integrated build and payload string check passed. | Packaging/static verification only, not a board result. |
+
 ## Evidence reviewed
 
 The capture set in `/home/uefi/workspace/logs/1405-09-02/3/` contains two SOL
@@ -63,3 +76,7 @@ Filesystem modification time: `2026-11-23 23:07:12 +04` (Asia/Muscat).
 This verifies packaging and strings, not board serial behavior. A same-boot
 hardware capture is still needed to verify the complete SOL chronology. No OS
 boot success or root cause is claimed from the present mismatched artifacts.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

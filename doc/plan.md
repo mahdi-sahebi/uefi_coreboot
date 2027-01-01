@@ -1,11 +1,128 @@
 # Gooxixe G4DEL / Xeon Sapphire Rapids bring-up plan
 
+![Visual table of contents for Gooxixe G4DEL / Xeon Sapphire Rapids bring-up plan](images/cards/plan.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 This is an earlier planning record. Current implementation status, image
 verification, USB/splash diagnostics and the next hardware test are maintained
 in the [G4DEL guide](g4del/README.md), the
 [problem ledger](g4del/problem_ledger.md), and the
 [engineering timeline](g4del/project_history.md). This plan is retained as a
 historical design record, not a list of remaining implementation tasks.
+
+## Plan at a glance
+
+| Phase | Objective | Progress | Historical status |
+| --- | --- | ---: | --- |
+| 0 | Establish source, toolchain, baseline image, and hashes. | 4/5 (80%) | Source/build records retained; cold/warm baseline capture still open. |
+| 1 | Verify SOL/UART and VGA paths on the board. | 2/5 (40%) | Source routing is configured; physical path and display transition need hardware. |
+| 2 | Configure error-level coreboot/EDK2 debug image. | 4/5 (80%) | Build configuration and payload contents are recorded; menu/Shell runtime is unverified. |
+| 3 | Add checkpoint instrumentation and debug delays. | 3/5 (60%) | Source coverage and policy are recorded; dual-output and timing need a board trace. |
+| 4 | Build and inspect the integrated image. | 3/4 (75%) | Build, CBFS/FMAP, and hashes are recorded; programmer/readback identity is pending. |
+| 5 | Run the hardware test procedure. | 0/6 (0%) | Requires physical board access and a verified flashed image. |
+| Acceptance and cleanup | Meet runtime acceptance and remove temporary diagnostics. | 2/4 (50%) | Source/build gates pass; runtime and post-diagnosis cleanup remain open. |
+| Documentation delivery | Publish PNG visuals, update pages and README indexes, and validate the documentation tree. | 4/4 (100%) | Complete for this documentation branch; no runtime claim. |
+
+Overall evidence-based progress: **22/38 tasks (58%)**. Checked items are
+backed by a named source, build, layout, hash, or documentation-validation
+record. Unchecked items require a physical board/QEMU trace, a verified flash
+readback, or cleanup after the failing operation is identified.
+
+## Progress tracker
+
+Legend: `[x]` means the task has a named source/build/documentation result in
+this repository; it is not a hardware claim. `[ ]` means the task still needs
+board evidence or post-diagnosis cleanup.
+
+**Phase 0 — build baseline (4/5)**
+
+- [x] Record coreboot/EDK2 branches, commits, defconfig, and build hashes.
+- [x] Confirm the G4DEL target uses the SPC741D8 lineage, Sapphire Rapids FSP,
+  two-socket/32-DIMM maxima, and a 64 MiB ROM.
+- [x] Record the inspected EDK2 `feature/boot-menu` checkout and resolved
+  source revision.
+- [x] Build the payload and coreboot, then check CBFS, FMAP, image size, and
+  artifact hashes.
+- [ ] Capture an untouched baseline cold boot and warm reboot tied to a
+  verified image.
+
+**Phase 1 — hardware paths (2/5)**
+
+- [x] Source-configure AST2600 Super I/O at `0x2e/0x2f`, COM1/COM2 decode, and
+  SUART1 at `0x2f8`.
+- [ ] Verify the physical CPU/PCH -> AST2600 -> BMC SOL route.
+- [ ] Verify baud rate, data format, flow control, and UART1 versus UART2 on
+  the board.
+- [x] Source-configure VGA checkpoint fallback and linear-framebuffer export.
+- [ ] Locate the VGA text-to-GOP/framebuffer transition on hardware.
+
+**Phase 2 — debug image configuration (4/5)**
+
+- [x] Enable coreboot serial console at 115200 and the `BIOS_ERR` threshold.
+- [x] Enable EDK2 error-level serial, dual-UART debug, serial redirection, and
+  SOL strings.
+- [x] Enable the boot manager/menu, menu keys, 10-second timeout, and UEFI
+  Shell in the payload configuration.
+- [x] Build the payload and confirm Shell, serial, and menu components in the
+  generated firmware volumes.
+- [ ] Confirm menu rendering and Shell launch on hardware.
+
+**Phase 3 — checkpoint instrumentation (3/5)**
+
+- [x] Add searchable `[GX-*]` checkpoint families from payload load through
+  EDK2 SEC/PEI/DXE/BDS, console/GOP, menu, and Shell.
+- [x] Add error-level serial and VGA diagnostics with framebuffer-safe
+  handling.
+- [x] Document the debug-only delay/gating policy and the requirement to remove
+  temporary diagnostics after diagnosis.
+- [ ] Verify every required checkpoint appears on both serial and VGA while
+  VGA is available.
+- [ ] Verify calibrated 500 ms delays, VGA bounds checks, and formatted-string
+  safety on hardware.
+
+**Phase 4 — build and inspect (3/4)**
+
+- [x] Regenerate configuration from the intended baseline and verify effective
+  symbols.
+- [x] Build the EDK2 payload separately and inspect the generated firmware
+  volumes.
+- [x] Build coreboot with the payload, inspect CBFS/FMAP, and record hashes.
+- [ ] Independently verify the programmer/device and record a full-chip
+  readback of the flashed image.
+
+**Phase 5 — hardware test (0/6)**
+
+- [ ] Cold boot with no keyboard input.
+- [ ] Cold boot with the EDK2 boot-menu escape key held.
+- [ ] Warm reboot.
+- [ ] Boot with the known-good DIMM population.
+- [ ] Boot with optional PCIe devices removed, then add them back one at a
+  time.
+- [ ] Reach the menu, launch the UEFI Shell, and verify memory, PCI,
+  filesystem, and console visibility.
+
+**Acceptance and cleanup (2/4)**
+
+- [x] Source/build acceptance: intended base, unmodified `DasharoPayloadPkg`,
+  and recorded hashes.
+- [x] Source/build acceptance: error-level diagnostics and checkpoint code are
+  present.
+- [ ] Runtime acceptance: serial/VGA checkpoints and menu/Shell operation are
+  demonstrated on hardware.
+- [ ] Cleanup acceptance: temporary delays/raw UART tests are removed and the
+  normal image is compared with the saved baseline.
+
+**Documentation delivery (4/4)**
+
+- [x] Generate PNG diagrams, the documentation map, and one visual summary card
+  for every `doc/**/*.md` page.
+- [x] Update every documentation page and README index with PNGs, tables,
+  source links, navigation, and change logs.
+- [x] Present the ordered `dasharo`-to-current change hierarchy and
+  one-sentence section descriptions in the root README.
+- [x] Validate Markdown links and anchors, table structure, PNG coverage, and
+  `git diff --check`.
 
 ## Purpose
 
@@ -21,13 +138,14 @@ remains out of scope and must not be modified.
 
 - Coreboot error-only serial policy and board-specific log-level override:
   implemented.
-- G4DEL SOL selection on AST SUART2/`0x2f8`: implemented based on the
-  existing board comments; verify on hardware before flashing.
-- Coreboot payload VGA checkpoints with 500 ms delays: implemented.
-- EDK2 PEI/DXE IPL and DXE Core/BDS checkpoints with 500 ms delays:
-  implemented in the active EDK2 source tree.
-- EDK2 debug/shell/menu configuration: enabled in the active build config.
-- Full EDK2 payload build and hardware validation: pending.
+- G4DEL SOL selection on AST SUART1/`0x2f8`: implemented in source based on
+  the board configuration; physical routing still needs hardware verification.
+- Coreboot payload VGA checkpoints: implemented in source.
+- EDK2 PEI/DXE IPL and DXE Core/BDS checkpoints: implemented in the active
+  EDK2 source tree.
+- EDK2 debug/Shell/menu configuration: enabled in the active build config.
+- Full EDK2 payload build and static inspection: complete.
+- Hardware validation of the built image: pending.
 
 ## Scope and invariants
 
@@ -277,3 +395,7 @@ then remove or disable the 500 ms delays and temporary raw UART tests. Keep
 the useful error handling and a minimal optional checkpoint mode in a separate
 debug configuration. Rebuild and compare the normal image against the saved
 baseline before considering the work complete.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

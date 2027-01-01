@@ -1,5 +1,9 @@
 # G4DEL Kali boot trace record
 
+![Visual table of contents for G4DEL Kali boot trace record](images/cards/g4del_kali_boot_trace.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 **Updated:** 2026-11-26
 **Purpose:** Preserve the investigation history and provide a repeatable next
 boot capture for the Kali startup failure reported on the Gooxi G4DEL server.
@@ -460,14 +464,14 @@ Upstream references clarify this boundary and the next capture:
 - The [Linux EFI stub documentation](https://docs.kernel.org/admin-guide/efi-stub.html)
   describes Linux kernels booted as EFI applications and how the EFI stub
   receives command-line options and initrd information.
-- The [EDK2 OVMF runtime configuration notes](https://github.com/tianocore/edk2/blob/master/OvmfPkg/RUNTIME_CONFIG.md)
+- The [EDK2 OVMF runtime configuration notes](../payloads/external/edk2/workspace/dasharo/OvmfPkg/RUNTIME_CONFIG.md)
   describe OVMF's modern path, where the kernel is loaded as an EFI binary and
   the Linux stub handles initrd loading and EBS. This is an architectural
   reference only: G4DEL does not use OVMF, so the page does not prove its exact
   loader implementation.
 - The [Linux EFI stub helper](https://github.com/torvalds/linux/blob/master/drivers/firmware/efi/libstub/efi-stub-helper.c)
   shows the Linux-side memory-map / EBS call and retry behavior. EDK2's
-  [ExitBootServices service definition](https://github.com/tianocore/edk2/blob/master/MdePkg/Include/Uefi/UefiSpec.h)
+  [ExitBootServices service definition](../payloads/external/edk2/workspace/dasharo/MdePkg/Include/Uefi/UefiSpec.h)
   documents `EFI_SUCCESS` as termination of boot services and an incorrect map
   key as `EFI_INVALID_PARAMETER`.
 - The [Linux kernel parameter reference](https://docs.kernel.org/admin-guide/kernel-parameters.html)
@@ -692,3 +696,7 @@ and has SHA-256
 hashes identify build artifacts only; hardware acceptance still requires a
 full-chip readback, a Shell map showing the low range as Conventional, and a
 successful OS boot.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

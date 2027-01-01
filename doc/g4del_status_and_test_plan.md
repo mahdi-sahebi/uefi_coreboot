@@ -1,5 +1,9 @@
 # Gooxi G4DEL status and board test — historical snapshot
 
+![Visual table of contents for Gooxi G4DEL status and board test — historical snapshot](images/cards/g4del_status_and_test_plan.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 > The findings and test plan below record the evidence available during the
 > earlier `feature/dxe-log` investigation. The cited image hashes and test
 > outcomes are not current branch/build state. Current status is in the
@@ -9,9 +13,9 @@
 
 This is the coreboot-side record for the `feature/dxe-log` G4DEL port. The
 EDK2 source investigation, marker list and USB/splash test are in
-[the payload report](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_dxe_investigation.md).
+[the payload report](../payloads/external/edk2/workspace/dasharo/doc/g4del_dxe_investigation.md).
 The older coreboot [DXE notes](dxe.md) and the payload's
-[original SOL timeline](../payloads/external/edk2/workspace/mahdi-sahebi/doc/1405_07_29.md)
+[original SOL timeline](../payloads/external/edk2/workspace/dasharo/doc/1405_07_29.md)
 remain historical evidence.
 
 The latest `coreboot_08-02.rom` reportedly fails before host power or any
@@ -139,7 +143,7 @@ before normal error/reset handling, guarded by `BOARD_GOOXI_G4DEL`.
 These complement the outer SoC begin/return checkpoints. FSP-M diagnostics
 are available on serial before normal VGA initialization.
 
-See the companion EDK2 [checkpoint coverage report](../payloads/external/edk2/workspace/mahdi-sahebi/doc/g4del_checkpoint_coverage.md)
+See the companion EDK2 [checkpoint coverage report](../payloads/external/edk2/workspace/dasharo/doc/g4del_checkpoint_coverage.md)
 for PEIM and PPI callback status, dependency diagnostics, early DXE memory
 initialization, VGA limitations and the new image's validation results. The
 hashes in the preceding section refer to the earlier build.
@@ -171,3 +175,7 @@ Confirm that the pool assertions disappear before attributing any change
 in OS behavior to the fix. If Kali still stalls, retry with verbose kernel
 logging and then `nomodeset` to distinguish a display switch from an
 earlier kernel failure.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

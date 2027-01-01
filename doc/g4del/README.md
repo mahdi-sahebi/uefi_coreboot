@@ -1,5 +1,16 @@
 # Gooxi G4DEL coreboot and EDK2
 
+![Visual table of contents for Gooxi G4DEL coreboot and EDK2](../images/cards/g4del-README.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
+> **Historical-scope notice (2026-12-17).** This page preserves the dated
+> 105-commit/`8abea92b96` investigation snapshot and the captured board
+> evidence below; later status updates are dated where added. The current
+> 127-commit audit, boot-menu enablement, and flash-layout reference is the
+> [G4DEL boot-menu documentation](../g4del_boot_menu/README.md). Dated
+> observations are not rewritten to claim newer firmware behavior.
+
 ## Current status — 2026-11-23
 
 The project history documents all 105 coreboot commits from the `dasharo`
@@ -196,7 +207,7 @@ SPI flash / Intel descriptor
 | Flash regions | `src/mainboard/gooxi/g4del/board.fmd` and `doc/g4del/factory_image_inventory.md` |
 | FSP and SoC initialization | `src/soc/intel/xeon_sp/` and `3rdparty/fsp/EagleStreamFspBinPkg/` |
 | Payload packing, UART and EDK2 build flags | `payloads/external/edk2/Makefile` |
-| SEC/PEI/DXE/BDS/Shell implementation | Nested EDK2 checkout at `payloads/external/edk2/workspace/mahdi-sahebi/` |
+| SEC/PEI/DXE/BDS/Shell implementation | Nested EDK2 checkout at `payloads/external/edk2/workspace/dasharo/` |
 | G4DEL evidence and source boundaries | [Boot-flow report](boot_flow_memory_map.md) and [problem ledger](problem_ledger.md) |
 
 For firmware-stage concepts see the [glossary](glossary.md); for external
@@ -214,3 +225,15 @@ Shell commands, and then each OS path separately. For Kali, preserve the raw
 SOL/VGA trace through the EFI handoff and Linux output; use the one-boot
 parameters in the [OS startup report](../g4del_os_startup.md). No OS support or
 root-cause claim is complete until a reproducible board test demonstrates it.
+
+## Change log
+
+| Date | Change | Links |
+| --- | --- | --- |
+| 2026-12-18 | Added PNG visual summary card, adjusted Markdown navigation/table coverage, and linked the current change log; historical claims remain dated to their original captures. | [Documentation index](../README.md), [current guide](../g4del_boot_menu/README.md#change-log) |
+| 2026-12-18 | `c6b6e7a198` expanded the current guide's glossary, evidence, and commit-rationale coverage. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/c6b6e7a198b4ea25259cf6f229338af5bd4867fc) |
+| 2026-12-17 | `67c29af5c1` created the current boot-menu guide and 127-commit audit. | [Commit](https://github.com/mahdi-sahebi/uefi_coreboot/commit/67c29af5c11912dbc5246a033c871f5b60a55bd9) |
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](../g4del_boot_menu/README.md) · [Glossary](../g4del_boot_menu/glossary.md) · [Evidence and images](../g4del_boot_menu/evidence_and_images.md) · [Commit audit](../g4del_boot_menu/commit_audit.md)

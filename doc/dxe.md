@@ -1,5 +1,9 @@
 # Gooxie G4DEL DXE, boot menu, and Shell investigation
 
+![Visual table of contents for Gooxie G4DEL DXE, boot menu, and Shell investigation](images/cards/dxe.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 The latest board capture is recorded in the
 [2026-11-22 preboot/HOB capture update](g4del_latest_capture_2026-11-22.md).
 
@@ -10,12 +14,52 @@ status, see the [G4DEL guide](g4del/README.md),
 [problem ledger](g4del/problem_ledger.md). The old video reaching DXE Core does
 not prove current-image DXE completion or menu/Shell operation.
 
+## DXE target, inputs, applications, and outputs
+
+DXE (Driver Execution Environment) targets the construction of a usable UEFI
+runtime environment after PEI has prepared memory and platform HOBs. Its main
+target is not DRAM training or coreboot-table parsing; it is to turn the PEI
+handoff into UEFI Boot Services, protocols, device drivers, and a boot policy.
+
+| Area | DXE responsibility in this payload | Primary code |
+| --- | --- | --- |
+| **Input: PEI hand-off** | Receive the final HOB list and DXE hand-off data from DXE IPL. | [`DxeLoad.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeLoad.c), [`DxeHandoff.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/DxeIplPeim/DxeHandoff.c) |
+| **DXE Core target** | Build memory/GCD services, the handle database, protocol database, events, image services, and the DXE dispatcher. | [`DxeMain.inf`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain.inf), [`DxeMain.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c) |
+| **DXE driver applications** | Consume HOBs and bind platform devices: ACPI, PCI, graphics/GOP, variables, storage, USB, console, and network. | [`DasharoPayloadPkg.fdf`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/DasharoPayloadPkg.fdf), [`BlSupportDxe.c`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/BlSupportDxe/BlSupportDxe.c), [`AcpiPlatform.c`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c) |
+| **Output: UEFI interfaces** | Install protocols and configuration tables such as ACPI, SMBIOS, GOP, variable services, PCI, filesystem, console, and boot options. | [`DxeMain.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c), [`AcpiPlatform.c`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/AcpiPlatformDxe/AcpiPlatform.c) |
+| **Output: BDS hand-off** | Transfer control to generic BDS and Dasharo `PlatformBootManagerLib`, which selects Shell, the boot menu, or an OS loader. | [`BdsEntry.c`](../payloads/external/edk2/workspace/dasharo/MdeModulePkg/Universal/BdsDxe/BdsEntry.c), [`PlatformBootManager.c`](../payloads/external/edk2/workspace/dasharo/DasharoPayloadPkg/Library/PlatformBootManagerLib/PlatformBootManager.c) |
+
+The execution boundary is:
+
+```text
+PEI HOB list + DXE hand-off
+  → DxeIpl / DxeLoad
+  → DxeMain() and DXE dispatcher
+  → platform DXE drivers and protocols
+  → BdsEntry() / PlatformBootManagerLib
+  → BootManagerMenuApp, Shell, or OS loader
+```
+
+DXE does not automatically execute every source file in an EDK2 package. A
+driver must be selected in the platform DSC, placed in the DXE firmware volume
+by the FDF, and satisfy its `DXE_DEPEX` expression before the dispatcher starts
+it. The detailed phase-oriented explanation is also available in
+[DXE core: driver execution and the boot manager](12_dxe_core/dxe_core.md).
+
+## Investigation snapshot
+
+| Item | Recorded result | Evidence limit |
+| --- | --- | --- |
+| Main capture | October 2026 SOL/VGA shows SEC/PEI, `D4m`, later `D4k`, DXE Core entry, handle/image/GCD checkpoints, then `No Signal`. | Flashed ROM identity is unknown; the capture is historical. |
+| Current diagnosis | The GCD-to-dispatcher interval and post-GCD failure remain under investigation. | The video does not distinguish a reset from loss of display output. |
+| Implemented diagnostics | Board-selected `0x2f8` DXE UART, serial status traces, and BDS/menu/Shell checkpoints. | Local build verified; board verification pending. |
+
 ## Evidence and current result
 
 - `SOLHostCapture_Archive_1_01011970_08_06_43.log` is 97,280 zero bytes and contains no recoverable serial text. The accompanying `Screencast from 20-10-26 15_40_30.m4v` shows the later DXE display. A second supplied capture, `SOLHostCapture_Archive_1_01011970_08_04_54 (7).log`, contains valid coreboot, SEC, and early PEI text; its findings are below.
 - In that video, EDK2 completes SEC and PEI. SOL reaches the `D4m` checkpoint in `MdeModulePkg/Core/DxeIplPeim/Ia32/DxeLoadFunc.c` and then stops during the PEI-to-DXE handoff. VGA continues: it shows the later `D4k` checkpoint, `DxeCore entry`, handle and image service checkpoints, and finally `GCD services initialized` at about 1:57. VGA reports `No Signal` at about 1:58.
 - `DxeMain.c` prints its GCD checkpoint *before* `ASSERT_EFI_ERROR (Status)`. The visible message therefore proves that `CoreInitializeGcdServices` returned, but does not prove it succeeded. There is no checkpoint between that assertion and completion of dispatcher initialization. The capture does not establish whether the machine stopped, reset, or continued without VGA.
-- The active local EDK2 source is `payloads/external/edk2/workspace/mahdi-sahebi`, branch `gooxie-g4del`, initially at `db93215cf18118eeea9ff7369d9e871e08bdc9fa`. Coreboot is also on `gooxie-g4del`, initially at `d6bba3c96e347b0c8d63c7d02396ce35d636fb9c`. Both trees were clean before this investigation.
+- The active local EDK2 source is `payloads/external/edk2/workspace/dasharo`, branch `gooxie-g4del`, initially at `db93215cf18118eeea9ff7369d9e871e08bdc9fa`. Coreboot is also on `gooxie-g4del`, initially at `d6bba3c96e347b0c8d63c7d02396ce35d636fb9c`. Both trees were clean before this investigation.
 - Coreboot `.config` requests an EDK2 DEBUG build, serial at 115200, the boot manager, and the UEFI Shell. It retains `CONFIG_EDK2_TAG_OR_REV="origin/feature/serial"`. The active EDK2 build's DXE firmware volume includes both BootManagerMenuApp and Shell, and its compiler flags set `SEC_UART_DEFAULT_BASE=0x2f8`. Whether that exact image was flashed is unknown.
 
 ## Source mapping and problems
@@ -64,3 +108,7 @@ The 13,720-byte `SOLHostCapture_Archive_1_01011970_08_04_54 (7).log` contains 22
 - If GCD or later memory setup fails, compare the PEI memory HOBs with the detected socket count and the inherited `CONFIG_MAX_SOCKET=1` configuration. This is a testable hypothesis from the earlier SOL assertions, not an established cause of the DXE failure.
 - SOL stops between two named DXE stages: inspect the operation between those records. If `[GX-DXE] DXE dispatcher completed` appears but `[GX-BDS] entry` does not, inspect architectural protocols and the BDS handoff.
 - `[GX-BDS]` reaches console connection but the display says `No Signal`: investigate video mode/GOP or console routing. `[GX-MENU] entry` and `[GX-SHELL] entry` distinguish application launch from an invisible user interface.
+
+## Documentation navigation
+
+[Documentation index](README.md) · [Current G4DEL guide](g4del_boot_menu/README.md) · [Glossary](g4del_boot_menu/glossary.md) · [Evidence and images](g4del_boot_menu/evidence_and_images.md) · [Commit audit](g4del_boot_menu/commit_audit.md)

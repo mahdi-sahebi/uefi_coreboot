@@ -1,5 +1,9 @@
 # Factory image and BIOS inventory
 
+![Visual table of contents for Factory image and BIOS inventory](../images/cards/g4del-factory_image_inventory.png)
+
+*Visual summary card generated from this Markdown page; it is a navigation aid, not a board capture.*
+
 ## Inputs and image identity
 
 The factory reference is `/home/uefi/workspace/gooxie_bios/server.bin`. The
@@ -262,3 +266,7 @@ contiguous coverage of the full 64 MiB IFD/FMAP map.
 - [SMMSTORE driver](https://doc.coreboot.org/drivers/smmstore.html)
 - [UEFITool / UEFIExtract releases](https://github.com/LongSoft/UEFITool/releases)
 - [Gooxi SL201-G4 family manual](https://www.gooxi.us/uploadfiles/2024/01/20240122163352960.pdf) — family reference only.
+
+## Documentation navigation
+
+[Documentation index](../README.md) · [Current G4DEL guide](../g4del_boot_menu/README.md) · [Glossary](../g4del_boot_menu/glossary.md) · [Evidence and images](../g4del_boot_menu/evidence_and_images.md) · [Commit audit](../g4del_boot_menu/commit_audit.md)
